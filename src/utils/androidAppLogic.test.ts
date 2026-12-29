@@ -90,6 +90,9 @@ test('buildAndroidStudioProjectFiles generates AndroidManifest.xml with extra pe
 
   const directWorkflow = buildGithubActionsApkWorkflowYml({ appName: 'GO Live on radio' });
   assert.ok(directWorkflow.includes('softprops/action-gh-release@v2'));
+  assert.ok(directWorkflow.includes('ANDROID_HOME='));
+  assert.ok(directWorkflow.includes('sdk.dir='));
+  assert.ok(!directWorkflow.includes('android-actions/setup-android@v3'));
 
   const zipBytes = buildAndroidStudioProjectZipBytes({
     appName: 'GO Live on radio',
