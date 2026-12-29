@@ -1,8 +1,10 @@
 import type { UserAccount } from '../types/studio';
+import { buildApiUrl, parseJsonResponseSafe } from './apiOrigin';
 import { loadProfilesFromVault, saveProfilesToVault } from './persistentVault';
 
 const SAVED_ACCOUNTS_KEY = 'golive_remembered_accounts_v1';
 const ACTIVE_SESSION_PROFILE_KEY = 'golive_active_session_profile_v1';
+const AUTH_TOKEN_KEY = 'golive_auth_token_v1';
 
 export interface SavedCreatorProfile {
   id: string;
@@ -15,8 +17,36 @@ export interface SavedCreatorProfile {
 
 let inMemoryToken: string | null = null;
 
+function readPersistedAuthToken(): string | null {
+  if (inMemoryToken) return inMemoryToken;
+  try {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      const stored = window.localStorage.getItem(AUTH_TOKEN_KEY);
+      if (stored && stored.trim()) {
+        inMemoryToken = stored.trim();
+        return inMemoryToken;
+      }
+    }
+  } catch {
+    // Ignore storage read errors
+  }
+  return null;
+}
+
 export function setAuthToken(token: string | null) {
-  inMemoryToken = token;
+  const normalized = token && token.trim() ? token.trim() : null;
+  inMemoryToken = normalized;
+  try {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      if (normalized) {
+        window.localStorage.setItem(AUTH_TOKEN_KEY, normalized);
+      } else {
+        window.localStorage.removeItem(AUTH_TOKEN_KEY);
+      }
+    }
+  } catch {
+    // Ignore storage write errors
+  }
 }
 
 export function getSavedCreatorProfiles(): SavedCreatorProfile[] {
@@ -28,7 +58,12 @@ export function getSavedCreatorProfiles(): SavedCreatorProfile[] {
     if (!Array.isArray(parsed)) return [];
     return parsed.filter(
       (p): p is SavedCreatorProfile =>
-        Boolean(p && typeof p.id === 'string' && typeof p.email === 'string')
+        Boolean(
+          p &&
+            typeof p.id === 'string' &&
+            p.id !== 'local-offline-studio' &&
+            typeof p.email === 'string'
+        )
     );
   } catch {
     return [];
@@ -40,7 +75,7 @@ export async function loadSavedCreatorProfilesAsync(): Promise<SavedCreatorProfi
   const vault = await loadProfilesFromVault();
   const byKey = new Map<string, SavedCreatorProfile>();
   for (const p of [...local, ...vault]) {
-    if (!p?.id || !p?.email) continue;
+    if (!p?.id || p.id === 'local-offline-studio' || !p?.email) continue;
     const prev = byKey.get(p.id);
     if (!prev || new Date(p.lastUsedAt).getTime() > new Date(prev.lastUsedAt).getTime()) {
       byKey.set(p.id, p);
@@ -50,7 +85,7 @@ export async function loadSavedCreatorProfilesAsync(): Promise<SavedCreatorProfi
     .sort((a, b) => new Date(b.lastUsedAt).getTime() - new Date(a.lastUsedAt).getTime())
     .slice(0, 6);
   try {
-    if (typeof window !== 'undefined' && merged.length > 0) {
+    if (typeof window !== 'undefined') {
       window.localStorage.setItem(SAVED_ACCOUNTS_KEY, JSON.stringify(merged));
     }
   } catch {
@@ -62,6 +97,20 @@ export async function loadSavedCreatorProfilesAsync(): Promise<SavedCreatorProfi
 export function rememberCreatorProfile(user: UserAccount) {
   try {
     if (typeof window === 'undefined' || !user?.id) return;
+    window.localStorage.setItem(
+      ACTIVE_SESSION_PROFILE_KEY,
+      JSON.stringify({
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        phone: user.phone || '',
+        createdAt: user.createdAt || new Date().toISOString(),
+        stationsCreatedCount: Number(user.stationsCreatedCount) || 0,
+      })
+    );
+    if (user.id === 'local-offline-studio') {
+      return;
+    }
     const existing = getSavedCreatorProfiles().filter(
       (p) => p.id !== user.id && p.email !== user.email
     );
@@ -77,17 +126,6 @@ export function rememberCreatorProfile(user: UserAccount) {
       ...existing,
     ].slice(0, 6);
     window.localStorage.setItem(SAVED_ACCOUNTS_KEY, JSON.stringify(updated));
-    window.localStorage.setItem(
-      ACTIVE_SESSION_PROFILE_KEY,
-      JSON.stringify({
-        id: user.id,
-        name: user.name,
-        email: user.email,
-        phone: user.phone || '',
-        createdAt: user.createdAt || new Date().toISOString(),
-        stationsCreatedCount: Number(user.stationsCreatedCount) || 0,
-      })
-    );
     void saveProfilesToVault(updated);
   } catch {
     // Ignore storage errors
@@ -120,7 +158,7 @@ export function activateOfflineStudioAccount(): {
   cloudSynced: boolean;
 } {
   const existing = getOfflineCachedSessionUser();
-  if (existing) {
+  if (existing && existing.id === 'local-offline-studio') {
     return {
       user: existing,
       stationsCreatedCount: existing.stationsCreatedCount || 0,
@@ -133,12 +171,12 @@ export function activateOfflineStudioAccount(): {
     email: 'offline@local.studio',
     phone: '',
     createdAt: new Date().toISOString(),
-    stationsCreatedCount: 0,
+    stationsCreatedCount: existing?.stationsCreatedCount || 0,
   };
   rememberCreatorProfile(localUser);
   return {
     user: localUser,
-    stationsCreatedCount: 0,
+    stationsCreatedCount: localUser.stationsCreatedCount || 0,
     cloudSynced: false,
   };
 }
@@ -160,8 +198,9 @@ export function getAuthHeaders(): Record<string, string> {
   const headers: Record<string, string> = {
     'X-Requested-With': 'GO-Live-Studio',
   };
-  if (inMemoryToken) {
-    headers.Authorization = `Bearer ${inMemoryToken}`;
+  const token = readPersistedAuthToken();
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
   }
   return headers;
 }
@@ -170,24 +209,18 @@ export async function getAuthHeadersAsync(): Promise<Record<string, string>> {
   return getAuthHeaders();
 }
 
-async function parseJsonSafe<T>(resp: Response): Promise<T> {
-  const text = await resp.text();
-  if (!text) return {} as T;
-  return JSON.parse(text) as T;
-}
-
 export async function fetchCurrentUser(): Promise<{
   user: UserAccount | null;
   stationsCreatedCount: number;
   cloudSynced: boolean;
 }> {
   try {
-    const resp = await fetch('/api/auth/me', {
+    const resp = await fetch(buildApiUrl('/api/auth/me'), {
       credentials: 'include',
       headers: getAuthHeaders(),
     });
     if (resp.ok) {
-      const data = await parseJsonSafe<{
+      const data = await parseJsonResponseSafe<{
         user?: UserAccount | null;
         stationsCreatedCount?: number;
       }>(resp);
@@ -198,6 +231,10 @@ export async function fetchCurrentUser(): Promise<{
           stationsCreatedCount: Number(data.stationsCreatedCount) || data.user.stationsCreatedCount || 0,
           cloudSynced: true,
         };
+      }
+      // Server confirmed there is no active session for current token/cookie
+      if (readPersistedAuthToken()) {
+        setAuthToken(null);
       }
     }
   } catch {
@@ -236,16 +273,23 @@ export async function signUpWithPhoneAndEmail(input: {
   password: string;
   claimStationIds?: string[];
 }): Promise<{ user: UserAccount; stationsCreatedCount: number; cloudSynced: boolean }> {
-  const resp = await fetch('/api/auth/signup', {
-    method: 'POST',
-    credentials: 'include',
-    headers: {
-      'Content-Type': 'application/json',
-      ...getAuthHeaders(),
-    },
-    body: JSON.stringify(input),
-  });
-  const data = await parseJsonSafe<{
+  let resp: Response;
+  try {
+    resp = await fetch(buildApiUrl('/api/auth/signup'), {
+      method: 'POST',
+      credentials: 'include',
+      headers: {
+        'Content-Type': 'application/json',
+        ...getAuthHeaders(),
+      },
+      body: JSON.stringify(input),
+    });
+  } catch {
+    throw new Error(
+      'Unable to connect to the studio server. Check your internet connection or tap "Continue in Offline Android Studio" below.'
+    );
+  }
+  const data = await parseJsonResponseSafe<{
     user?: UserAccount;
     token?: string;
     stationsCreatedCount?: number;
@@ -270,16 +314,23 @@ export async function loginWithPhoneOrEmail(input: {
   password: string;
   claimStationIds?: string[];
 }): Promise<{ user: UserAccount; stationsCreatedCount: number; cloudSynced: boolean }> {
-  const resp = await fetch('/api/auth/login', {
-    method: 'POST',
-    credentials: 'include',
-    headers: {
-      'Content-Type': 'application/json',
-      ...getAuthHeaders(),
-    },
-    body: JSON.stringify(input),
-  });
-  const data = await parseJsonSafe<{
+  let resp: Response;
+  try {
+    resp = await fetch(buildApiUrl('/api/auth/login'), {
+      method: 'POST',
+      credentials: 'include',
+      headers: {
+        'Content-Type': 'application/json',
+        ...getAuthHeaders(),
+      },
+      body: JSON.stringify(input),
+    });
+  } catch {
+    throw new Error(
+      'Unable to connect to the studio server. Check your internet connection or tap "Continue in Offline Android Studio" below.'
+    );
+  }
+  const data = await parseJsonResponseSafe<{
     user?: UserAccount;
     token?: string;
     stationsCreatedCount?: number;
@@ -307,6 +358,7 @@ export async function loginWithPhoneOrEmail(input: {
 }
 
 export async function logoutUser(): Promise<void> {
+  const headers = getAuthHeaders();
   setAuthToken(null);
   try {
     if (typeof window !== 'undefined') {
@@ -315,9 +367,9 @@ export async function logoutUser(): Promise<void> {
   } catch {
     // Ignore storage error
   }
-  await fetch('/api/auth/logout', {
+  await fetch(buildApiUrl('/api/auth/logout'), {
     method: 'POST',
     credentials: 'include',
-    headers: getAuthHeaders(),
+    headers,
   }).catch(() => {});
 }

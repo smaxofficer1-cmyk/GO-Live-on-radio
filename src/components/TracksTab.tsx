@@ -35,6 +35,7 @@ import {
   getLoadedJingles,
   hasScheduleConflict,
 } from '../utils/studioLogic';
+import { buildApiUrl, parseJsonResponseSafe } from '../utils/apiOrigin';
 import { LiquidsoapAutomationCard } from './LiquidsoapAutomationCard';
 
 export type TracksSubTab = 'music' | 'recordings' | 'playlists';
@@ -298,12 +299,21 @@ export const TracksTab: React.FC<TracksTabProps> = ({
     setRssLoading(true);
     setRssStatus(null);
     try {
-      const resp = await fetch('/api/rss/import', {
+      const resp = await fetch(buildApiUrl('/api/rss/import'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ feedUrl: rssUrl.trim() }),
       });
-      const data = await resp.json();
+      const data = await parseJsonResponseSafe<{
+        episodes?: Array<{
+          title: string;
+          description: string;
+          publishedAt: string;
+          audioUrl?: string;
+          durationSec: number;
+        }>;
+        error?: string;
+      }>(resp);
       if (!resp.ok) throw new Error(data.error || 'RSS import failed.');
       const imported: PodcastEpisode[] = (data.episodes || []).map(
         (

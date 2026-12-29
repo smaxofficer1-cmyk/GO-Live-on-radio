@@ -52,5 +52,14 @@
     "passwordSalt": "13d8e6d8b790c86d9124e8cd6483020d",
     "passwordHash": "a54da0dfe7fccd8dc2219f84149f98348aa3eee994536e56aa7ff65a17e8310778bf162ec1163bab62ded41b1a41545f09cdf67ea484ae4ba1637d0e932d3dec",
     "createdAt": "2026-12-07T12:55:59.835Z"
+  },
+  {
+    "id": "usr-036b5fc6144c",
+    "name": "Test APK DJ",
+    "email": "apktest@radio.test",
+    "phone": "+15550199999",
+    "passwordSalt": "950df5413bcbf1fa634074aea4ea6ce9",
+    "passwordHash": "a5e444649b5de793d46c9802441745a1d39dd3adeee7f36c06fc21429df49101ea572075d8d2cacd57a0b5b1925face12531a89c41e55eed89d60e6948babdea",
+    "createdAt": "2026-12-29T23:11:40.485Z"
   }
 ]

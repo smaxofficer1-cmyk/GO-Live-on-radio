@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Check, Copy, Plus, ShieldCheck, Trash2 } from 'lucide-react';
 import type { AdCampaign, StationProfile } from '../types/studio';
+import { buildApiUrl, parseJsonResponseSafe } from '../utils/apiOrigin';
 import {
   calculateCampaignRevenue,
   calculateTotalAdMetrics,
@@ -36,7 +37,7 @@ export const MonetizationView: React.FC<MonetizationViewProps> = ({
     setVerifying(true);
     setVerifyMessage(null);
     try {
-      const resp = await fetch('/api/ads-txt/verify', {
+      const resp = await fetch(buildApiUrl('/api/ads-txt/verify'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -44,7 +45,11 @@ export const MonetizationView: React.FC<MonetizationViewProps> = ({
           entries: station.adConfig.adsTxtEntries,
         }),
       });
-      const data = await resp.json();
+      const data = await parseJsonResponseSafe<{
+        verified?: boolean;
+        message?: string;
+        error?: string;
+      }>(resp);
       setVerifyMessage(data.message || data.error || 'Verification complete.');
       onUpdateStation((prev) => ({
         ...prev,

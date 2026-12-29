@@ -3386,5 +3386,267 @@
       }
     ],
     "updatedAt": "2026-12-07T12:56:10.229Z"
+  },
+  "usr-036b5fc6144c": {
+    "ownerUid": "usr-036b5fc6144c",
+    "activeStationId": "studio-primary",
+    "workspaceMode": "live",
+    "stations": [
+      {
+        "id": "studio-primary",
+        "name": "My Radio Station",
+        "callSign": "LIVE-FM",
+        "tagline": "Live Broadcast & 24/7 AutoDJ",
+        "category": "Live Radio Station",
+        "timezone": "UTC",
+        "coverImage": "/src/assets/images/station_cover_studio_1795805232624.jpg",
+        "isLiveOnAir": false,
+        "autoDjEnabled": true,
+        "shuffleAudio": false,
+        "autoJinglesAfterThreeSongs": false,
+        "automationEngine": "AutoDJ Native",
+        "azuraCast": {
+          "baseUrl": "",
+          "stationShortcode": "my_station",
+          "jingleEveryNTracks": 4,
+          "replayGain": true,
+          "autoSeamlessFallback": true
+        },
+        "currentTrackIndex": 0,
+        "upNextIds": [],
+        "encoder": {
+          "protocol": "Icecast",
+          "mode": "studio-relay",
+          "serverAddress": "",
+          "port": 8000,
+          "mountPoint": "/live",
+          "username": "source",
+          "password": "",
+          "bitrateKbps": 192,
+          "codec": "MP3",
+          "bufferSize": 2048,
+          "channels": 2,
+          "sampleRate": 44100,
+          "publicDirectory": true
+        },
+        "mixer": {
+          "monitorEnabled": true,
+          "monitorLevel": 75,
+          "monitorSource": "Both",
+          "autoDucking": true,
+          "noiseFilter": true,
+          "denoiseEnabled": true,
+          "denoiseStrength": 85,
+          "compressorEnabled": true,
+          "compressorThresholdDb": -18,
+          "compressorRatio": 4,
+          "musicMono": false,
+          "micActive": true,
+          "micMuted": false,
+          "micLevel": 100,
+          "musicActive": true,
+          "musicLevel": 75,
+          "eqEnabled": true,
+          "eqPreset": "Normal",
+          "eqBands": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "bassBoost": 0,
+          "bassBoostOn": false,
+          "micBoostDb": 5.3,
+          "micBoostOn": true,
+          "virtualizer": 0,
+          "virtualizerOn": false,
+          "pitch": 0,
+          "pitchOn": false,
+          "autoTune": 50,
+          "autoTuneOn": false,
+          "noiseGateDb": -40,
+          "clarityMode": "Vocal",
+          "reverb": 30,
+          "reverbOn": false,
+          "jingleLevel": 50,
+          "voiceChanger": "None",
+          "locks": {},
+          "limiterEnabled": true,
+          "limiterCeilingDb": -1,
+          "limiterReleaseMs": 80
+        },
+        "relays": [],
+        "geoIpMode": "blocklist",
+        "geoIpRules": [],
+        "playlists": [
+          {
+            "id": "pl-default",
+            "name": "General Rotation",
+            "type": "General Rotation",
+            "weight": 5,
+            "shuffle": true,
+            "crossfadeSec": 4
+          }
+        ],
+        "tracks": [],
+        "schedule": [],
+        "rssFeedUrl": "",
+        "episodes": [],
+        "adConfig": {
+          "preRollEnabled": false,
+          "midRollEnabled": false,
+          "midRollIntervalMin": 20,
+          "scte35Markers": false,
+          "fillerSlateName": "",
+          "adsTxtDomain": "",
+          "adsTxtEntries": "",
+          "adsTxtVerified": false,
+          "adsTxtLastChecked": "Not verified yet"
+        },
+        "campaigns": [],
+        "analytics24h": [
+          {
+            "label": "00:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "04:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "08:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "12:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "16:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "20:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          }
+        ],
+        "analytics7d": [
+          {
+            "label": "Mon",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Tue",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Wed",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Thu",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Fri",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Sat",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Sun",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          }
+        ],
+        "cityReach": [],
+        "widget": {
+          "theme": "dark",
+          "layout": "studio-card",
+          "accentColor": "#00E5FF",
+          "showNowPlaying": true,
+          "showRequestButton": true,
+          "autoplayOnLoad": false,
+          "customTitle": "GO Live on radio"
+        },
+        "team": [],
+        "videoStream": {
+          "primaryPlatform": "youtube",
+          "simulcastEnabled": false,
+          "showOnLiveScreen": true,
+          "pictureSource": "banner",
+          "bannerImageUrl": "/src/assets/images/station_cover_studio_1795805232624.jpg",
+          "quality": "auto",
+          "cameraDeviceId": "",
+          "platforms": {
+            "facebook": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "youtube": {
+              "enabled": true,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "x": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "tiktok": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "instagram": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "custom": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            }
+          }
+        },
+        "jingles": []
+      }
+    ],
+    "updatedAt": "2026-12-29T23:12:46.510Z"
   }
 }

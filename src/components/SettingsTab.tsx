@@ -39,6 +39,7 @@ import {
 import { MonetizationView } from './MonetizationView';
 import { AnalyticsTeamView } from './AnalyticsTeamView';
 import { AudioDiagnosticsPanel } from './AudioDiagnosticsPanel';
+import { getEffectiveBackendDisplayOrigin } from '../utils/apiOrigin';
 import { resolvePublicShareOrigin } from '../utils/hostingLogic';
 import { fetchPublicOrigin } from '../utils/hostingClient';
 import { buildNetlifyDropZipBytes } from '../utils/netlifyDropZip';
@@ -123,7 +124,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
     };
   }, []);
 
-  const rawOrigin = typeof window !== 'undefined' ? window.location.origin : '';
+  const rawOrigin = typeof window !== 'undefined' ? getEffectiveBackendDisplayOrigin() : '';
   const appOrigin = resolvePublicShareOrigin(rawOrigin, serverPublicOrigin);
   const streamUrls = buildPublicStreamUrls(station.encoder, appOrigin);
   const hasAccessTestInput = Boolean(testCountry.trim() || testIp.trim());

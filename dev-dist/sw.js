@@ -78,7 +78,7 @@ define(['./workbox-bbca0029'], (function (workbox) { 'use strict';
    */
   workbox.precacheAndRoute([{
     "url": "/index.html",
-    "revision": "0.lqrt2j21flg"
+    "revision": "0.svvj8kb3co8"
   }], {});
   workbox.cleanupOutdatedCaches();
   workbox.registerRoute(new workbox.NavigationRoute(workbox.createHandlerBoundToURL("/index.html"), {

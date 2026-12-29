@@ -1,4 +1,5 @@
 import type { BroadcastSessionInfo, StationProfile } from '../types/studio';
+import { buildApiUrl, getEffectiveBackendDisplayOrigin, parseJsonResponseSafe } from './apiOrigin';
 import { studioAudio } from './audioEngine';
 import { computeReconnectDelayMs } from './studioLogic';
 
@@ -50,7 +51,7 @@ class BroadcastStreamClient {
       const sid = this.currentSession.sessionId;
       if (sid && typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
         const blob = new Blob([JSON.stringify({ sessionId: sid })], { type: 'application/json' });
-        navigator.sendBeacon('/api/broadcast/disconnect', blob);
+        navigator.sendBeacon(buildApiUrl('/api/broadcast/disconnect'), blob);
       }
     });
   }
@@ -105,7 +106,7 @@ class BroadcastStreamClient {
     this.emitProgress();
 
     try {
-      const resp = await fetch('/api/broadcast/connect', {
+      const resp = await fetch(buildApiUrl('/api/broadcast/connect'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -184,7 +185,7 @@ class BroadcastStreamClient {
       this.reconnectAttempt = 0;
       this.consecutiveChunkFailures = 0;
 
-      const origin = typeof window !== 'undefined' ? window.location.origin : '';
+      const origin = getEffectiveBackendDisplayOrigin();
       this.currentSession = {
         ...this.currentSession,
         sessionId: data.sessionId,
@@ -245,7 +246,7 @@ class BroadcastStreamClient {
     this.emitProgress();
 
     try {
-      const resp = await fetch(`/api/broadcast/metadata/${encodeURIComponent(sid)}`, {
+      const resp = await fetch(buildApiUrl(`/api/broadcast/metadata/${encodeURIComponent(sid)}`), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ title, artist }),
@@ -374,7 +375,7 @@ class BroadcastStreamClient {
         if (!ev.data || ev.data.size === 0) return;
         if (this.currentSession.sessionId !== sessionId) return;
         try {
-          const resp = await fetch(`/api/broadcast/chunk/${encodeURIComponent(sessionId)}`, {
+          const resp = await fetch(buildApiUrl(`/api/broadcast/chunk/${encodeURIComponent(sessionId)}`), {
             method: 'POST',
             headers: {
               'Content-Type': ev.data.type || 'audio/webm',
@@ -383,7 +384,7 @@ class BroadcastStreamClient {
           });
           if (resp.ok) {
             this.consecutiveChunkFailures = 0;
-            const resData = await resp.json();
+            const resData = await parseJsonResponseSafe<{ bytesSent?: number }>(resp);
             if (this.currentSession.sessionId === sessionId) {
               this.currentSession = {
                 ...this.currentSession,
@@ -432,7 +433,7 @@ class BroadcastStreamClient {
 
     const prevId = this.currentSession.sessionId;
     if (prevId) {
-      fetch('/api/broadcast/disconnect', {
+      fetch(buildApiUrl('/api/broadcast/disconnect'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ sessionId: prevId }),

@@ -13,6 +13,7 @@ import {
   Volume2,
 } from 'lucide-react';
 import type { HostedNowPlaying } from '../types/studio';
+import { getEffectiveBackendDisplayOrigin, resolveMediaUrl } from '../utils/apiOrigin';
 import { fetchHostedNowPlaying, fetchPublicOrigin, pingListenerSession } from '../utils/hostingClient';
 import { buildAccessibleStationLinks, resolvePublicShareOrigin } from '../utils/hostingLogic';
 import { formatDuration } from '../utils/studioLogic';
@@ -44,7 +45,7 @@ export const ListenerPlayerView: React.FC<ListenerPlayerViewProps> = ({
       .catch(() => {});
   }, []);
 
-  const origin = typeof window !== 'undefined' ? window.location.origin : '';
+  const origin = typeof window !== 'undefined' ? getEffectiveBackendDisplayOrigin() : '';
   const publicOrigin = resolvePublicShareOrigin(origin, serverPublicOrigin);
   const accessibleLinks = buildAccessibleStationLinks(slug, publicOrigin);
   const publicListenUrl = accessibleLinks.listenerPageUrl;
@@ -65,9 +66,10 @@ export const ListenerPlayerView: React.FC<ListenerPlayerViewProps> = ({
   const retryTimerRef = useRef<number | null>(null);
 
   const buildPlaybackSrc = useCallback((baseUrl: string, mode: 'live' | 'autodj' | 'offline') => {
-    if (mode !== 'live') return baseUrl;
-    const sep = baseUrl.includes('?') ? '&' : '?';
-    return `${baseUrl}${sep}live=${Date.now()}`;
+    const resolved = resolveMediaUrl(baseUrl);
+    if (mode !== 'live') return resolved;
+    const sep = resolved.includes('?') ? '&' : '?';
+    return `${resolved}${sep}live=${Date.now()}`;
   }, []);
 
   const syncNowPlaying = useCallback(async () => {
@@ -201,7 +203,9 @@ export const ListenerPlayerView: React.FC<ListenerPlayerViewProps> = ({
     }
 
     const latest = (await syncNowPlaying()) || nowPlaying;
-    const fallbackStreamPath = `/api/hosting/stations/${encodeURIComponent(slug)}/stream.mp3`;
+    const fallbackStreamPath = resolveMediaUrl(
+      `/api/hosting/stations/${encodeURIComponent(slug)}/stream.mp3`
+    );
     const playableUrl = latest?.audioUrl || latest?.streamUrl || fallbackStreamPath;
     if (!latest && error) {
       setError(error);
@@ -242,7 +246,7 @@ export const ListenerPlayerView: React.FC<ListenerPlayerViewProps> = ({
       latest.audioUrl === prevUrl
     ) {
       if (latest.nextTrack && latest.nextTrack.id !== latest.currentTrack?.id) {
-        const nextUrl = `/api/hosting/audio/${encodeURIComponent(latest.nextTrack.id)}`;
+        const nextUrl = resolveMediaUrl(`/api/hosting/audio/${encodeURIComponent(latest.nextTrack.id)}`);
         setNowPlaying((prev) =>
           prev
             ? {
@@ -291,7 +295,9 @@ export const ListenerPlayerView: React.FC<ListenerPlayerViewProps> = ({
   const handleAudioError = () => {
     if (!playing || !audioRef.current) return;
     if (retryTimerRef.current) window.clearTimeout(retryTimerRef.current);
-    const relativeStreamFallback = `/api/hosting/stations/${encodeURIComponent(slug)}/stream.mp3`;
+    const relativeStreamFallback = resolveMediaUrl(
+      `/api/hosting/stations/${encodeURIComponent(slug)}/stream.mp3`
+    );
     retryTimerRef.current = window.setTimeout(async () => {
       const el = audioRef.current;
       if (!el || !playing) return;
@@ -396,7 +402,7 @@ export const ListenerPlayerView: React.FC<ListenerPlayerViewProps> = ({
             {nowPlaying?.logoUrl && !logoBroken ? (
               <img
                 data-testid="listener-station-logo-img"
-                src={nowPlaying.logoUrl}
+                src={resolveMediaUrl(nowPlaying.logoUrl)}
                 alt={`${nowPlaying.stationName} logo`}
                 onError={() => setLogoBroken(true)}
                 className="h-full w-full object-cover"

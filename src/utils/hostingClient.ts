@@ -6,6 +6,7 @@ import type {
   HostedStationCredentials,
   UserAccount,
 } from '../types/studio';
+import { buildApiUrl, parseJsonResponseSafe as parseJsonSafe, resolveMediaUrl } from './apiOrigin';
 import { getAuthHeadersAsync } from './authClient';
 import { getTrackAudioBlob, saveTrackAudioBlob } from './audioStorage';
 import {
@@ -47,12 +48,6 @@ export interface HostedStationsResponse {
   user: UserAccount | null;
 }
 
-async function parseJsonSafe<T>(resp: Response): Promise<T> {
-  const text = await resp.text();
-  if (!text) return {} as T;
-  return JSON.parse(text) as T;
-}
-
 async function reuploadMissingHostedAudioBlobs(
   stations: HostedStation[],
   missingTrackIds: string[]
@@ -66,7 +61,7 @@ async function reuploadMissingHostedAudioBlobs(
       if (!blob) continue;
       try {
         const headers = await getAuthHeadersAsync();
-        await fetch(`/api/hosting/stations/${encodeURIComponent(st.id)}/tracks/upload`, {
+        await fetch(buildApiUrl(`/api/hosting/stations/${encodeURIComponent(st.id)}/tracks/upload`), {
           method: 'POST',
           credentials: 'include',
           headers: {
@@ -93,7 +88,7 @@ export async function hydrateHostedStationsToServer(
 ): Promise<HostedStationBundle[]> {
   if (!stations || stations.length === 0) return [];
   const headers = await getAuthHeadersAsync();
-  const resp = await fetch('/api/hosting/stations/hydrate', {
+  const resp = await fetch(buildApiUrl('/api/hosting/stations/hydrate'), {
     method: 'POST',
     credentials: 'include',
     headers: {
@@ -114,7 +109,7 @@ export async function hydrateHostedStationsToServer(
 }
 
 export async function fetchPublicHostingDirectory(): Promise<PublicHostedStationSummary[]> {
-  const resp = await fetch('/api/hosting/directory');
+  const resp = await fetch(buildApiUrl('/api/hosting/directory'));
   if (!resp.ok) return [];
   const data = await parseJsonSafe<{ stations?: PublicHostedStationSummary[] }>(resp);
   return data.stations || [];
@@ -131,7 +126,7 @@ export async function fetchHostedStationsWithMeta(): Promise<HostedStationsRespo
   let serverReachable = false;
 
   try {
-    const resp = await fetch('/api/hosting/stations', {
+    const resp = await fetch(buildApiUrl('/api/hosting/stations'), {
       credentials: 'include',
       headers,
     });
@@ -199,7 +194,7 @@ export async function fetchHostedStationsWithMeta(): Promise<HostedStationsRespo
         nextTrack: st.tracks[1] || null,
         elapsedSec: 0,
         durationSec: st.tracks[0]?.durationSec || 0,
-        audioUrl: st.tracks[0] ? `/api/hosting/audio/${encodeURIComponent(st.tracks[0].id)}` : null,
+        audioUrl: st.tracks[0] ? resolveMediaUrl(`/api/hosting/audio/${encodeURIComponent(st.tracks[0].id)}`) : null,
       },
       analytics: {
         totalSessions: 0,
@@ -240,7 +235,7 @@ export async function createHostedStation(input: {
   autoDjEnabled?: boolean;
 }): Promise<HostedStationBundle & { stationsCreatedCount?: number }> {
   const headers = await getAuthHeadersAsync();
-  const resp = await fetch('/api/hosting/stations', {
+  const resp = await fetch(buildApiUrl('/api/hosting/stations'), {
     method: 'POST',
     credentials: 'include',
     headers: {
@@ -266,7 +261,7 @@ export async function rotateHostedCredentials(
 ): Promise<{ station: HostedStation; hostingCredentials: HostedStationCredentials }> {
   const headers = await getAuthHeadersAsync();
   const resp = await fetch(
-    `/api/hosting/stations/${encodeURIComponent(stationId)}/rotate-credentials`,
+    buildApiUrl(`/api/hosting/stations/${encodeURIComponent(stationId)}/rotate-credentials`),
     {
       method: 'POST',
       credentials: 'include',
@@ -290,7 +285,7 @@ export async function deleteHostedStation(
   _slug?: string
 ): Promise<{ ok: boolean; stationsCreatedCount: number }> {
   const headers = await getAuthHeadersAsync();
-  const resp = await fetch(`/api/hosting/stations/${encodeURIComponent(stationId)}`, {
+  const resp = await fetch(buildApiUrl(`/api/hosting/stations/${encodeURIComponent(stationId)}`), {
     method: 'DELETE',
     credentials: 'include',
     headers,
@@ -325,7 +320,7 @@ export async function patchHostedStation(
   >
 ): Promise<{ station: HostedStation; nowPlaying: HostedNowPlaying }> {
   const headers = await getAuthHeadersAsync();
-  const resp = await fetch(`/api/hosting/stations/${encodeURIComponent(stationId)}`, {
+  const resp = await fetch(buildApiUrl(`/api/hosting/stations/${encodeURIComponent(stationId)}`), {
     method: 'PATCH',
     credentials: 'include',
     headers: {
@@ -351,7 +346,7 @@ export async function uploadHostedStationLogo(
   file: Blob
 ): Promise<{ station: HostedStation; logoUrl: string }> {
   const headers = await getAuthHeadersAsync();
-  const resp = await fetch(`/api/hosting/stations/${encodeURIComponent(stationId)}/logo`, {
+  const resp = await fetch(buildApiUrl(`/api/hosting/stations/${encodeURIComponent(stationId)}/logo`), {
     method: 'POST',
     credentials: 'include',
     headers: {
@@ -374,7 +369,7 @@ export async function uploadHostedStationLogo(
 
 export async function deleteHostedStationLogo(stationId: string): Promise<HostedStation> {
   const headers = await getAuthHeadersAsync();
-  const resp = await fetch(`/api/hosting/stations/${encodeURIComponent(stationId)}/logo`, {
+  const resp = await fetch(buildApiUrl(`/api/hosting/stations/${encodeURIComponent(stationId)}/logo`), {
     method: 'DELETE',
     credentials: 'include',
     headers,
@@ -392,7 +387,7 @@ export async function createHostedPlaylist(
   input: { name: string; weight?: number; shuffle?: boolean; isDefault?: boolean; enabled?: boolean }
 ): Promise<{ station: HostedStation; playlist: HostedPlaylist }> {
   const headers = await getAuthHeadersAsync();
-  const resp = await fetch(`/api/hosting/stations/${encodeURIComponent(stationId)}/playlists`, {
+  const resp = await fetch(buildApiUrl(`/api/hosting/stations/${encodeURIComponent(stationId)}/playlists`), {
     method: 'POST',
     credentials: 'include',
     headers: {
@@ -420,9 +415,11 @@ export async function patchHostedPlaylist(
 ): Promise<HostedStation> {
   const headers = await getAuthHeadersAsync();
   const resp = await fetch(
-    `/api/hosting/stations/${encodeURIComponent(stationId)}/playlists/${encodeURIComponent(
-      playlistId
-    )}`,
+    buildApiUrl(
+      `/api/hosting/stations/${encodeURIComponent(stationId)}/playlists/${encodeURIComponent(
+        playlistId
+      )}`
+    ),
     {
       method: 'PATCH',
       credentials: 'include',
@@ -447,9 +444,11 @@ export async function deleteHostedPlaylist(
 ): Promise<HostedStation> {
   const headers = await getAuthHeadersAsync();
   const resp = await fetch(
-    `/api/hosting/stations/${encodeURIComponent(stationId)}/playlists/${encodeURIComponent(
-      playlistId
-    )}`,
+    buildApiUrl(
+      `/api/hosting/stations/${encodeURIComponent(stationId)}/playlists/${encodeURIComponent(
+        playlistId
+      )}`
+    ),
     {
       method: 'DELETE',
       credentials: 'include',
@@ -486,7 +485,7 @@ export async function uploadHostedTrack(
 
   if (file.size > CHUNK_UPLOAD_THRESHOLD_BYTES) {
     const initResp = await fetch(
-      `/api/hosting/stations/${encodeURIComponent(stationId)}/tracks/upload-init`,
+      buildApiUrl(`/api/hosting/stations/${encodeURIComponent(stationId)}/tracks/upload-init`),
       {
         method: 'POST',
         credentials: 'include',
@@ -518,7 +517,9 @@ export async function uploadHostedTrack(
     for (let offset = 0; offset < file.size; offset += chunkSize) {
       const slice = file.slice(offset, Math.min(file.size, offset + chunkSize));
       const chunkResp = await fetch(
-        `/api/hosting/stations/${encodeURIComponent(stationId)}/tracks/upload-chunk/${encodeURIComponent(initData.uploadId)}`,
+        buildApiUrl(
+          `/api/hosting/stations/${encodeURIComponent(stationId)}/tracks/upload-chunk/${encodeURIComponent(initData.uploadId)}`
+        ),
         {
           method: 'POST',
           credentials: 'include',
@@ -536,7 +537,9 @@ export async function uploadHostedTrack(
     }
 
     const doneResp = await fetch(
-      `/api/hosting/stations/${encodeURIComponent(stationId)}/tracks/upload-complete/${encodeURIComponent(initData.uploadId)}`,
+      buildApiUrl(
+        `/api/hosting/stations/${encodeURIComponent(stationId)}/tracks/upload-complete/${encodeURIComponent(initData.uploadId)}`
+      ),
       {
         method: 'POST',
         credentials: 'include',
@@ -555,7 +558,7 @@ export async function uploadHostedTrack(
     uploadedTrackId = doneData.track?.id;
   } else {
     const resp = await fetch(
-      `/api/hosting/stations/${encodeURIComponent(stationId)}/tracks/upload`,
+      buildApiUrl(`/api/hosting/stations/${encodeURIComponent(stationId)}/tracks/upload`),
       {
         method: 'POST',
         credentials: 'include',
@@ -601,7 +604,9 @@ export async function deleteHostedTrack(
 ): Promise<HostedStation> {
   const headers = await getAuthHeadersAsync();
   const resp = await fetch(
-    `/api/hosting/stations/${encodeURIComponent(stationId)}/tracks/${encodeURIComponent(trackId)}`,
+    buildApiUrl(
+      `/api/hosting/stations/${encodeURIComponent(stationId)}/tracks/${encodeURIComponent(trackId)}`
+    ),
     {
       method: 'DELETE',
       credentials: 'include',
@@ -618,7 +623,7 @@ export async function deleteHostedTrack(
 
 export async function clearHostedTracks(stationId: string): Promise<HostedStation> {
   const headers = await getAuthHeadersAsync();
-  const resp = await fetch(`/api/hosting/stations/${encodeURIComponent(stationId)}/tracks`, {
+  const resp = await fetch(buildApiUrl(`/api/hosting/stations/${encodeURIComponent(stationId)}/tracks`), {
     method: 'DELETE',
     credentials: 'include',
     headers,
@@ -637,7 +642,7 @@ export async function mutateHostedQueue(
   trackId?: string
 ): Promise<HostedStation> {
   const headers = await getAuthHeadersAsync();
-  const resp = await fetch(`/api/hosting/stations/${encodeURIComponent(stationId)}/queue`, {
+  const resp = await fetch(buildApiUrl(`/api/hosting/stations/${encodeURIComponent(stationId)}/queue`), {
     method: 'POST',
     credentials: 'include',
     headers: {
@@ -655,7 +660,7 @@ export async function mutateHostedQueue(
 }
 
 export async function fetchHostedNowPlaying(slug: string): Promise<HostedNowPlaying> {
-  const resp = await fetch(`/api/hosting/stations/${encodeURIComponent(slug)}/now-playing`);
+  const resp = await fetch(buildApiUrl(`/api/hosting/stations/${encodeURIComponent(slug)}/now-playing`));
   if (resp.ok) {
     const data = await parseJsonSafe<HostedNowPlaying & { error?: string }>(resp);
     if (data.slug) return data;
@@ -670,7 +675,7 @@ export async function pingListenerSession(
   sessionId?: string,
   deltaSec = 15
 ): Promise<{ sessionId: string; analytics: HostedAnalyticsSnapshot }> {
-  const resp = await fetch(`/api/hosting/stations/${encodeURIComponent(slug)}/listen-ping`, {
+  const resp = await fetch(buildApiUrl(`/api/hosting/stations/${encodeURIComponent(slug)}/listen-ping`), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ sessionId, deltaSec }),
@@ -687,7 +692,7 @@ export async function pingListenerSession(
 }
 
 export async function fetchHostedAnalytics(slug: string): Promise<HostedAnalyticsSnapshot> {
-  const resp = await fetch(`/api/hosting/stations/${encodeURIComponent(slug)}/analytics`);
+  const resp = await fetch(buildApiUrl(`/api/hosting/stations/${encodeURIComponent(slug)}/analytics`));
   const data = await parseJsonSafe<{ analytics?: HostedAnalyticsSnapshot; error?: string }>(resp);
   if (!resp.ok || !data.analytics) {
     throw new Error(data.error || 'Unable to load analytics.');
@@ -697,7 +702,7 @@ export async function fetchHostedAnalytics(slug: string): Promise<HostedAnalytic
 
 export async function fetchPublicOrigin(): Promise<string> {
   try {
-    const resp = await fetch('/api/hosting/public-origin');
+    const resp = await fetch(buildApiUrl('/api/hosting/public-origin'));
     if (!resp.ok) return '';
     const data = await parseJsonSafe<{ publicOrigin?: string }>(resp);
     return data.publicOrigin || '';
@@ -724,8 +729,8 @@ export async function checkHostedStreamAccess(slug: string): Promise<HostedStrea
   const startedAt = Date.now();
   const encSlug = encodeURIComponent(slug);
   const [checkResp, headResp] = await Promise.all([
-    fetch(`/api/hosting/stations/${encSlug}/stream-check`),
-    fetch(`/api/hosting/stations/${encSlug}/stream.mp3`, { method: 'HEAD' }).catch(() => null),
+    fetch(buildApiUrl(`/api/hosting/stations/${encSlug}/stream-check`)),
+    fetch(buildApiUrl(`/api/hosting/stations/${encSlug}/stream.mp3`), { method: 'HEAD' }).catch(() => null),
   ]);
   const latencyMs = Math.max(1, Date.now() - startedAt);
   const data = await parseJsonSafe<{

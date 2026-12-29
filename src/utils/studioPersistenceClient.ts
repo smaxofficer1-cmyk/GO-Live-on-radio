@@ -1,4 +1,5 @@
 import type { AppWorkspaceMode, StationProfile } from '../types/studio';
+import { buildApiUrl, parseJsonResponseSafe } from './apiOrigin';
 import { getAuthHeadersAsync } from './authClient';
 import {
   loadStudioWorkspaceFromVault,
@@ -53,7 +54,7 @@ export async function saveUserStudioWorkspace(
   if (!isLocalOfflineMode) {
     try {
       const headers = await getAuthHeadersAsync();
-      const resp = await fetch('/api/studio/state', {
+      const resp = await fetch(buildApiUrl('/api/studio/state'), {
         method: 'PUT',
         credentials: 'include',
         headers: {
@@ -93,12 +94,12 @@ export async function loadUserStudioWorkspace(
   if (!isLocalOfflineMode) {
     try {
       const headers = await getAuthHeadersAsync();
-      const resp = await fetch('/api/studio/state', {
+      const resp = await fetch(buildApiUrl('/api/studio/state'), {
         credentials: 'include',
         headers,
       });
       if (resp.ok) {
-        const data = (await resp.json()) as { workspace?: StudioWorkspaceSnapshot | null };
+        const data = await parseJsonResponseSafe<{ workspace?: StudioWorkspaceSnapshot | null }>(resp);
         if (data.workspace && Array.isArray(data.workspace.stations) && data.workspace.stations.length > 0) {
           serverWorkspace = data.workspace;
         }
@@ -118,7 +119,7 @@ export async function loadUserStudioWorkspace(
   }
   if (!isLocalOfflineMode && !serverWorkspace && freshest) {
     const headers = await getAuthHeadersAsync().catch(() => ({}));
-    void fetch('/api/studio/state', {
+    void fetch(buildApiUrl('/api/studio/state'), {
       method: 'PUT',
       credentials: 'include',
       headers: {

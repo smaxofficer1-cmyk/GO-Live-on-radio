@@ -5,6 +5,7 @@ import type {
   VideoStreamConfig,
   VideoStreamSessionInfo,
 } from '../types/studio';
+import { buildApiUrl, parseJsonResponseSafe } from './apiOrigin';
 import { studioAudio, type LiveStudioMeters } from './audioEngine';
 import {
   buildActiveVideoDestinations,
@@ -99,7 +100,7 @@ class VideoStreamClient {
         const blob = new Blob([JSON.stringify({ sessionId: sid })], {
           type: 'application/json',
         });
-        navigator.sendBeacon('/api/video-stream/disconnect', blob);
+        navigator.sendBeacon(buildApiUrl('/api/video-stream/disconnect'), blob);
       }
     });
   }
@@ -433,7 +434,7 @@ class VideoStreamClient {
     this.emit();
 
     try {
-      const resp = await fetch('/api/video-stream/connect', {
+      const resp = await fetch(buildApiUrl('/api/video-stream/connect'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -444,7 +445,15 @@ class VideoStreamClient {
           destinations,
         }),
       });
-      const data = await resp.json();
+      const data = await parseJsonResponseSafe<{
+        connected?: boolean;
+        sessionId?: string;
+        message?: string;
+        effectiveResolution?: string;
+        bitrateKbps?: number;
+        startedAt?: string;
+        destinations?: VideoStreamSessionInfo['destinations'];
+      }>(resp);
       if (!resp.ok || !data.connected || !data.sessionId) {
         this.sessionInfo = {
           sessionId: null,
@@ -516,7 +525,7 @@ class VideoStreamClient {
           if (this.sessionInfo.sessionId !== activeSessionId) return;
           try {
             const chunkResp = await fetch(
-              `/api/video-stream/chunk/${encodeURIComponent(activeSessionId)}`,
+              buildApiUrl(`/api/video-stream/chunk/${encodeURIComponent(activeSessionId)}`),
               {
                 method: 'POST',
                 headers: {
@@ -525,7 +534,19 @@ class VideoStreamClient {
                 body: ev.data,
               }
             );
-            const payload = await chunkResp.json().catch(() => ({}));
+            const payload = await parseJsonResponseSafe<{
+              ok?: boolean;
+              status?: VideoStreamSessionInfo['status'];
+              bytesSent?: number;
+              message?: string;
+              destinations?: VideoStreamSessionInfo['destinations'];
+            }>(chunkResp).catch(() => ({
+              ok: undefined,
+              status: undefined,
+              bytesSent: undefined,
+              message: undefined,
+              destinations: undefined,
+            }));
             if (this.sessionInfo.sessionId !== activeSessionId) return;
 
             if (!chunkResp.ok || payload.ok === false || payload.status === 'error') {
@@ -604,7 +625,7 @@ class VideoStreamClient {
     this.stopRecorderOnly();
     const prevId = this.sessionInfo.sessionId;
     if (prevId) {
-      await fetch('/api/video-stream/disconnect', {
+      await fetch(buildApiUrl('/api/video-stream/disconnect'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ sessionId: prevId }),

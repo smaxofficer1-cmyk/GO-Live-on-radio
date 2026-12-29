@@ -77,6 +77,7 @@ import {
   validateExternalBroadcastStartInput,
   verifyRadioApiKey,
 } from './src/utils/externalRelayLogic.ts';
+import { isAllowedCorsOrigin } from './src/utils/apiOrigin.ts';
 
 export { connectIcecast };
 import { isSqlDatabaseConfigured } from './src/db/index.ts';
@@ -1261,9 +1262,39 @@ async function probeHlsIngestEndpoint(params: {
 async function startServer() {
   const app = express();
   app.set('trust proxy', 1);
-  app.use((_req, res, next) => {
+  app.use((req, res, next) => {
     // Allow microphone and audio playback in top-level tabs, PWA windows, and parent preview iframes
     res.setHeader('Permissions-Policy', 'microphone=*, autoplay=*');
+
+    const reqPath = req.path || '';
+    if (
+      reqPath.startsWith('/api/') ||
+      reqPath.startsWith('/stream/') ||
+      reqPath.startsWith('/listen/')
+    ) {
+      const originHeader = typeof req.headers.origin === 'string' ? req.headers.origin : '';
+      const hostHeader = typeof req.headers.host === 'string' ? req.headers.host : '';
+      if (originHeader && isAllowedCorsOrigin(originHeader, hostHeader)) {
+        res.setHeader('Access-Control-Allow-Origin', originHeader);
+        res.setHeader('Access-Control-Allow-Credentials', 'true');
+        res.setHeader('Vary', 'Origin');
+      } else if (reqPath.startsWith('/stream/') || reqPath.startsWith('/api/hosting/')) {
+        res.setHeader('Access-Control-Allow-Origin', '*');
+      }
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS');
+      res.setHeader(
+        'Access-Control-Allow-Headers',
+        'Content-Type, Authorization, X-Requested-With, x-api-key, x-file-name, x-track-title, x-track-artist, x-track-duration, x-playlist-id, x-track-id, Range'
+      );
+      res.setHeader(
+        'Access-Control-Expose-Headers',
+        'Content-Type, Content-Length, Accept-Ranges, icy-name, icy-genre, icy-br, icy-pub, icy-url'
+      );
+      if (req.method === 'OPTIONS') {
+        return res.status(204).end();
+      }
+    }
+
     next();
   });
   app.use(express.json({ limit: '2mb' }));
@@ -4554,6 +4585,10 @@ async function startServer() {
       checkedAt: new Date().toISOString(),
       message: `Verified ${lines.length} authorized seller record(s) for ${cleanDomain}/ads.txt`,
     });
+  });
+
+  app.all('/api/*', (_req, res) => {
+    return res.status(404).json({ error: 'API endpoint not found.' });
   });
 
   if (!isProd) {

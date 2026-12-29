@@ -48,6 +48,7 @@ import type {
   HostedStation,
   UserAccount,
 } from '../types/studio';
+import { getEffectiveBackendDisplayOrigin, resolveMediaUrl } from '../utils/apiOrigin';
 import {
   checkHostedStreamAccess,
   clearHostedTracks,
@@ -287,7 +288,9 @@ export const RadioHostingHub: React.FC<RadioHostingHubProps> = ({
   };
 
   const originBase =
-    typeof window !== 'undefined' ? window.location.origin : 'http://localhost:3000';
+    typeof window !== 'undefined'
+      ? getEffectiveBackendDisplayOrigin()
+      : 'http://localhost:3000';
   const publicShareOrigin = resolvePublicShareOrigin(
     originBase,
     serverPublicOrigin,
@@ -605,7 +608,7 @@ export const RadioHostingHub: React.FC<RadioHostingHubProps> = ({
       setPreviewTrackId(null);
       return;
     }
-    el.src = `/api/hosting/audio/${encodeURIComponent(trackId)}`;
+    el.src = resolveMediaUrl(`/api/hosting/audio/${encodeURIComponent(trackId)}`);
     el.play().catch(() => {});
     setPreviewTrackId(trackId);
   };
@@ -796,7 +799,7 @@ export const RadioHostingHub: React.FC<RadioHostingHubProps> = ({
                   >
                     {st.logoUrl && (
                       <img
-                        src={st.logoUrl}
+                        src={resolveMediaUrl(st.logoUrl)}
                         alt=""
                         className="h-4 w-4 rounded-full object-cover shrink-0"
                       />
@@ -966,7 +969,7 @@ export const RadioHostingHub: React.FC<RadioHostingHubProps> = ({
             <div className="flex items-center gap-3.5 min-w-0">
               {activeStation.logoUrl && !logoBroken ? (
                 <img
-                  src={activeStation.logoUrl}
+                  src={resolveMediaUrl(activeStation.logoUrl)}
                   alt={`${activeStation.name} logo`}
                   onError={() => setLogoBroken(true)}
                   className="h-12 w-12 rounded-2xl object-cover border border-orange-400/35 shrink-0"
@@ -1006,7 +1009,7 @@ export const RadioHostingHub: React.FC<RadioHostingHubProps> = ({
                 <div className="absolute inset-9 rounded-full border border-orange-400/30 bg-gradient-to-b from-orange-500/25 to-orange-900/20 flex items-center justify-center shadow-[0_0_50px_rgba(255,107,26,0.28)] overflow-hidden">
                   {activeStation.logoUrl && !logoBroken ? (
                     <img
-                      src={activeStation.logoUrl}
+                      src={resolveMediaUrl(activeStation.logoUrl)}
                       alt={`${activeStation.name} logo`}
                       onError={() => setLogoBroken(true)}
                       className="h-full w-full object-cover"
@@ -1328,7 +1331,7 @@ export const RadioHostingHub: React.FC<RadioHostingHubProps> = ({
                   {activeStation.logoUrl && !logoBroken ? (
                     <img
                       data-testid="station-profile-logo-img"
-                      src={activeStation.logoUrl}
+                      src={resolveMediaUrl(activeStation.logoUrl)}
                       alt={`${activeStation.name} station logo`}
                       onError={() => setLogoBroken(true)}
                       className="h-full w-full object-cover"
@@ -1731,7 +1734,7 @@ export const RadioHostingHub: React.FC<RadioHostingHubProps> = ({
                     <div className="flex items-center gap-3 min-w-0">
                       {item.logoUrl ? (
                         <img
-                          src={item.logoUrl}
+                          src={resolveMediaUrl(item.logoUrl)}
                           alt=""
                           className="h-9 w-9 rounded-xl object-cover border border-white/10 shrink-0"
                         />
