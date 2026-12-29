@@ -1,0 +1,6 @@
+{
+  "name": "GO Live on radio",
+  "description": "Broadcast radio studio setup for live streaming, AutoDJ/ZAS/AzuraCast automation, podcast recording with AI metadata and interview clipping, ad monetization, analytics, embeddable widgets, and team access.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

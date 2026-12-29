@@ -1,0 +1,424 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar: Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isVerifiedUser() && request.auth.uid == uid;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'stationsCreatedCount', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'stationsCreatedCount', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 60
+        && data.stationsCreatedCount is int
+        && data.stationsCreatedCount >= 0
+        && data.stationsCreatedCount <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserPrivateContact(data, userId) {
+      return data.keys().hasAll(['ownerUid', 'email', 'phone', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerUid', 'email', 'phone', 'legacyUserId', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerUid)
+        && data.ownerUid == userId
+        && data.ownerUid == request.auth.uid
+        && data.email is string
+        && data.email.size() <= 160
+        && data.phone is string
+        && data.phone.size() <= 32
+        && (!('legacyUserId' in data) || (data.legacyUserId is string && data.legacyUserId.size() <= 64))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidStudioWorkspace(data, userId) {
+      return data.keys().hasAll(['ownerUid', 'activeStationId', 'workspaceMode', 'stations', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerUid', 'activeStationId', 'workspaceMode', 'stations', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerUid)
+        && data.ownerUid == userId
+        && data.ownerUid == request.auth.uid
+        && data.activeStationId is string && data.activeStationId.size() <= 64
+        && data.workspaceMode in ['live', 'station']
+        && data.stations is list
+        && data.stations.size() <= 20
+        && (data.stations.size() == 0 || data.stations[0] is map)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidHostingCredentials(creds) {
+      return creds is map
+        && creds.keys().hasAll([
+          'icecastMount',
+          'shoutcastMount',
+          'shoutcastSid',
+          'sourceUsername',
+          'sourcePassword',
+          'djUsername',
+          'rotatedAt'
+        ])
+        && creds.keys().hasOnly([
+          'icecastMount',
+          'shoutcastMount',
+          'shoutcastSid',
+          'sourceUsername',
+          'sourcePassword',
+          'djUsername',
+          'rotatedAt'
+        ])
+        && creds.icecastMount is string && creds.icecastMount.size() >= 1 && creds.icecastMount.size() <= 100
+        && creds.shoutcastMount is string && creds.shoutcastMount.size() >= 1 && creds.shoutcastMount.size() <= 100
+        && creds.shoutcastSid is string && creds.shoutcastSid.size() >= 1 && creds.shoutcastSid.size() <= 20
+        && creds.sourceUsername is string && creds.sourceUsername.size() >= 1 && creds.sourceUsername.size() <= 40
+        && creds.sourcePassword is string && creds.sourcePassword.size() >= 6 && creds.sourcePassword.size() <= 128
+        && creds.djUsername is string && creds.djUsername.size() >= 1 && creds.djUsername.size() <= 40
+        && creds.rotatedAt is string && creds.rotatedAt.size() <= 64;
+    }
+
+    function isValidLiveMetadata(meta) {
+      return meta is map
+        && meta.keys().hasAll(['title', 'artist', 'updatedAt'])
+        && meta.keys().hasOnly(['title', 'artist', 'updatedAt'])
+        && meta.title is string && meta.title.size() <= 120
+        && meta.artist is string && meta.artist.size() <= 120
+        && meta.updatedAt is string && meta.updatedAt.size() <= 64;
+    }
+
+    function isValidStationArrays(data) {
+      return data.playlists is list
+        && data.playlists.size() <= 25
+        && (data.playlists.size() == 0 || data.playlists[0] is map)
+        && data.tracks is list
+        && data.tracks.size() <= 200
+        && (data.tracks.size() == 0 || data.tracks[0] is map)
+        && data.queueIds is list
+        && data.queueIds.size() <= 200
+        && (data.queueIds.size() == 0 || (data.queueIds[0] is string && data.queueIds[0].size() <= 64));
+    }
+
+    function isValidHostedStation(data, stationId) {
+      return data.keys().hasAll([
+          'id',
+          'slug',
+          'name',
+          'tagline',
+          'genre',
+          'ownerUid',
+          'ownerLabel',
+          'autoDjEnabled',
+          'autoDjEpochMs',
+          'isLiveDjActive',
+          'hostingCredentials',
+          'playlists',
+          'tracks',
+          'queueIds',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'slug',
+          'name',
+          'tagline',
+          'genre',
+          'ownerUid',
+          'ownerLabel',
+          'autoDjEnabled',
+          'autoDjEpochMs',
+          'isLiveDjActive',
+          'hostingCredentials',
+          'playlists',
+          'tracks',
+          'queueIds',
+          'liveMetadata',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.id == stationId
+        && isValidId(data.slug)
+        && data.slug.size() <= 80
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 60
+        && data.tagline is string && data.tagline.size() <= 120
+        && data.genre is string && data.genre.size() <= 40
+        && isValidId(data.ownerUid)
+        && data.ownerUid == request.auth.uid
+        && data.ownerLabel is string && data.ownerLabel.size() >= 1 && data.ownerLabel.size() <= 60
+        && data.autoDjEnabled is bool
+        && (data.autoDjEpochMs is int || data.autoDjEpochMs is float)
+        && data.isLiveDjActive is bool
+        && isValidHostingCredentials(data.hostingCredentials)
+        && isValidStationArrays(data)
+        && (!('liveMetadata' in data) || isValidLiveMetadata(data.liveMetadata))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPublicStation(data, slug) {
+      return data.keys().hasAll([
+          'stationId',
+          'slug',
+          'name',
+          'tagline',
+          'genre',
+          'ownerUid',
+          'ownerLabel',
+          'autoDjEnabled',
+          'autoDjEpochMs',
+          'isLiveDjActive',
+          'icecastMount',
+          'shoutcastMount',
+          'shoutcastSid',
+          'sourceUsername',
+          'playlists',
+          'tracks',
+          'queueIds',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'stationId',
+          'slug',
+          'name',
+          'tagline',
+          'genre',
+          'ownerUid',
+          'ownerLabel',
+          'autoDjEnabled',
+          'autoDjEpochMs',
+          'isLiveDjActive',
+          'icecastMount',
+          'shoutcastMount',
+          'shoutcastSid',
+          'sourceUsername',
+          'playlists',
+          'tracks',
+          'queueIds',
+          'liveMetadata',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.stationId)
+        && data.stationId.size() <= 64
+        && isValidId(data.slug)
+        && data.slug == slug
+        && data.slug.size() <= 80
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 60
+        && data.tagline is string && data.tagline.size() <= 120
+        && data.genre is string && data.genre.size() <= 40
+        && isValidId(data.ownerUid)
+        && data.ownerUid == request.auth.uid
+        && data.ownerLabel is string && data.ownerLabel.size() >= 1 && data.ownerLabel.size() <= 60
+        && data.autoDjEnabled is bool
+        && (data.autoDjEpochMs is int || data.autoDjEpochMs is float)
+        && data.isLiveDjActive is bool
+        && data.icecastMount is string && data.icecastMount.size() >= 1 && data.icecastMount.size() <= 100
+        && data.shoutcastMount is string && data.shoutcastMount.size() >= 1 && data.shoutcastMount.size() <= 100
+        && data.shoutcastSid is string && data.shoutcastSid.size() >= 1 && data.shoutcastSid.size() <= 20
+        && data.sourceUsername is string && data.sourceUsername.size() >= 1 && data.sourceUsername.size() <= 40
+        && isValidStationArrays(data)
+        && (!('liveMetadata' in data) || isValidLiveMetadata(data.liveMetadata))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['stationsCreatedCount', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'stationsCreatedCount', 'updatedAt'])
+        );
+      allow delete: if false;
+
+      match /private/{docId} {
+        allow get: if isValidId(userId)
+          && isValidId(docId)
+          && docId == 'contact'
+          && isOwner(userId)
+          && get(/databases/$(database)/documents/users/$(userId)).data.uid == request.auth.uid;
+        allow list: if false;
+        allow create: if isValidId(userId)
+          && isValidId(docId)
+          && docId == 'contact'
+          && isOwner(userId)
+          && isValidUserPrivateContact(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && existsAfter(/databases/$(database)/documents/users/$(userId));
+        allow update: if isValidId(userId)
+          && isValidId(docId)
+          && docId == 'contact'
+          && isOwner(userId)
+          && isValidUserPrivateContact(incoming(), userId)
+          && incoming().ownerUid == existing().ownerUid
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && get(/databases/$(database)/documents/users/$(userId)).data.uid == request.auth.uid
+          && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'phone', 'legacyUserId', 'updatedAt']);
+        allow delete: if false;
+      }
+
+      match /studio/{docId} {
+        allow get: if isValidId(userId)
+          && isValidId(docId)
+          && docId == 'workspace'
+          && isOwner(userId)
+          && get(/databases/$(database)/documents/users/$(userId)).data.uid == request.auth.uid;
+        allow list: if false;
+        allow create: if isValidId(userId)
+          && isValidId(docId)
+          && docId == 'workspace'
+          && isOwner(userId)
+          && isValidStudioWorkspace(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && existsAfter(/databases/$(database)/documents/users/$(userId));
+        allow update: if isValidId(userId)
+          && isValidId(docId)
+          && docId == 'workspace'
+          && isOwner(userId)
+          && isValidStudioWorkspace(incoming(), userId)
+          && incoming().ownerUid == existing().ownerUid
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && get(/databases/$(database)/documents/users/$(userId)).data.uid == request.auth.uid
+          && incoming().diff(existing()).affectedKeys().hasOnly(['activeStationId', 'workspaceMode', 'stations', 'updatedAt']);
+        allow delete: if false;
+      }
+    }
+
+    match /hostedStations/{stationId} {
+      allow get: if isValidId(stationId)
+        && isVerifiedUser()
+        && existing().ownerUid == request.auth.uid;
+      allow list: if isVerifiedUser()
+        && resource.data.ownerUid == request.auth.uid;
+      allow create: if isValidId(stationId)
+        && isVerifiedUser()
+        && isValidHostedStation(incoming(), stationId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && existsAfter(/databases/$(database)/documents/users/$(request.auth.uid))
+        && existsAfter(/databases/$(database)/documents/publicStations/$(incoming().slug));
+      allow update: if isValidId(stationId)
+        && isVerifiedUser()
+        && isValidHostedStation(incoming(), stationId)
+        && existing().ownerUid == request.auth.uid
+        && incoming().id == existing().id
+        && incoming().slug == existing().slug
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && existsAfter(/databases/$(database)/documents/publicStations/$(incoming().slug))
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['hostingCredentials', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'name',
+            'tagline',
+            'genre',
+            'ownerLabel',
+            'autoDjEnabled',
+            'autoDjEpochMs',
+            'isLiveDjActive',
+            'playlists',
+            'tracks',
+            'queueIds',
+            'liveMetadata',
+            'updatedAt'
+          ])
+        );
+      allow delete: if isValidId(stationId)
+        && isVerifiedUser()
+        && existing().ownerUid == request.auth.uid
+        && !existsAfter(/databases/$(database)/documents/publicStations/$(existing().slug));
+    }
+
+    match /publicStations/{slug} {
+      allow get: if isValidId(slug);
+      allow list: if resource.data.slug is string
+        && resource.data.slug.size() <= 80
+        && resource.data.stationId is string
+        && resource.data.stationId.size() <= 64;
+      allow create: if isValidId(slug)
+        && isVerifiedUser()
+        && isValidPublicStation(incoming(), slug)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && existsAfter(/databases/$(database)/documents/hostedStations/$(incoming().stationId));
+      allow update: if isValidId(slug)
+        && isVerifiedUser()
+        && isValidPublicStation(incoming(), slug)
+        && existing().ownerUid == request.auth.uid
+        && incoming().stationId == existing().stationId
+        && incoming().slug == existing().slug
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && existsAfter(/databases/$(database)/documents/hostedStations/$(incoming().stationId))
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'name',
+            'tagline',
+            'genre',
+            'ownerLabel',
+            'autoDjEnabled',
+            'autoDjEpochMs',
+            'isLiveDjActive',
+            'playlists',
+            'tracks',
+            'queueIds',
+            'liveMetadata',
+            'updatedAt'
+          ])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['updatedAt'])
+        );
+      allow delete: if isValidId(slug)
+        && isVerifiedUser()
+        && existing().ownerUid == request.auth.uid
+        && !existsAfter(/databases/$(database)/documents/hostedStations/$(existing().stationId));
+    }
+  }
+}

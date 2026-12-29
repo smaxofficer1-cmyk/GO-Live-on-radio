@@ -1,0 +1,56 @@
+[
+  {
+    "id": "usr-ad8ba7a4df61",
+    "name": "DJ Verify",
+    "email": "djverify@example.com",
+    "phone": "+15550109988",
+    "passwordSalt": "62ba38f84ad62bda8ab69108508b8d44",
+    "passwordHash": "2e1c781d88f1785a84e4dc98b5962633e38eb6efe3c387bfbe8be5f2157462e6fc7bcefa9fec6db3d9cf666b10a18c6008c3f88698714b332449f97c25a8638e",
+    "createdAt": "2026-12-07T08:11:11.714Z"
+  },
+  {
+    "id": "usr-9b4a7552e4c5",
+    "name": "DJ Verify",
+    "email": "djverify2@example.com",
+    "phone": "+15550109977",
+    "passwordSalt": "d8c2a2537f44ff0c5f9a24cec3c1a705",
+    "passwordHash": "3540f1c6572246e6034804f2fa1a09b411a62ec56ee9638b72441849a5931c61492c03f20b07feeb7231f9582d1eed5c11d85a20a4b6dadf6bae9fbe1c496553",
+    "createdAt": "2026-12-07T08:12:23.749Z"
+  },
+  {
+    "id": "usr-078e589bd649",
+    "name": "DJ Verify Final",
+    "email": "djverifyfinal@example.com",
+    "phone": "+15550109966",
+    "passwordSalt": "0dd7ebb819bfda73b0189cb94c77286d",
+    "passwordHash": "59138e606b84af74941f2b5aa6d2b28b36801713724507fc287cfcbc4681f7b51ba217333a22b53a846321eb84d1694136b52e33e0c276b18be02ef65350897c",
+    "createdAt": "2026-12-07T08:13:29.955Z"
+  },
+  {
+    "id": "usr-773ab2aef3da",
+    "name": "DJ Netlify",
+    "email": "djnetlify@example.com",
+    "phone": "+15550108844",
+    "passwordSalt": "4868c54e47af73c53bbbb4a0a6c76e1f",
+    "passwordHash": "f1bf52124a2e1534302b217a8f4699b1846329dc7be954c1e4fea5166724bf79325650b2d947dea9cedc31f2253d4587cc7bef0d4ed3a37eefc9622c169182c4",
+    "createdAt": "2026-12-07T12:50:24.618Z"
+  },
+  {
+    "id": "usr-2673c045e67f",
+    "name": "Studio Host",
+    "email": "host1796648095417@example.com",
+    "phone": "+15558095417",
+    "passwordSalt": "67f254dd0bbddc6c4849938ca146faf0",
+    "passwordHash": "6c43f86fed86a9b42568016209a324e642d30b2d605c2f75a413f4f3a6df2168e41aaa706a935875bbe9bfbca3934cad34441928fff51ffaf417ab4ab15ace51",
+    "createdAt": "2026-12-07T12:54:55.775Z"
+  },
+  {
+    "id": "usr-a50c6c907da0",
+    "name": "Studio Host",
+    "email": "host1796648159536@example.com",
+    "phone": "+15558159536",
+    "passwordSalt": "13d8e6d8b790c86d9124e8cd6483020d",
+    "passwordHash": "a54da0dfe7fccd8dc2219f84149f98348aa3eee994536e56aa7ff65a17e8310778bf162ec1163bab62ded41b1a41545f09cdf67ea484ae4ba1637d0e932d3dec",
+    "createdAt": "2026-12-07T12:55:59.835Z"
+  }
+]

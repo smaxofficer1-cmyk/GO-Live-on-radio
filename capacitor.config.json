@@ -1,0 +1,33 @@
+{
+  "appId": "com.goliveonradio.studio",
+  "appName": "GO Live on radio",
+  "webDir": "dist",
+  "bundledWebDir": "dist",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true,
+    "allowNavigation": [
+      "*"
+    ]
+  },
+  "android": {
+    "allowMixedContent": true,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true,
+      "backgroundColor": "#06090c"
+    }
+  },
+  "offlineHybrid": {
+    "offlineCapablePercent": 50,
+    "onlineBroadcastUrl": "https://ais-pre-swhq5qnfdpu23ixwb7upvj-72385080803.europe-west1.run.app",
+    "localStores": [
+      "IndexedDB Audio Vault",
+      "Service Worker Cache",
+      "LocalStationConfig"
+    ]
+  }
+}

@@ -1,0 +1,477 @@
+[
+  {
+    "id": "st-aa8b9adcae",
+    "name": "Global Stream FM",
+    "slug": "global-stream-fm",
+    "genre": "Independent Radio",
+    "tracks": [],
+    "tagline": "24/7 Hosted Internet Radio & Live Studio",
+    "queueIds": [],
+    "sessions": [
+      {
+        "id": "ls-8ae7c896fd",
+        "device": "Browser",
+        "countryCode": "",
+        "durationSec": 15,
+        "lastPingIso": "2026-12-07T12:50:34.844Z",
+        "startedAtIso": "2026-12-07T12:50:34.844Z"
+      }
+    ],
+    "createdAt": "2026-12-07T12:50:30.321Z",
+    "playlists": [
+      {
+        "id": "pl-22de5ecc",
+        "name": "default",
+        "weight": 3,
+        "enabled": true,
+        "shuffle": true,
+        "isDefault": true
+      }
+    ],
+    "ownerLabel": "DJ Netlify",
+    "ownerUserId": "usr-773ab2aef3da",
+    "autoDjEnabled": true,
+    "autoDjEpochMs": 1796647830321,
+    "isLiveDjActive": false,
+    "hostingCredentials": {
+      "rotatedAt": "2026-12-07T12:50:30.321Z",
+      "djUsername": "dj_globalstream",
+      "icecastMount": "/live/global-stream-fm",
+      "shoutcastSid": "1",
+      "shoutcastMount": "/stream/global-stream-fm",
+      "sourcePassword": "NSHZyy9Jqa2p",
+      "sourceUsername": "source"
+    }
+  },
+  {
+    "id": "st-6278f5bdf1",
+    "name": "Final Verify FM",
+    "slug": "final-verify-fm",
+    "genre": "Independent Radio",
+    "tracks": [],
+    "tagline": "24/7 Hosted Internet Radio & Live Studio",
+    "queueIds": [],
+    "sessions": [],
+    "createdAt": "2026-12-07T08:13:36.238Z",
+    "playlists": [
+      {
+        "id": "pl-4b9db2f2",
+        "name": "default",
+        "weight": 3,
+        "enabled": true,
+        "shuffle": true,
+        "isDefault": true
+      }
+    ],
+    "ownerLabel": "DJ Verify Final",
+    "ownerUserId": "usr-078e589bd649",
+    "shuffleAudio": true,
+    "autoDjEnabled": true,
+    "autoDjEpochMs": 1796631216238,
+    "isLiveDjActive": false,
+    "hostingCredentials": {
+      "rotatedAt": "2026-12-07T08:13:36.238Z",
+      "djUsername": "dj_finalverifyf",
+      "icecastMount": "/live/final-verify-fm",
+      "shoutcastSid": "1",
+      "shoutcastMount": "/stream/final-verify-fm",
+      "sourcePassword": "TRTyZMYqufFF",
+      "sourceUsername": "source"
+    }
+  },
+  {
+    "id": "st-5422f66d32",
+    "name": "Verify Automation FM",
+    "slug": "verify-automation-fm",
+    "genre": "Independent Radio",
+    "tracks": [],
+    "tagline": "24/7 Hosted Internet Radio & Live Studio",
+    "queueIds": [],
+    "sessions": [],
+    "createdAt": "2026-12-07T08:12:32.325Z",
+    "playlists": [
+      {
+        "id": "pl-deb1aec1",
+        "name": "default",
+        "weight": 3,
+        "enabled": true,
+        "shuffle": true,
+        "isDefault": true
+      }
+    ],
+    "ownerLabel": "DJ Verify",
+    "ownerUserId": "usr-9b4a7552e4c5",
+    "shuffleAudio": true,
+    "autoDjEnabled": true,
+    "autoDjEpochMs": 1796631152325,
+    "isLiveDjActive": false,
+    "hostingCredentials": {
+      "rotatedAt": "2026-12-07T08:12:32.325Z",
+      "djUsername": "dj_verifyautoma",
+      "icecastMount": "/live/verify-automation-fm",
+      "shoutcastSid": "1",
+      "shoutcastMount": "/stream/verify-automation-fm",
+      "sourcePassword": "NYnEP6BZUHc9",
+      "sourceUsername": "source"
+    }
+  },
+  {
+    "id": "st-d189826f1e",
+    "name": "Verify Shoutcast FM",
+    "slug": "verify-shoutcast-fm",
+    "genre": "Afrobeats",
+    "tracks": [],
+    "tagline": "Live Studio Shoutcast Check",
+    "queueIds": [],
+    "sessions": [
+      {
+        "id": "ls-8ec347c636",
+        "device": "Browser",
+        "countryCode": "",
+        "durationSec": 45,
+        "lastPingIso": "2026-12-02T00:11:44.498Z",
+        "startedAtIso": "2026-12-02T00:11:12.514Z"
+      }
+    ],
+    "createdAt": "2026-12-02T00:09:41.342Z",
+    "playlists": [
+      {
+        "id": "pl-939db279",
+        "name": "default",
+        "weight": 3,
+        "enabled": true,
+        "shuffle": true,
+        "isDefault": true
+      }
+    ],
+    "ownerLabel": "Verify Creator",
+    "ownerUserId": "usr-14979c31d0ea",
+    "liveMetadata": {
+      "title": "My Radio Station — Live Broadcast",
+      "artist": "Live Host · Shoutcast",
+      "updatedAt": "2026-12-02T00:10:52.741Z"
+    },
+    "autoDjEnabled": true,
+    "autoDjEpochMs": 1796170181343,
+    "isLiveDjActive": false,
+    "hostingCredentials": {
+      "rotatedAt": "2026-12-02T00:09:41.343Z",
+      "djUsername": "dj_verifyshoutc",
+      "icecastMount": "/live/verify-shoutcast-fm",
+      "shoutcastSid": "1",
+      "shoutcastMount": "/stream/verify-shoutcast-fm",
+      "sourcePassword": "ZvoafQHJVrwe",
+      "sourceUsername": "source"
+    }
+  },
+  {
+    "id": "st-c4468a3aaa",
+    "name": "S music fm",
+    "slug": "s-music-fm",
+    "genre": "Music & Talk",
+    "tracks": [
+      {
+        "id": "ht-06ee7c72e99c",
+        "title": "Ajebo Hustlers Ft Joeboy Coco Samba Tunesloaded.com",
+        "artist": "Hosted Station Upload",
+        "fileName": "ht-06ee7c72e99c.mp3",
+        "mimeType": "audio/mpeg",
+        "sizeBytes": 7970560,
+        "playlistId": "pl-02ce0bcb",
+        "uploadedAt": "2026-12-07T14:28:10.883Z",
+        "durationSec": 189
+      },
+      {
+        "id": "tr-1796653421096-3",
+        "title": "Asake Why Love Tunesloaded.com.ng",
+        "artist": "Uploaded Audio",
+        "fileName": "tr-1796653421096-3.mp3",
+        "mimeType": "audio/mpeg",
+        "sizeBytes": 6873194,
+        "playlistId": "pl-02ce0bcb",
+        "uploadedAt": "2026-12-07T14:27:25.745Z",
+        "durationSec": 204
+      },
+      {
+        "id": "ht-d5c167ec72a7",
+        "title": "Ang lique Kidjo Ft Davido Joy Tunesloaded.com",
+        "artist": "Hosted Station Upload",
+        "fileName": "ht-d5c167ec72a7.mp3",
+        "mimeType": "audio/mpeg",
+        "sizeBytes": 3129262,
+        "playlistId": "pl-02ce0bcb",
+        "uploadedAt": "2026-12-07T14:27:20.293Z",
+        "durationSec": 171
+      },
+      {
+        "id": "tr-1796653397188-3",
+        "title": "Alusi In Balmain",
+        "artist": "Uploaded Audio",
+        "fileName": "tr-1796653397188-3.mp3",
+        "mimeType": "audio/mpeg",
+        "sizeBytes": 5301080,
+        "playlistId": "pl-02ce0bcb",
+        "uploadedAt": "2026-12-07T14:27:17.734Z",
+        "durationSec": 204
+      },
+      {
+        "id": "ht-60a8117cdbfb",
+        "title": "AB1 20 20Na 20Package",
+        "artist": "Hosted Station Upload",
+        "fileName": "ht-60a8117cdbfb.mp3",
+        "mimeType": "audio/mpeg",
+        "sizeBytes": 6797380,
+        "playlistId": "pl-02ce0bcb",
+        "uploadedAt": "2026-12-07T14:26:54.450Z",
+        "durationSec": 158
+      },
+      {
+        "id": "ht-79d0d7a8a651",
+        "title": "Ang lique Kidjo Ft Ayra Starr Aye Kan Are You Coming Back Tunesloaded.com",
+        "artist": "Hosted Station Upload",
+        "fileName": "ht-79d0d7a8a651.mp3",
+        "mimeType": "audio/mpeg",
+        "sizeBytes": 6732184,
+        "playlistId": "pl-02ce0bcb",
+        "uploadedAt": "2026-12-07T14:26:48.857Z",
+        "durationSec": 184
+      },
+      {
+        "id": "tr-1796653397184-2",
+        "title": "Ajebo Hustlers Ft Joeboy Coco Samba Tunesloaded.com",
+        "artist": "Uploaded Audio",
+        "fileName": "tr-1796653397184-2.mp3",
+        "mimeType": "audio/mpeg",
+        "sizeBytes": 7970560,
+        "playlistId": "pl-02ce0bcb",
+        "uploadedAt": "2026-12-07T14:26:20.366Z",
+        "durationSec": 204
+      },
+      {
+        "id": "tr-1796653421094-2",
+        "title": "Ang lique Kidjo Ft Davido Joy Tunesloaded.com",
+        "artist": "Uploaded Audio",
+        "fileName": "tr-1796653421094-2.mp3",
+        "mimeType": "audio/mpeg",
+        "sizeBytes": 3129262,
+        "playlistId": "pl-02ce0bcb",
+        "uploadedAt": "2026-12-07T14:26:18.321Z",
+        "durationSec": 204
+      },
+      {
+        "id": "ht-67494f0a09e8",
+        "title": "2Baba   Thank God ft. Faze (Audio)   Vistanaij",
+        "artist": "Hosted Station Upload",
+        "fileName": "ht-67494f0a09e8.mp3",
+        "mimeType": "audio/mpeg",
+        "sizeBytes": 4287044,
+        "playlistId": "pl-02ce0bcb",
+        "uploadedAt": "2026-12-07T14:25:42.633Z",
+        "durationSec": 185
+      },
+      {
+        "id": "tr-1796653421092-1",
+        "title": "Ang lique Kidjo Ft Ayra Starr Aye Kan Are You Coming Back Tunesloaded.com",
+        "artist": "Uploaded Audio",
+        "fileName": "tr-1796653421092-1.mp3",
+        "mimeType": "audio/mpeg",
+        "sizeBytes": 6732184,
+        "playlistId": "pl-02ce0bcb",
+        "uploadedAt": "2026-12-07T14:25:41.869Z",
+        "durationSec": 204
+      },
+      {
+        "id": "ht-ac7afc6346c6",
+        "title": "Ajebo Hustlers Ft Joeboy Coco Samba Tunesloaded.com",
+        "artist": "Hosted Station Upload",
+        "fileName": "ht-ac7afc6346c6.mp3",
+        "mimeType": "audio/mpeg",
+        "sizeBytes": 7970560,
+        "playlistId": "pl-02ce0bcb",
+        "uploadedAt": "2026-12-07T14:25:37.587Z",
+        "durationSec": 189
+      },
+      {
+        "id": "tr-1796653397182-1",
+        "title": "AB1 20 20Na 20Package",
+        "artist": "Uploaded Audio",
+        "fileName": "tr-1796653397182-1.mp3",
+        "mimeType": "audio/mpeg",
+        "sizeBytes": 6797380,
+        "playlistId": "pl-02ce0bcb",
+        "uploadedAt": "2026-12-07T14:24:46.856Z",
+        "durationSec": 204
+      },
+      {
+        "id": "tr-1796653421088-0",
+        "title": "Ajebo Hustlers Ft Joeboy Coco Samba Tunesloaded.com",
+        "artist": "Uploaded Audio",
+        "fileName": "tr-1796653421088-0.mp3",
+        "mimeType": "audio/mpeg",
+        "sizeBytes": 7970560,
+        "playlistId": "pl-02ce0bcb",
+        "uploadedAt": "2026-12-07T14:24:28.244Z",
+        "durationSec": 204
+      },
+      {
+        "id": "tr-1796653397178-0",
+        "title": "2Baba   Thank God ft. Faze (Audio)   Vistanaij",
+        "artist": "Uploaded Audio",
+        "fileName": "tr-1796653397178-0.mp3",
+        "mimeType": "audio/mpeg",
+        "sizeBytes": 4287044,
+        "playlistId": "pl-02ce0bcb",
+        "uploadedAt": "2026-12-07T14:23:56.798Z",
+        "durationSec": 204
+      }
+    ],
+    "logoUrl": "/api/hosting/stations/s-music-fm/logo?v=1796590938954",
+    "tagline": "Your lagos life is music",
+    "queueIds": [],
+    "sessions": [
+      {
+        "id": "ls-3e2b2a225c",
+        "device": "Android",
+        "countryCode": "",
+        "durationSec": 450,
+        "lastPingIso": "2026-12-01T19:18:59.124Z",
+        "startedAtIso": "2026-12-01T19:12:22.523Z"
+      },
+      {
+        "id": "ls-b7f54bb0ab",
+        "device": "Android",
+        "countryCode": "",
+        "durationSec": 15,
+        "lastPingIso": "2026-12-01T19:20:54.351Z",
+        "startedAtIso": "2026-12-01T19:20:54.351Z"
+      },
+      {
+        "id": "ls-da75072aa6",
+        "device": "Android",
+        "countryCode": "",
+        "durationSec": 15,
+        "lastPingIso": "2026-12-01T19:21:39.387Z",
+        "startedAtIso": "2026-12-01T19:21:39.387Z"
+      },
+      {
+        "id": "ls-dd35390c50",
+        "device": "Android",
+        "countryCode": "",
+        "durationSec": 60,
+        "lastPingIso": "2026-12-01T19:23:00.203Z",
+        "startedAtIso": "2026-12-01T19:21:54.890Z"
+      },
+      {
+        "id": "ls-27a117ef0b",
+        "device": "Android",
+        "countryCode": "",
+        "durationSec": 30,
+        "lastPingIso": "2026-12-01T19:23:14.499Z",
+        "startedAtIso": "2026-12-01T19:23:13.128Z"
+      },
+      {
+        "id": "ls-92ef0d46b7",
+        "device": "Android",
+        "countryCode": "",
+        "durationSec": 165,
+        "lastPingIso": "2026-12-01T19:25:21.624Z",
+        "startedAtIso": "2026-12-01T19:23:17.912Z"
+      },
+      {
+        "id": "ls-0b22969f29",
+        "device": "Android",
+        "countryCode": "",
+        "durationSec": 15,
+        "lastPingIso": "2026-12-01T22:02:04.130Z",
+        "startedAtIso": "2026-12-01T22:02:04.130Z"
+      },
+      {
+        "id": "ls-5b60178358",
+        "device": "Browser",
+        "countryCode": "",
+        "durationSec": 15,
+        "lastPingIso": "2026-12-04T07:11:22.500Z",
+        "startedAtIso": "2026-12-04T07:11:22.500Z"
+      },
+      {
+        "id": "ls-08140d2b06",
+        "device": "Android",
+        "countryCode": "",
+        "durationSec": 15,
+        "lastPingIso": "2026-12-06T21:02:49.579Z",
+        "startedAtIso": "2026-12-06T21:02:49.579Z"
+      },
+      {
+        "id": "ls-46ccb4177f",
+        "device": "Android",
+        "countryCode": "",
+        "durationSec": 15,
+        "lastPingIso": "2026-12-06T21:04:02.591Z",
+        "startedAtIso": "2026-12-06T21:04:02.591Z"
+      },
+      {
+        "id": "ls-d62c7f5cc3",
+        "device": "Android",
+        "countryCode": "",
+        "durationSec": 15,
+        "lastPingIso": "2026-12-06T21:04:43.791Z",
+        "startedAtIso": "2026-12-06T21:04:43.791Z"
+      },
+      {
+        "id": "ls-489c6409d8",
+        "device": "Android",
+        "countryCode": "",
+        "durationSec": 15,
+        "lastPingIso": "2026-12-06T21:05:26.342Z",
+        "startedAtIso": "2026-12-06T21:05:26.342Z"
+      },
+      {
+        "id": "ls-eefaed1674",
+        "device": "Browser",
+        "countryCode": "",
+        "durationSec": 15,
+        "lastPingIso": "2026-12-07T13:05:37.398Z",
+        "startedAtIso": "2026-12-07T13:05:37.398Z"
+      },
+      {
+        "id": "ls-f6ff34b353",
+        "device": "Browser",
+        "countryCode": "",
+        "durationSec": 60,
+        "lastPingIso": "2026-12-07T13:09:20.954Z",
+        "startedAtIso": "2026-12-07T13:08:46.811Z"
+      }
+    ],
+    "createdAt": "2026-12-01T18:58:15.224Z",
+    "playlists": [
+      {
+        "id": "pl-02ce0bcb",
+        "name": "default",
+        "weight": 3,
+        "enabled": true,
+        "shuffle": true,
+        "isDefault": true
+      }
+    ],
+    "ownerLabel": "S music fm",
+    "ownerUserId": "usr-75197f5ded39",
+    "liveMetadata": {
+      "title": "My Radio Station — Live Broadcast",
+      "artist": "Live Host · Icecast",
+      "updatedAt": "2026-12-07T14:34:23.442Z"
+    },
+    "shuffleAudio": true,
+    "autoDjEnabled": true,
+    "autoDjEpochMs": 1796653436798,
+    "isLiveDjActive": true,
+    "hostingCredentials": {
+      "rotatedAt": "2026-12-01T18:58:15.224Z",
+      "djUsername": "dj_smusicfm",
+      "icecastMount": "/live/s-music-fm",
+      "shoutcastSid": "1",
+      "shoutcastMount": "/stream/s-music-fm",
+      "sourcePassword": "aT4MjwQNBkwh",
+      "sourceUsername": "source"
+    }
+  }
+]

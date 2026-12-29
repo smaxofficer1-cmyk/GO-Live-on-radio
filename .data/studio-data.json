@@ -1,0 +1,3390 @@
+{
+  "usr-75197f5ded39": {
+    "ownerUid": "usr-75197f5ded39",
+    "activeStationId": "studio-primary",
+    "workspaceMode": "live",
+    "stations": [
+      {
+        "id": "studio-primary",
+        "name": "My Radio Station",
+        "team": [],
+        "buttm": {
+          "servers": [
+            {
+              "id": "buttm-srv-1796583937297",
+              "name": "My Radio Station (Icecast)",
+              "enabled": true,
+              "protocol": "Icecast",
+              "shoutcastVersion": "v2",
+              "host": "link.zeno.fm",
+              "port": 80,
+              "mountPoint": "tzgxpw2cprhvv/source",
+              "username": "source",
+              "password": "SpLLp19q",
+              "bitrateKbps": 192,
+              "codec": "MP3"
+            },
+            {
+              "id": "buttm-srv-1796583938294",
+              "name": "My Radio Station (Icecast)",
+              "enabled": true,
+              "protocol": "Icecast",
+              "shoutcastVersion": "v2",
+              "host": "link.zeno.fm",
+              "port": 80,
+              "mountPoint": "tzgxpw2cprhvv/source",
+              "username": "source",
+              "password": "SpLLp19q",
+              "bitrateKbps": 192,
+              "codec": "MP3"
+            },
+            {
+              "id": "buttm-srv-1796583938932",
+              "name": "My Radio Station (Icecast)",
+              "enabled": true,
+              "protocol": "Icecast",
+              "shoutcastVersion": "v2",
+              "host": "link.zeno.fm",
+              "port": 80,
+              "mountPoint": "tzgxpw2cprhvv/source",
+              "username": "source",
+              "password": "SpLLp19q",
+              "bitrateKbps": 192,
+              "codec": "MP3"
+            },
+            {
+              "id": "buttm-srv-1796583939459",
+              "name": "My Radio Station (Icecast)",
+              "enabled": true,
+              "protocol": "Icecast",
+              "shoutcastVersion": "v2",
+              "host": "link.zeno.fm",
+              "port": 80,
+              "mountPoint": "tzgxpw2cprhvv/source",
+              "username": "source",
+              "password": "SpLLp19q",
+              "bitrateKbps": 192,
+              "codec": "MP3"
+            },
+            {
+              "id": "buttm-srv-1796583939944",
+              "name": "My Radio Station (Icecast)",
+              "enabled": true,
+              "protocol": "Icecast",
+              "shoutcastVersion": "v2",
+              "host": "link.zeno.fm",
+              "port": 80,
+              "mountPoint": "tzgxpw2cprhvv/source",
+              "username": "source",
+              "password": "SpLLp19q",
+              "bitrateKbps": 192,
+              "codec": "MP3"
+            }
+          ],
+          "crossfadePercent": 50,
+          "automationEnabled": false,
+          "scheduleWindows": [
+            {
+              "id": "win-1796584173324",
+              "label": "Morning Drive Automation",
+              "days": [
+                "Mon",
+                "Tue",
+                "Wed",
+                "Thu",
+                "Fri"
+              ],
+              "startTime": "08:00",
+              "stopTime": "10:00",
+              "autoPlayDeck": true,
+              "enabled": true
+            },
+            {
+              "id": "win-1796584175492",
+              "label": "Morning Drive Automation",
+              "days": [
+                "Mon",
+                "Tue",
+                "Wed",
+                "Thu",
+                "Fri"
+              ],
+              "startTime": "08:00",
+              "stopTime": "10:00",
+              "autoPlayDeck": true,
+              "enabled": true
+            },
+            {
+              "id": "win-1796584177357",
+              "label": "Morning Drive Automation",
+              "days": [
+                "Mon",
+                "Tue",
+                "Wed",
+                "Thu",
+                "Fri"
+              ],
+              "startTime": "08:00",
+              "stopTime": "10:00",
+              "autoPlayDeck": true,
+              "enabled": true
+            }
+          ]
+        },
+        "mixer": {
+          "locks": {},
+          "pitch": 0,
+          "reverb": 28,
+          "eqBands": [
+            3,
+            2,
+            1,
+            0,
+            -1,
+            1,
+            2,
+            3,
+            2,
+            1
+          ],
+          "pitchOn": false,
+          "autoTune": 50,
+          "eqPreset": "Broadcast Warm",
+          "micLevel": 90,
+          "micMuted": false,
+          "reverbOn": true,
+          "bassBoost": 0,
+          "eqEnabled": true,
+          "micActive": true,
+          "musicMono": false,
+          "autoTuneOn": false,
+          "micBoostDb": 5.3,
+          "micBoostOn": true,
+          "musicLevel": 75,
+          "autoDucking": true,
+          "bassBoostOn": false,
+          "clarityMode": "Vocal",
+          "jingleLevel": 50,
+          "musicActive": true,
+          "noiseFilter": true,
+          "noiseGateDb": -40,
+          "virtualizer": 0,
+          "monitorLevel": 71,
+          "voiceChanger": "None",
+          "monitorSource": "Music",
+          "soundCardMode": "PRO",
+          "virtualizerOn": false,
+          "denoiseEnabled": true,
+          "monitorEnabled": false,
+          "compressorRatio": 4,
+          "denoiseStrength": 85,
+          "compressorEnabled": true,
+          "compressorThresholdDb": -18
+        },
+        "relays": [],
+        "tracks": [
+          {
+            "id": "tr-1796152784104-0",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Ajebo Hustlers Ft Joeboy Coco Samba Tunesloaded.com",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 189
+          },
+          {
+            "id": "tr-1796152784112-1",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Ang lique Kidjo Ft Ayra Starr Aye Kan Are You Coming Back Tunesloaded.com",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 184
+          },
+          {
+            "id": "tr-1796152784115-2",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Ang lique Kidjo Ft Davido Joy Tunesloaded.com",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 171
+          },
+          {
+            "id": "tr-1796152784117-3",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Asake Why Love Tunesloaded.com.ng",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 210
+          },
+          {
+            "id": "tr-1796152784120-4",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Asake Ft Tiakola BADMAN GANGSTA Tunesloaded.com.ng",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 143
+          },
+          {
+            "id": "tr-1796152784121-5",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Ayra Starr Hot Body Tunesloaded.com.ng",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 160
+          },
+          {
+            "id": "tr-1796152784124-6",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Ayra Starr Ft Rema Whos Dat Girl Tunesloaded.com.ng",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 172
+          },
+          {
+            "id": "tr-1796152784129-7",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Babi Tape Ft DIDI B Zinoleesky Sang Tunesloaded.com.ng",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 209
+          },
+          {
+            "id": "tr-1796152784130-8",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Blaqbonez Ft Olamide Nati Tunesloaded.com.ng",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 187
+          },
+          {
+            "id": "tr-1796152784133-9",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Blaqbonez Ft Zinoleesky Star Life II Tunesloaded.com.ng",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 162
+          },
+          {
+            "id": "tr-1796152784135-10",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "BNXN fka Buju Phenomena Tunesloaded.com",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 203
+          },
+          {
+            "id": "tr-1796152784137-11",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Boj Ft Olamide Contraband Tunesloaded.com.ng",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 139
+          },
+          {
+            "id": "tr-1796152784138-12",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Boy Spyce X Falz Arise Tunesloaded.com",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 166
+          },
+          {
+            "id": "tr-1796152784140-13",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Burna Boy Ft Shaboozey Change Your Mind Tunesloaded.com.ng",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 148
+          },
+          {
+            "id": "tr-1796152784142-14",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "CKay EGWU EJI Tunesloaded.com",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 173
+          },
+          {
+            "id": "tr-1796152784143-15",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Darkoo Ft Ruger Solar Tunesloaded.com",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 141
+          },
+          {
+            "id": "tr-1796152784145-16",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Davido Ft Ecool Mavo Scotts M Morravey Iphxne Dj Galorizzy Tunesloaded.com.ng",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 253
+          },
+          {
+            "id": "tr-1796152784146-17",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "DJ Big N Ft Phyno I Like To Party Tunesloaded.com",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 179
+          },
+          {
+            "id": "tr-1796152784154-18",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "DJ Tunez Ft Wizkid FOLA One Condition Tunesloaded.com.ng",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 234
+          },
+          {
+            "id": "tr-1796152784155-19",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "DJ Tunez Ft Wizkid ODUMODUBLVCK Easy With Me Tunesloaded.com.ng",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 217
+          },
+          {
+            "id": "tr-1796152784157-20",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Evado By Now Tunesloaded.com",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 211
+          },
+          {
+            "id": "tr-1796152784158-21",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Evado Promise Land Tunesloaded.com",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 201
+          },
+          {
+            "id": "tr-1796152784159-22",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Evado Ft Jeriq Thankful Tunesloaded.com",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 252
+          },
+          {
+            "id": "tr-1796152784160-23",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Fireboy DML Dopamine Tunesloaded.com.ng",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 172
+          },
+          {
+            "id": "tr-1796152784162-24",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Fireboy DML Ft Lagbaja Back n Forth Tunesloaded.com",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 213
+          },
+          {
+            "id": "tr-1796152784163-25",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "FOLA you Tunesloaded.com.ng",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 165
+          },
+          {
+            "id": "tr-1796152784164-26",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Guchi No Touching Tunesloaded.com",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 161
+          },
+          {
+            "id": "tr-1796152784165-27",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Hyce Ft BoyPee Brown Joel Constantly Tunesloaded.com",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 194
+          },
+          {
+            "id": "tr-1796152784166-28",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Id Cabasa Ft Olamide Ayanfe Ok Tunesloaded.com.ng",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 184
+          },
+          {
+            "id": "tr-1796152784167-29",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "J Hus Ft Asake Gold Tunesloaded.com.ng",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 188
+          },
+          {
+            "id": "tr-1796152784167-30",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Jeriq WINNER Tunesloaded.com",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 151
+          },
+          {
+            "id": "tr-1796152784169-31",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Joeboy Ft Wizard Chan Forever Tunesloaded.com",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 154
+          },
+          {
+            "id": "tr-1796152784170-32",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "LAX Ft Olamide Belinda Tunesloaded.com.ng",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 197
+          },
+          {
+            "id": "tr-1796152784171-33",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Laycon Ft Joeboy Tytanium Night and Day Tunesloaded.com",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 184
+          },
+          {
+            "id": "tr-1796152784172-34",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Mavo Ft Davido Shakabulizzy Remix Tunesloaded.com.ng",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 175
+          },
+          {
+            "id": "tr-1796152784173-35",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Mayorkun Ft Fireboy DML Diamonds Tunesloaded.com.ng",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 141
+          },
+          {
+            "id": "tr-1796152784174-36",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "MS Banks Ft Zinoleesky IDK Tunesloaded.com",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 228
+          },
+          {
+            "id": "tr-1796152784175-37",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Naira Marley Ft Zinoleesky Adugbo Tunesloaded.com",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 202
+          },
+          {
+            "id": "tr-1796152784176-38",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Olamide Ft Seyi Vibez Asake Young Jonn Daecolm 99 Tunesloaded.com.ng",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 249
+          },
+          {
+            "id": "tr-1796152784177-39",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Omah Lay Moving Tunesloaded.com",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 140
+          },
+          {
+            "id": "tr-1796152784178-40",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Pheelz Ft Fireboy DML Gozi Tunesloaded.com.ng",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 175
+          },
+          {
+            "id": "tr-1796152784179-41",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Pheelz Ft Fireboy DML ILWY Tunesloaded.com.ng",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 170
+          },
+          {
+            "id": "tr-1796152784180-42",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Rema FUN Tunesloaded.com.ng",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 188
+          },
+          {
+            "id": "tr-1796152784180-43",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Rema Kelebu Full Song Tunesloaded.com.ng",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 172
+          },
+          {
+            "id": "tr-1796152784181-44",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Sarz Ft Fireboy DML Byron Messia BMF Tunesloaded.com.ng",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 129
+          },
+          {
+            "id": "tr-1796152784182-45",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Seyi Vibez HAPPY SONG Tunesloaded.com.ng",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 120
+          },
+          {
+            "id": "tr-1796152784183-46",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Shallipopi Ft Wizkid Like That bomboclatt Tunesloaded.com.ng",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 218
+          },
+          {
+            "id": "tr-1796152784184-47",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Smur Lee Ft Odumodublvck Shallipopi JUJU Tunesloaded.com",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 158
+          },
+          {
+            "id": "tr-1796152784185-48",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Tekno Ikebe Tunesloaded.com.ng",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 154
+          },
+          {
+            "id": "tr-1796152784185-49",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Tori Keeche Ft Naira Marley Zinoleesky ATA RODO Tunesloaded.com.ng",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 241
+          },
+          {
+            "id": "tr-1796152784186-50",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Victony Ft Olamide Skido Tunesloaded.com.ng",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 166
+          },
+          {
+            "id": "tr-1796152784187-51",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Young Jonn ONLY FANS Tunesloaded.com.ng",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 149
+          },
+          {
+            "id": "tr-1796152784188-52",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Young Jonn Ft Olamide Level Up Tunesloaded.com.ng",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 120
+          },
+          {
+            "id": "tr-1796152784189-53",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Zerrydl Igho Tunesloaded.com",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 171
+          },
+          {
+            "id": "tr-1796152784190-54",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "ZerryDL Ft Jenerall Tega Boi DC Stack Tunesloaded.com",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 172
+          },
+          {
+            "id": "tr-1796152784190-55",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Zinoleesky Tungba Tunesloaded.com",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 166
+          },
+          {
+            "id": "tr-1796152784191-56",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "Zlatan Till Thy Kingdom Come Tunesloaded.com",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 150
+          }
+        ],
+        "widget": {
+          "theme": "dark",
+          "layout": "studio-card",
+          "accentColor": "#00E5FF",
+          "customTitle": "GO Live on radio",
+          "autoplayOnLoad": false,
+          "showNowPlaying": true,
+          "showRequestButton": true
+        },
+        "encoder": {
+          "mode": "external",
+          "port": 80,
+          "codec": "MP3",
+          "channels": 2,
+          "password": "SpLLp19q",
+          "protocol": "Icecast",
+          "username": "source",
+          "bufferSize": 2048,
+          "mountPoint": "tzgxpw2cprhvv/source",
+          "sampleRate": 44100,
+          "bitrateKbps": 192,
+          "serverAddress": "link.zeno.fm",
+          "publicDirectory": true
+        },
+        "jingles": [],
+        "tagline": "Live Broadcast & 24/7 AutoDJ",
+        "adConfig": {
+          "adsTxtDomain": "",
+          "adsTxtEntries": "",
+          "scte35Markers": false,
+          "adsTxtVerified": false,
+          "midRollEnabled": false,
+          "preRollEnabled": false,
+          "fillerSlateName": "",
+          "adsTxtLastChecked": "Not verified yet",
+          "midRollIntervalMin": 20
+        },
+        "callSign": "LIVE-FM",
+        "category": "Live Radio Station",
+        "episodes": [],
+        "schedule": [],
+        "timezone": "Africa/Lagos",
+        "azuraCast": {
+          "baseUrl": "",
+          "replayGain": true,
+          "stationShortcode": "my_station",
+          "jingleEveryNTracks": 4,
+          "autoSeamlessFallback": true
+        },
+        "campaigns": [],
+        "cityReach": [],
+        "geoIpMode": "blocklist",
+        "playlists": [
+          {
+            "id": "pl-default",
+            "name": "General Rotation",
+            "type": "General Rotation",
+            "weight": 5,
+            "shuffle": true,
+            "crossfadeSec": 4
+          }
+        ],
+        "upNextIds": [
+          "tr-1796152784112-1",
+          "tr-1796152784115-2",
+          "tr-1796152784117-3",
+          "tr-1796152784120-4",
+          "tr-1796152784121-5",
+          "tr-1796152784124-6",
+          "tr-1796152784129-7",
+          "tr-1796152784130-8",
+          "tr-1796152784133-9",
+          "tr-1796152784135-10",
+          "tr-1796152784137-11",
+          "tr-1796152784138-12",
+          "tr-1796152784140-13",
+          "tr-1796152784142-14",
+          "tr-1796152784143-15",
+          "tr-1796152784145-16",
+          "tr-1796152784146-17",
+          "tr-1796152784154-18",
+          "tr-1796152784155-19",
+          "tr-1796152784157-20",
+          "tr-1796152784158-21",
+          "tr-1796152784159-22",
+          "tr-1796152784160-23",
+          "tr-1796152784162-24",
+          "tr-1796152784163-25",
+          "tr-1796152784164-26",
+          "tr-1796152784165-27",
+          "tr-1796152784166-28",
+          "tr-1796152784167-29",
+          "tr-1796152784167-30",
+          "tr-1796152784169-31",
+          "tr-1796152784170-32",
+          "tr-1796152784171-33",
+          "tr-1796152784172-34",
+          "tr-1796152784173-35",
+          "tr-1796152784174-36",
+          "tr-1796152784175-37",
+          "tr-1796152784176-38",
+          "tr-1796152784177-39",
+          "tr-1796152784178-40",
+          "tr-1796152784179-41",
+          "tr-1796152784180-42",
+          "tr-1796152784180-43",
+          "tr-1796152784181-44",
+          "tr-1796152784182-45",
+          "tr-1796152784183-46",
+          "tr-1796152784184-47",
+          "tr-1796152784185-48",
+          "tr-1796152784185-49",
+          "tr-1796152784186-50",
+          "tr-1796152784187-51",
+          "tr-1796152784188-52",
+          "tr-1796152784189-53",
+          "tr-1796152784190-54",
+          "tr-1796152784190-55",
+          "tr-1796152784191-56"
+        ],
+        "coverImage": "/src/assets/images/station_cover_studio_1795805232624.jpg",
+        "geoIpRules": [],
+        "rssFeedUrl": "",
+        "analytics7d": [
+          {
+            "peak": 0,
+            "label": "Mon",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "Tue",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "Wed",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "Thu",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "Fri",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "Sat",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "Sun",
+            "listeners": 0,
+            "avgMinutes": 0
+          }
+        ],
+        "isLiveOnAir": false,
+        "videoStream": {
+          "primaryPlatform": "youtube",
+          "simulcastEnabled": false,
+          "showOnLiveScreen": true,
+          "pictureSource": "camera",
+          "bannerImageUrl": "/src/assets/images/station_cover_studio_1795805232624.jpg",
+          "quality": "auto",
+          "cameraDeviceId": "",
+          "platforms": {
+            "facebook": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "youtube": {
+              "enabled": true,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "x": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "tiktok": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "instagram": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "custom": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            }
+          }
+        },
+        "analytics24h": [
+          {
+            "peak": 0,
+            "label": "00:00",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "04:00",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "08:00",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "12:00",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "16:00",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "20:00",
+            "listeners": 0,
+            "avgMinutes": 0
+          }
+        ],
+        "shuffleAudio": false,
+        "autoDjEnabled": true,
+        "automationEngine": "AutoDJ Native",
+        "currentTrackIndex": 0,
+        "autoJinglesAfterThreeSongs": false
+      }
+    ],
+    "updatedAt": "2026-12-06T19:45:14.167Z"
+  },
+  "usr-14979c31d0ea": {
+    "ownerUid": "usr-14979c31d0ea",
+    "activeStationId": "studio-primary",
+    "workspaceMode": "live",
+    "stations": [
+      {
+        "id": "studio-primary",
+        "name": "My Radio Station",
+        "callSign": "LIVE-FM",
+        "tagline": "Live Broadcast & 24/7 AutoDJ",
+        "category": "Live Radio Station",
+        "timezone": "UTC",
+        "coverImage": "/src/assets/images/station_cover_studio_1795805232624.jpg",
+        "isLiveOnAir": false,
+        "autoDjEnabled": true,
+        "shuffleAudio": false,
+        "autoJinglesAfterThreeSongs": false,
+        "automationEngine": "AutoDJ Native",
+        "azuraCast": {
+          "baseUrl": "",
+          "stationShortcode": "my_station",
+          "jingleEveryNTracks": 4,
+          "replayGain": true,
+          "autoSeamlessFallback": true
+        },
+        "currentTrackIndex": 0,
+        "upNextIds": [],
+        "encoder": {
+          "protocol": "Shoutcast",
+          "mode": "studio-relay",
+          "serverAddress": "",
+          "port": 8000,
+          "mountPoint": "/live",
+          "username": "source",
+          "password": "",
+          "bitrateKbps": 192,
+          "codec": "MP3",
+          "bufferSize": 2048,
+          "channels": 2,
+          "sampleRate": 44100,
+          "publicDirectory": true
+        },
+        "mixer": {
+          "monitorEnabled": true,
+          "monitorLevel": 75,
+          "monitorSource": "Both",
+          "autoDucking": true,
+          "noiseFilter": true,
+          "denoiseEnabled": true,
+          "denoiseStrength": 85,
+          "compressorEnabled": true,
+          "compressorThresholdDb": -18,
+          "compressorRatio": 4,
+          "musicMono": false,
+          "micActive": true,
+          "micMuted": false,
+          "micLevel": 100,
+          "musicActive": true,
+          "musicLevel": 75,
+          "eqEnabled": true,
+          "eqPreset": "Normal",
+          "eqBands": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "bassBoost": 0,
+          "bassBoostOn": false,
+          "micBoostDb": 5.3,
+          "micBoostOn": true,
+          "virtualizer": 0,
+          "virtualizerOn": false,
+          "pitch": 0,
+          "pitchOn": false,
+          "autoTune": 50,
+          "autoTuneOn": false,
+          "noiseGateDb": -40,
+          "clarityMode": "Vocal",
+          "reverb": 30,
+          "reverbOn": false,
+          "jingleLevel": 50,
+          "voiceChanger": "None",
+          "locks": {}
+        },
+        "relays": [],
+        "geoIpMode": "blocklist",
+        "geoIpRules": [],
+        "playlists": [
+          {
+            "id": "pl-default",
+            "name": "General Rotation",
+            "type": "General Rotation",
+            "weight": 5,
+            "shuffle": true,
+            "crossfadeSec": 4
+          }
+        ],
+        "tracks": [],
+        "schedule": [],
+        "rssFeedUrl": "",
+        "episodes": [],
+        "adConfig": {
+          "preRollEnabled": false,
+          "midRollEnabled": false,
+          "midRollIntervalMin": 20,
+          "scte35Markers": false,
+          "fillerSlateName": "",
+          "adsTxtDomain": "",
+          "adsTxtEntries": "",
+          "adsTxtVerified": false,
+          "adsTxtLastChecked": "Not verified yet"
+        },
+        "campaigns": [],
+        "analytics24h": [
+          {
+            "label": "00:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "04:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "08:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "12:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "16:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "20:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          }
+        ],
+        "analytics7d": [
+          {
+            "label": "Mon",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Tue",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Wed",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Thu",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Fri",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Sat",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Sun",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          }
+        ],
+        "cityReach": [],
+        "widget": {
+          "theme": "dark",
+          "layout": "studio-card",
+          "accentColor": "#00E5FF",
+          "showNowPlaying": true,
+          "showRequestButton": true,
+          "autoplayOnLoad": false,
+          "customTitle": "GO Live on radio"
+        },
+        "team": [],
+        "jingles": []
+      }
+    ],
+    "updatedAt": "2026-12-02T00:11:51.606Z"
+  },
+  "usr-27ed61340ab1": {
+    "ownerUid": "usr-27ed61340ab1",
+    "activeStationId": "studio-primary",
+    "workspaceMode": "station",
+    "stations": [
+      {
+        "id": "studio-primary",
+        "name": "My Radio Station",
+        "team": [],
+        "mixer": {
+          "locks": {},
+          "pitch": 0,
+          "reverb": 30,
+          "eqBands": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pitchOn": false,
+          "autoTune": 50,
+          "eqPreset": "Normal",
+          "micLevel": 100,
+          "micMuted": false,
+          "reverbOn": false,
+          "bassBoost": 0,
+          "eqEnabled": true,
+          "micActive": true,
+          "musicMono": false,
+          "autoTuneOn": false,
+          "micBoostDb": 5.3,
+          "micBoostOn": true,
+          "musicLevel": 75,
+          "autoDucking": true,
+          "bassBoostOn": false,
+          "clarityMode": "Vocal",
+          "jingleLevel": 50,
+          "musicActive": true,
+          "noiseFilter": true,
+          "noiseGateDb": -40,
+          "virtualizer": 0,
+          "monitorLevel": 75,
+          "voiceChanger": "None",
+          "monitorSource": "Both",
+          "virtualizerOn": false,
+          "denoiseEnabled": true,
+          "monitorEnabled": true,
+          "compressorRatio": 4,
+          "denoiseStrength": 85,
+          "compressorEnabled": true,
+          "compressorThresholdDb": -18
+        },
+        "relays": [],
+        "tracks": [
+          {
+            "id": "tr-1796204442864-0",
+            "bpm": 108,
+            "album": "AutoDJ Crate",
+            "genre": "Broadcast Audio",
+            "plays": 0,
+            "title": "test song 2",
+            "artist": "Uploaded Audio",
+            "playlistId": "pl-default",
+            "durationSec": 2
+          }
+        ],
+        "widget": {
+          "theme": "dark",
+          "layout": "studio-card",
+          "accentColor": "#00E5FF",
+          "customTitle": "GO Live on radio",
+          "autoplayOnLoad": false,
+          "showNowPlaying": true,
+          "showRequestButton": true
+        },
+        "encoder": {
+          "mode": "studio-relay",
+          "port": 8000,
+          "codec": "MP3",
+          "channels": 2,
+          "password": "",
+          "protocol": "Icecast",
+          "username": "source",
+          "bufferSize": 2048,
+          "mountPoint": "/live",
+          "sampleRate": 44100,
+          "bitrateKbps": 192,
+          "serverAddress": "",
+          "publicDirectory": true
+        },
+        "jingles": [],
+        "tagline": "Live Broadcast & 24/7 AutoDJ",
+        "adConfig": {
+          "adsTxtDomain": "",
+          "adsTxtEntries": "",
+          "scte35Markers": false,
+          "adsTxtVerified": false,
+          "midRollEnabled": false,
+          "preRollEnabled": false,
+          "fillerSlateName": "",
+          "adsTxtLastChecked": "Not verified yet",
+          "midRollIntervalMin": 20
+        },
+        "callSign": "LIVE-FM",
+        "category": "Live Radio Station",
+        "episodes": [],
+        "schedule": [],
+        "timezone": "UTC",
+        "azuraCast": {
+          "baseUrl": "",
+          "replayGain": true,
+          "stationShortcode": "my_station",
+          "jingleEveryNTracks": 4,
+          "autoSeamlessFallback": true
+        },
+        "campaigns": [],
+        "cityReach": [],
+        "geoIpMode": "blocklist",
+        "playlists": [
+          {
+            "id": "pl-default",
+            "name": "General Rotation",
+            "type": "General Rotation",
+            "weight": 5,
+            "shuffle": true,
+            "crossfadeSec": 4
+          }
+        ],
+        "upNextIds": [],
+        "coverImage": "/src/assets/images/station_cover_studio_1795805232624.jpg",
+        "geoIpRules": [],
+        "rssFeedUrl": "",
+        "analytics7d": [
+          {
+            "peak": 0,
+            "label": "Mon",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "Tue",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "Wed",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "Thu",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "Fri",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "Sat",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "Sun",
+            "listeners": 0,
+            "avgMinutes": 0
+          }
+        ],
+        "isLiveOnAir": false,
+        "videoStream": {
+          "primaryPlatform": "youtube",
+          "simulcastEnabled": false,
+          "showOnLiveScreen": true,
+          "pictureSource": "banner",
+          "bannerImageUrl": "/src/assets/images/station_cover_studio_1795805232624.jpg",
+          "quality": "auto",
+          "cameraDeviceId": "",
+          "platforms": {
+            "facebook": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "youtube": {
+              "enabled": true,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "x": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "tiktok": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "instagram": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "custom": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            }
+          }
+        },
+        "analytics24h": [
+          {
+            "peak": 0,
+            "label": "00:00",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "04:00",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "08:00",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "12:00",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "16:00",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "20:00",
+            "listeners": 0,
+            "avgMinutes": 0
+          }
+        ],
+        "shuffleAudio": false,
+        "autoDjEnabled": true,
+        "automationEngine": "AutoDJ Native",
+        "currentTrackIndex": 0,
+        "autoJinglesAfterThreeSongs": false
+      }
+    ],
+    "updatedAt": "2026-12-02T09:44:23.115Z"
+  },
+  "usr-54aa860825e2": {
+    "ownerUid": "usr-54aa860825e2",
+    "activeStationId": "studio-primary",
+    "workspaceMode": "station",
+    "stations": [
+      {
+        "id": "studio-primary",
+        "name": "My Radio Station",
+        "team": [],
+        "mixer": {
+          "locks": {},
+          "pitch": 0,
+          "reverb": 30,
+          "eqBands": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pitchOn": false,
+          "autoTune": 50,
+          "eqPreset": "Normal",
+          "micLevel": 100,
+          "micMuted": false,
+          "reverbOn": false,
+          "bassBoost": 0,
+          "eqEnabled": true,
+          "micActive": true,
+          "musicMono": false,
+          "autoTuneOn": false,
+          "micBoostDb": 5.3,
+          "micBoostOn": true,
+          "musicLevel": 75,
+          "autoDucking": true,
+          "bassBoostOn": false,
+          "clarityMode": "Vocal",
+          "jingleLevel": 50,
+          "musicActive": true,
+          "noiseFilter": true,
+          "noiseGateDb": -40,
+          "virtualizer": 0,
+          "monitorLevel": 75,
+          "voiceChanger": "None",
+          "monitorSource": "Both",
+          "virtualizerOn": false,
+          "denoiseEnabled": true,
+          "monitorEnabled": true,
+          "compressorRatio": 4,
+          "denoiseStrength": 85,
+          "compressorEnabled": true,
+          "compressorThresholdDb": -18
+        },
+        "relays": [],
+        "tracks": [],
+        "widget": {
+          "theme": "dark",
+          "layout": "studio-card",
+          "accentColor": "#00E5FF",
+          "customTitle": "GO Live on radio",
+          "autoplayOnLoad": false,
+          "showNowPlaying": true,
+          "showRequestButton": true
+        },
+        "encoder": {
+          "mode": "studio-relay",
+          "port": 8000,
+          "codec": "MP3",
+          "channels": 2,
+          "password": "",
+          "protocol": "Icecast",
+          "username": "source",
+          "bufferSize": 2048,
+          "mountPoint": "/live",
+          "sampleRate": 44100,
+          "bitrateKbps": 192,
+          "serverAddress": "",
+          "publicDirectory": true
+        },
+        "jingles": [],
+        "tagline": "Live Broadcast & 24/7 AutoDJ",
+        "adConfig": {
+          "adsTxtDomain": "",
+          "adsTxtEntries": "",
+          "scte35Markers": false,
+          "adsTxtVerified": false,
+          "midRollEnabled": false,
+          "preRollEnabled": false,
+          "fillerSlateName": "",
+          "adsTxtLastChecked": "Not verified yet",
+          "midRollIntervalMin": 20
+        },
+        "callSign": "LIVE-FM",
+        "category": "Live Radio Station",
+        "episodes": [],
+        "schedule": [],
+        "timezone": "UTC",
+        "azuraCast": {
+          "baseUrl": "",
+          "replayGain": true,
+          "stationShortcode": "my_station",
+          "jingleEveryNTracks": 4,
+          "autoSeamlessFallback": true
+        },
+        "campaigns": [],
+        "cityReach": [],
+        "geoIpMode": "blocklist",
+        "playlists": [
+          {
+            "id": "pl-default",
+            "name": "General Rotation",
+            "type": "General Rotation",
+            "weight": 5,
+            "shuffle": true,
+            "crossfadeSec": 4
+          }
+        ],
+        "upNextIds": [],
+        "coverImage": "/src/assets/images/station_cover_studio_1795805232624.jpg",
+        "geoIpRules": [],
+        "rssFeedUrl": "",
+        "analytics7d": [
+          {
+            "peak": 0,
+            "label": "Mon",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "Tue",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "Wed",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "Thu",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "Fri",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "Sat",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "Sun",
+            "listeners": 0,
+            "avgMinutes": 0
+          }
+        ],
+        "isLiveOnAir": false,
+        "videoStream": {
+          "primaryPlatform": "youtube",
+          "simulcastEnabled": false,
+          "showOnLiveScreen": true,
+          "pictureSource": "banner",
+          "bannerImageUrl": "/src/assets/images/station_cover_studio_1795805232624.jpg",
+          "quality": "auto",
+          "cameraDeviceId": "",
+          "platforms": {
+            "facebook": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "youtube": {
+              "enabled": true,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "x": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "tiktok": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "instagram": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "custom": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            }
+          }
+        },
+        "analytics24h": [
+          {
+            "peak": 0,
+            "label": "00:00",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "04:00",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "08:00",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "12:00",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "16:00",
+            "listeners": 0,
+            "avgMinutes": 0
+          },
+          {
+            "peak": 0,
+            "label": "20:00",
+            "listeners": 0,
+            "avgMinutes": 0
+          }
+        ],
+        "shuffleAudio": false,
+        "autoDjEnabled": true,
+        "automationEngine": "AutoDJ Native",
+        "currentTrackIndex": 0,
+        "autoJinglesAfterThreeSongs": false
+      }
+    ],
+    "updatedAt": "2026-12-04T07:15:16.624Z"
+  },
+  "usr-ad8ba7a4df61": {
+    "ownerUid": "usr-ad8ba7a4df61",
+    "activeStationId": "studio-primary",
+    "workspaceMode": "live",
+    "stations": [
+      {
+        "id": "studio-primary",
+        "name": "My Radio Station",
+        "callSign": "LIVE-FM",
+        "tagline": "Live Broadcast & 24/7 AutoDJ",
+        "category": "Live Radio Station",
+        "timezone": "UTC",
+        "coverImage": "/src/assets/images/station_cover_studio_1795805232624.jpg",
+        "isLiveOnAir": false,
+        "autoDjEnabled": true,
+        "shuffleAudio": false,
+        "autoJinglesAfterThreeSongs": false,
+        "automationEngine": "AutoDJ Native",
+        "azuraCast": {
+          "baseUrl": "",
+          "stationShortcode": "my_station",
+          "jingleEveryNTracks": 4,
+          "replayGain": true,
+          "autoSeamlessFallback": true
+        },
+        "currentTrackIndex": 0,
+        "upNextIds": [],
+        "encoder": {
+          "protocol": "Icecast",
+          "mode": "studio-relay",
+          "serverAddress": "",
+          "port": 8000,
+          "mountPoint": "/live",
+          "username": "source",
+          "password": "",
+          "bitrateKbps": 192,
+          "codec": "MP3",
+          "bufferSize": 2048,
+          "channels": 2,
+          "sampleRate": 44100,
+          "publicDirectory": true
+        },
+        "mixer": {
+          "monitorEnabled": true,
+          "monitorLevel": 75,
+          "monitorSource": "Both",
+          "autoDucking": true,
+          "noiseFilter": true,
+          "denoiseEnabled": true,
+          "denoiseStrength": 85,
+          "compressorEnabled": true,
+          "compressorThresholdDb": -18,
+          "compressorRatio": 4,
+          "musicMono": false,
+          "micActive": true,
+          "micMuted": false,
+          "micLevel": 100,
+          "musicActive": true,
+          "musicLevel": 75,
+          "eqEnabled": true,
+          "eqPreset": "Normal",
+          "eqBands": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "bassBoost": 0,
+          "bassBoostOn": false,
+          "micBoostDb": 5.3,
+          "micBoostOn": true,
+          "virtualizer": 0,
+          "virtualizerOn": false,
+          "pitch": 0,
+          "pitchOn": false,
+          "autoTune": 50,
+          "autoTuneOn": false,
+          "noiseGateDb": -40,
+          "clarityMode": "Vocal",
+          "reverb": 30,
+          "reverbOn": false,
+          "jingleLevel": 50,
+          "voiceChanger": "None",
+          "locks": {},
+          "limiterEnabled": true,
+          "limiterCeilingDb": -1,
+          "limiterReleaseMs": 80
+        },
+        "relays": [],
+        "geoIpMode": "blocklist",
+        "geoIpRules": [],
+        "playlists": [
+          {
+            "id": "pl-default",
+            "name": "General Rotation",
+            "type": "General Rotation",
+            "weight": 5,
+            "shuffle": true,
+            "crossfadeSec": 4
+          }
+        ],
+        "tracks": [],
+        "schedule": [],
+        "rssFeedUrl": "",
+        "episodes": [],
+        "adConfig": {
+          "preRollEnabled": false,
+          "midRollEnabled": false,
+          "midRollIntervalMin": 20,
+          "scte35Markers": false,
+          "fillerSlateName": "",
+          "adsTxtDomain": "",
+          "adsTxtEntries": "",
+          "adsTxtVerified": false,
+          "adsTxtLastChecked": "Not verified yet"
+        },
+        "campaigns": [],
+        "analytics24h": [
+          {
+            "label": "00:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "04:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "08:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "12:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "16:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "20:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          }
+        ],
+        "analytics7d": [
+          {
+            "label": "Mon",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Tue",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Wed",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Thu",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Fri",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Sat",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Sun",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          }
+        ],
+        "cityReach": [],
+        "widget": {
+          "theme": "dark",
+          "layout": "studio-card",
+          "accentColor": "#00E5FF",
+          "showNowPlaying": true,
+          "showRequestButton": true,
+          "autoplayOnLoad": false,
+          "customTitle": "GO Live on radio"
+        },
+        "team": [],
+        "videoStream": {
+          "primaryPlatform": "youtube",
+          "simulcastEnabled": false,
+          "showOnLiveScreen": true,
+          "pictureSource": "banner",
+          "bannerImageUrl": "/src/assets/images/station_cover_studio_1795805232624.jpg",
+          "quality": "auto",
+          "cameraDeviceId": "",
+          "platforms": {
+            "facebook": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "youtube": {
+              "enabled": true,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "x": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "tiktok": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "instagram": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "custom": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            }
+          }
+        },
+        "jingles": []
+      }
+    ],
+    "updatedAt": "2026-12-07T08:11:12.035Z"
+  },
+  "usr-9b4a7552e4c5": {
+    "ownerUid": "usr-9b4a7552e4c5",
+    "activeStationId": "studio-primary",
+    "workspaceMode": "station",
+    "stations": [
+      {
+        "id": "studio-primary",
+        "name": "My Radio Station",
+        "callSign": "LIVE-FM",
+        "tagline": "Live Broadcast & 24/7 AutoDJ",
+        "category": "Live Radio Station",
+        "timezone": "UTC",
+        "coverImage": "/src/assets/images/station_cover_studio_1795805232624.jpg",
+        "isLiveOnAir": false,
+        "autoDjEnabled": true,
+        "shuffleAudio": true,
+        "autoJinglesAfterThreeSongs": false,
+        "automationEngine": "AutoDJ Native",
+        "azuraCast": {
+          "baseUrl": "",
+          "stationShortcode": "my_station",
+          "jingleEveryNTracks": 4,
+          "replayGain": true,
+          "autoSeamlessFallback": true
+        },
+        "currentTrackIndex": 0,
+        "upNextIds": [],
+        "encoder": {
+          "protocol": "Icecast",
+          "mode": "studio-relay",
+          "serverAddress": "",
+          "port": 8000,
+          "mountPoint": "/live",
+          "username": "source",
+          "password": "",
+          "bitrateKbps": 192,
+          "codec": "MP3",
+          "bufferSize": 2048,
+          "channels": 2,
+          "sampleRate": 44100,
+          "publicDirectory": true
+        },
+        "mixer": {
+          "monitorEnabled": true,
+          "monitorLevel": 75,
+          "monitorSource": "Both",
+          "autoDucking": true,
+          "noiseFilter": true,
+          "denoiseEnabled": true,
+          "denoiseStrength": 85,
+          "compressorEnabled": true,
+          "compressorThresholdDb": -18,
+          "compressorRatio": 4,
+          "musicMono": false,
+          "micActive": true,
+          "micMuted": false,
+          "micLevel": 100,
+          "musicActive": true,
+          "musicLevel": 75,
+          "eqEnabled": true,
+          "eqPreset": "Normal",
+          "eqBands": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "bassBoost": 0,
+          "bassBoostOn": false,
+          "micBoostDb": 5.3,
+          "micBoostOn": true,
+          "virtualizer": 0,
+          "virtualizerOn": false,
+          "pitch": 0,
+          "pitchOn": false,
+          "autoTune": 50,
+          "autoTuneOn": false,
+          "noiseGateDb": -40,
+          "clarityMode": "Vocal",
+          "reverb": 30,
+          "reverbOn": false,
+          "jingleLevel": 50,
+          "voiceChanger": "None",
+          "locks": {},
+          "limiterEnabled": true,
+          "limiterCeilingDb": -1,
+          "limiterReleaseMs": 80
+        },
+        "relays": [],
+        "geoIpMode": "blocklist",
+        "geoIpRules": [],
+        "playlists": [
+          {
+            "id": "pl-default",
+            "name": "General Rotation",
+            "type": "General Rotation",
+            "weight": 5,
+            "shuffle": true,
+            "crossfadeSec": 4
+          }
+        ],
+        "tracks": [],
+        "schedule": [],
+        "rssFeedUrl": "",
+        "episodes": [],
+        "adConfig": {
+          "preRollEnabled": false,
+          "midRollEnabled": false,
+          "midRollIntervalMin": 20,
+          "scte35Markers": false,
+          "fillerSlateName": "",
+          "adsTxtDomain": "",
+          "adsTxtEntries": "",
+          "adsTxtVerified": false,
+          "adsTxtLastChecked": "Not verified yet"
+        },
+        "campaigns": [],
+        "analytics24h": [
+          {
+            "label": "00:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "04:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "08:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "12:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "16:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "20:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          }
+        ],
+        "analytics7d": [
+          {
+            "label": "Mon",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Tue",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Wed",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Thu",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Fri",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Sat",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Sun",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          }
+        ],
+        "cityReach": [],
+        "widget": {
+          "theme": "dark",
+          "layout": "studio-card",
+          "accentColor": "#00E5FF",
+          "showNowPlaying": true,
+          "showRequestButton": true,
+          "autoplayOnLoad": false,
+          "customTitle": "GO Live on radio"
+        },
+        "team": [],
+        "videoStream": {
+          "primaryPlatform": "youtube",
+          "simulcastEnabled": false,
+          "showOnLiveScreen": true,
+          "pictureSource": "banner",
+          "bannerImageUrl": "/src/assets/images/station_cover_studio_1795805232624.jpg",
+          "quality": "auto",
+          "cameraDeviceId": "",
+          "platforms": {
+            "facebook": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "youtube": {
+              "enabled": true,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "x": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "tiktok": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "instagram": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "custom": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            }
+          }
+        },
+        "jingles": []
+      }
+    ],
+    "updatedAt": "2026-12-07T08:12:32.780Z"
+  },
+  "usr-078e589bd649": {
+    "ownerUid": "usr-078e589bd649",
+    "activeStationId": "studio-primary",
+    "workspaceMode": "station",
+    "stations": [
+      {
+        "id": "studio-primary",
+        "name": "My Radio Station",
+        "callSign": "LIVE-FM",
+        "tagline": "Live Broadcast & 24/7 AutoDJ",
+        "category": "Live Radio Station",
+        "timezone": "UTC",
+        "coverImage": "/src/assets/images/station_cover_studio_1795805232624.jpg",
+        "isLiveOnAir": false,
+        "autoDjEnabled": true,
+        "shuffleAudio": true,
+        "autoJinglesAfterThreeSongs": false,
+        "automationEngine": "AutoDJ Native",
+        "azuraCast": {
+          "baseUrl": "",
+          "stationShortcode": "my_station",
+          "jingleEveryNTracks": 4,
+          "replayGain": true,
+          "autoSeamlessFallback": true
+        },
+        "currentTrackIndex": 0,
+        "upNextIds": [],
+        "encoder": {
+          "protocol": "Icecast",
+          "mode": "studio-relay",
+          "serverAddress": "",
+          "port": 8000,
+          "mountPoint": "/live",
+          "username": "source",
+          "password": "",
+          "bitrateKbps": 192,
+          "codec": "MP3",
+          "bufferSize": 2048,
+          "channels": 2,
+          "sampleRate": 44100,
+          "publicDirectory": true
+        },
+        "mixer": {
+          "monitorEnabled": true,
+          "monitorLevel": 75,
+          "monitorSource": "Both",
+          "autoDucking": true,
+          "noiseFilter": true,
+          "denoiseEnabled": true,
+          "denoiseStrength": 85,
+          "compressorEnabled": true,
+          "compressorThresholdDb": -18,
+          "compressorRatio": 4,
+          "musicMono": false,
+          "micActive": true,
+          "micMuted": false,
+          "micLevel": 100,
+          "musicActive": true,
+          "musicLevel": 75,
+          "eqEnabled": true,
+          "eqPreset": "Normal",
+          "eqBands": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "bassBoost": 0,
+          "bassBoostOn": false,
+          "micBoostDb": 5.3,
+          "micBoostOn": true,
+          "virtualizer": 0,
+          "virtualizerOn": false,
+          "pitch": 0,
+          "pitchOn": false,
+          "autoTune": 50,
+          "autoTuneOn": false,
+          "noiseGateDb": -40,
+          "clarityMode": "Vocal",
+          "reverb": 30,
+          "reverbOn": false,
+          "jingleLevel": 50,
+          "voiceChanger": "None",
+          "locks": {},
+          "limiterEnabled": true,
+          "limiterCeilingDb": -1,
+          "limiterReleaseMs": 80
+        },
+        "relays": [],
+        "geoIpMode": "blocklist",
+        "geoIpRules": [],
+        "playlists": [
+          {
+            "id": "pl-default",
+            "name": "General Rotation",
+            "type": "General Rotation",
+            "weight": 5,
+            "shuffle": true,
+            "crossfadeSec": 4
+          }
+        ],
+        "tracks": [],
+        "schedule": [],
+        "rssFeedUrl": "",
+        "episodes": [],
+        "adConfig": {
+          "preRollEnabled": false,
+          "midRollEnabled": false,
+          "midRollIntervalMin": 20,
+          "scte35Markers": false,
+          "fillerSlateName": "",
+          "adsTxtDomain": "",
+          "adsTxtEntries": "",
+          "adsTxtVerified": false,
+          "adsTxtLastChecked": "Not verified yet"
+        },
+        "campaigns": [],
+        "analytics24h": [
+          {
+            "label": "00:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "04:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "08:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "12:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "16:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "20:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          }
+        ],
+        "analytics7d": [
+          {
+            "label": "Mon",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Tue",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Wed",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Thu",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Fri",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Sat",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Sun",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          }
+        ],
+        "cityReach": [],
+        "widget": {
+          "theme": "dark",
+          "layout": "studio-card",
+          "accentColor": "#00E5FF",
+          "showNowPlaying": true,
+          "showRequestButton": true,
+          "autoplayOnLoad": false,
+          "customTitle": "GO Live on radio"
+        },
+        "team": [],
+        "videoStream": {
+          "primaryPlatform": "youtube",
+          "simulcastEnabled": false,
+          "showOnLiveScreen": true,
+          "pictureSource": "banner",
+          "bannerImageUrl": "/src/assets/images/station_cover_studio_1795805232624.jpg",
+          "quality": "auto",
+          "cameraDeviceId": "",
+          "platforms": {
+            "facebook": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "youtube": {
+              "enabled": true,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "x": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "tiktok": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "instagram": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "custom": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            }
+          }
+        },
+        "jingles": []
+      }
+    ],
+    "updatedAt": "2026-12-07T08:13:36.714Z"
+  },
+  "usr-773ab2aef3da": {
+    "ownerUid": "usr-773ab2aef3da",
+    "activeStationId": "studio-primary",
+    "workspaceMode": "station",
+    "stations": [
+      {
+        "id": "studio-primary",
+        "name": "My Radio Station",
+        "callSign": "LIVE-FM",
+        "tagline": "Live Broadcast & 24/7 AutoDJ",
+        "category": "Live Radio Station",
+        "timezone": "UTC",
+        "coverImage": "/src/assets/images/station_cover_studio_1795805232624.jpg",
+        "isLiveOnAir": false,
+        "autoDjEnabled": true,
+        "shuffleAudio": false,
+        "autoJinglesAfterThreeSongs": false,
+        "automationEngine": "AutoDJ Native",
+        "azuraCast": {
+          "baseUrl": "",
+          "stationShortcode": "my_station",
+          "jingleEveryNTracks": 4,
+          "replayGain": true,
+          "autoSeamlessFallback": true
+        },
+        "currentTrackIndex": 0,
+        "upNextIds": [],
+        "encoder": {
+          "protocol": "Icecast",
+          "mode": "studio-relay",
+          "serverAddress": "",
+          "port": 8000,
+          "mountPoint": "/live",
+          "username": "source",
+          "password": "",
+          "bitrateKbps": 192,
+          "codec": "MP3",
+          "bufferSize": 2048,
+          "channels": 2,
+          "sampleRate": 44100,
+          "publicDirectory": true
+        },
+        "mixer": {
+          "monitorEnabled": true,
+          "monitorLevel": 75,
+          "monitorSource": "Both",
+          "autoDucking": true,
+          "noiseFilter": true,
+          "denoiseEnabled": true,
+          "denoiseStrength": 85,
+          "compressorEnabled": true,
+          "compressorThresholdDb": -18,
+          "compressorRatio": 4,
+          "musicMono": false,
+          "micActive": true,
+          "micMuted": false,
+          "micLevel": 100,
+          "musicActive": true,
+          "musicLevel": 75,
+          "eqEnabled": true,
+          "eqPreset": "Normal",
+          "eqBands": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "bassBoost": 0,
+          "bassBoostOn": false,
+          "micBoostDb": 5.3,
+          "micBoostOn": true,
+          "virtualizer": 0,
+          "virtualizerOn": false,
+          "pitch": 0,
+          "pitchOn": false,
+          "autoTune": 50,
+          "autoTuneOn": false,
+          "noiseGateDb": -40,
+          "clarityMode": "Vocal",
+          "reverb": 30,
+          "reverbOn": false,
+          "jingleLevel": 50,
+          "voiceChanger": "None",
+          "locks": {},
+          "limiterEnabled": true,
+          "limiterCeilingDb": -1,
+          "limiterReleaseMs": 80
+        },
+        "relays": [],
+        "geoIpMode": "blocklist",
+        "geoIpRules": [],
+        "playlists": [
+          {
+            "id": "pl-default",
+            "name": "General Rotation",
+            "type": "General Rotation",
+            "weight": 5,
+            "shuffle": true,
+            "crossfadeSec": 4
+          }
+        ],
+        "tracks": [],
+        "schedule": [],
+        "rssFeedUrl": "",
+        "episodes": [],
+        "adConfig": {
+          "preRollEnabled": false,
+          "midRollEnabled": false,
+          "midRollIntervalMin": 20,
+          "scte35Markers": false,
+          "fillerSlateName": "",
+          "adsTxtDomain": "",
+          "adsTxtEntries": "",
+          "adsTxtVerified": false,
+          "adsTxtLastChecked": "Not verified yet"
+        },
+        "campaigns": [],
+        "analytics24h": [
+          {
+            "label": "00:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "04:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "08:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "12:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "16:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "20:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          }
+        ],
+        "analytics7d": [
+          {
+            "label": "Mon",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Tue",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Wed",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Thu",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Fri",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Sat",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Sun",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          }
+        ],
+        "cityReach": [],
+        "widget": {
+          "theme": "dark",
+          "layout": "studio-card",
+          "accentColor": "#00E5FF",
+          "showNowPlaying": true,
+          "showRequestButton": true,
+          "autoplayOnLoad": false,
+          "customTitle": "GO Live on radio"
+        },
+        "team": [],
+        "videoStream": {
+          "primaryPlatform": "youtube",
+          "simulcastEnabled": false,
+          "showOnLiveScreen": true,
+          "pictureSource": "banner",
+          "bannerImageUrl": "/src/assets/images/station_cover_studio_1795805232624.jpg",
+          "quality": "auto",
+          "cameraDeviceId": "",
+          "platforms": {
+            "facebook": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "youtube": {
+              "enabled": true,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "x": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "tiktok": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "instagram": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "custom": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            }
+          }
+        },
+        "jingles": []
+      }
+    ],
+    "updatedAt": "2026-12-07T12:50:30.734Z"
+  },
+  "usr-2673c045e67f": {
+    "ownerUid": "usr-2673c045e67f",
+    "activeStationId": "studio-primary",
+    "workspaceMode": "live",
+    "stations": [
+      {
+        "id": "studio-primary",
+        "name": "My Radio Station",
+        "callSign": "LIVE-FM",
+        "tagline": "Live Broadcast & 24/7 AutoDJ",
+        "category": "Live Radio Station",
+        "timezone": "UTC",
+        "coverImage": "/src/assets/images/station_cover_studio_1795805232624.jpg",
+        "isLiveOnAir": false,
+        "autoDjEnabled": true,
+        "shuffleAudio": false,
+        "autoJinglesAfterThreeSongs": false,
+        "automationEngine": "AutoDJ Native",
+        "azuraCast": {
+          "baseUrl": "",
+          "stationShortcode": "my_station",
+          "jingleEveryNTracks": 4,
+          "replayGain": true,
+          "autoSeamlessFallback": true
+        },
+        "currentTrackIndex": 0,
+        "upNextIds": [],
+        "encoder": {
+          "protocol": "Icecast",
+          "mode": "studio-relay",
+          "serverAddress": "",
+          "port": 8000,
+          "mountPoint": "/live",
+          "username": "source",
+          "password": "",
+          "bitrateKbps": 192,
+          "codec": "MP3",
+          "bufferSize": 2048,
+          "channels": 2,
+          "sampleRate": 44100,
+          "publicDirectory": true
+        },
+        "mixer": {
+          "monitorEnabled": true,
+          "monitorLevel": 75,
+          "monitorSource": "Both",
+          "autoDucking": true,
+          "noiseFilter": true,
+          "denoiseEnabled": true,
+          "denoiseStrength": 85,
+          "compressorEnabled": true,
+          "compressorThresholdDb": -18,
+          "compressorRatio": 4,
+          "musicMono": false,
+          "micActive": true,
+          "micMuted": false,
+          "micLevel": 100,
+          "musicActive": true,
+          "musicLevel": 75,
+          "eqEnabled": true,
+          "eqPreset": "Normal",
+          "eqBands": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "bassBoost": 0,
+          "bassBoostOn": false,
+          "micBoostDb": 5.3,
+          "micBoostOn": true,
+          "virtualizer": 0,
+          "virtualizerOn": false,
+          "pitch": 0,
+          "pitchOn": false,
+          "autoTune": 50,
+          "autoTuneOn": false,
+          "noiseGateDb": -40,
+          "clarityMode": "Vocal",
+          "reverb": 30,
+          "reverbOn": false,
+          "jingleLevel": 50,
+          "voiceChanger": "None",
+          "locks": {},
+          "limiterEnabled": true,
+          "limiterCeilingDb": -1,
+          "limiterReleaseMs": 80
+        },
+        "relays": [],
+        "geoIpMode": "blocklist",
+        "geoIpRules": [],
+        "playlists": [
+          {
+            "id": "pl-default",
+            "name": "General Rotation",
+            "type": "General Rotation",
+            "weight": 5,
+            "shuffle": true,
+            "crossfadeSec": 4
+          }
+        ],
+        "tracks": [],
+        "schedule": [],
+        "rssFeedUrl": "",
+        "episodes": [],
+        "adConfig": {
+          "preRollEnabled": false,
+          "midRollEnabled": false,
+          "midRollIntervalMin": 20,
+          "scte35Markers": false,
+          "fillerSlateName": "",
+          "adsTxtDomain": "",
+          "adsTxtEntries": "",
+          "adsTxtVerified": false,
+          "adsTxtLastChecked": "Not verified yet"
+        },
+        "campaigns": [],
+        "analytics24h": [
+          {
+            "label": "00:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "04:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "08:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "12:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "16:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "20:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          }
+        ],
+        "analytics7d": [
+          {
+            "label": "Mon",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Tue",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Wed",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Thu",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Fri",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Sat",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Sun",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          }
+        ],
+        "cityReach": [],
+        "widget": {
+          "theme": "dark",
+          "layout": "studio-card",
+          "accentColor": "#00E5FF",
+          "showNowPlaying": true,
+          "showRequestButton": true,
+          "autoplayOnLoad": false,
+          "customTitle": "GO Live on radio"
+        },
+        "team": [],
+        "videoStream": {
+          "primaryPlatform": "youtube",
+          "simulcastEnabled": false,
+          "showOnLiveScreen": true,
+          "pictureSource": "banner",
+          "bannerImageUrl": "/src/assets/images/station_cover_studio_1795805232624.jpg",
+          "quality": "auto",
+          "cameraDeviceId": "",
+          "platforms": {
+            "facebook": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "youtube": {
+              "enabled": true,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "x": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "tiktok": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "instagram": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "custom": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            }
+          }
+        },
+        "jingles": []
+      }
+    ],
+    "updatedAt": "2026-12-07T12:54:55.953Z"
+  },
+  "usr-a50c6c907da0": {
+    "ownerUid": "usr-a50c6c907da0",
+    "activeStationId": "studio-primary",
+    "workspaceMode": "station",
+    "stations": [
+      {
+        "id": "studio-primary",
+        "name": "My Radio Station",
+        "callSign": "LIVE-FM",
+        "tagline": "Live Broadcast & 24/7 AutoDJ",
+        "category": "Live Radio Station",
+        "timezone": "UTC",
+        "coverImage": "/src/assets/images/station_cover_studio_1795805232624.jpg",
+        "isLiveOnAir": false,
+        "autoDjEnabled": true,
+        "shuffleAudio": false,
+        "autoJinglesAfterThreeSongs": false,
+        "automationEngine": "AutoDJ Native",
+        "azuraCast": {
+          "baseUrl": "",
+          "stationShortcode": "my_station",
+          "jingleEveryNTracks": 4,
+          "replayGain": true,
+          "autoSeamlessFallback": true
+        },
+        "currentTrackIndex": 0,
+        "upNextIds": [],
+        "encoder": {
+          "protocol": "Icecast",
+          "mode": "studio-relay",
+          "serverAddress": "",
+          "port": 8000,
+          "mountPoint": "/live",
+          "username": "source",
+          "password": "",
+          "bitrateKbps": 192,
+          "codec": "MP3",
+          "bufferSize": 2048,
+          "channels": 2,
+          "sampleRate": 44100,
+          "publicDirectory": true
+        },
+        "mixer": {
+          "monitorEnabled": true,
+          "monitorLevel": 75,
+          "monitorSource": "Both",
+          "autoDucking": true,
+          "noiseFilter": true,
+          "denoiseEnabled": true,
+          "denoiseStrength": 85,
+          "compressorEnabled": true,
+          "compressorThresholdDb": -18,
+          "compressorRatio": 4,
+          "musicMono": false,
+          "micActive": true,
+          "micMuted": false,
+          "micLevel": 100,
+          "musicActive": true,
+          "musicLevel": 75,
+          "eqEnabled": true,
+          "eqPreset": "Normal",
+          "eqBands": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "bassBoost": 0,
+          "bassBoostOn": false,
+          "micBoostDb": 5.3,
+          "micBoostOn": true,
+          "virtualizer": 0,
+          "virtualizerOn": false,
+          "pitch": 0,
+          "pitchOn": false,
+          "autoTune": 50,
+          "autoTuneOn": false,
+          "noiseGateDb": -40,
+          "clarityMode": "Vocal",
+          "reverb": 30,
+          "reverbOn": false,
+          "jingleLevel": 50,
+          "voiceChanger": "None",
+          "locks": {},
+          "limiterEnabled": true,
+          "limiterCeilingDb": -1,
+          "limiterReleaseMs": 80
+        },
+        "relays": [],
+        "geoIpMode": "blocklist",
+        "geoIpRules": [],
+        "playlists": [
+          {
+            "id": "pl-default",
+            "name": "General Rotation",
+            "type": "General Rotation",
+            "weight": 5,
+            "shuffle": true,
+            "crossfadeSec": 4
+          }
+        ],
+        "tracks": [],
+        "schedule": [],
+        "rssFeedUrl": "",
+        "episodes": [],
+        "adConfig": {
+          "preRollEnabled": false,
+          "midRollEnabled": false,
+          "midRollIntervalMin": 20,
+          "scte35Markers": false,
+          "fillerSlateName": "",
+          "adsTxtDomain": "",
+          "adsTxtEntries": "",
+          "adsTxtVerified": false,
+          "adsTxtLastChecked": "Not verified yet"
+        },
+        "campaigns": [],
+        "analytics24h": [
+          {
+            "label": "00:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "04:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "08:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "12:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "16:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "20:00",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          }
+        ],
+        "analytics7d": [
+          {
+            "label": "Mon",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Tue",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Wed",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Thu",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Fri",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Sat",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          },
+          {
+            "label": "Sun",
+            "listeners": 0,
+            "peak": 0,
+            "avgMinutes": 0
+          }
+        ],
+        "cityReach": [],
+        "widget": {
+          "theme": "dark",
+          "layout": "studio-card",
+          "accentColor": "#00E5FF",
+          "showNowPlaying": true,
+          "showRequestButton": true,
+          "autoplayOnLoad": false,
+          "customTitle": "GO Live on radio"
+        },
+        "team": [],
+        "videoStream": {
+          "primaryPlatform": "youtube",
+          "simulcastEnabled": false,
+          "showOnLiveScreen": true,
+          "pictureSource": "banner",
+          "bannerImageUrl": "/src/assets/images/station_cover_studio_1795805232624.jpg",
+          "quality": "auto",
+          "cameraDeviceId": "",
+          "platforms": {
+            "facebook": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "youtube": {
+              "enabled": true,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "x": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "tiktok": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "instagram": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            },
+            "custom": {
+              "enabled": false,
+              "streamKey": "",
+              "customServerUrl": ""
+            }
+          }
+        },
+        "jingles": []
+      }
+    ],
+    "updatedAt": "2026-12-07T12:56:10.229Z"
+  }
+}

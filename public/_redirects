@@ -1,0 +1,4 @@
+# Netlify Drop SPA Routing & Stream Proxy Rules
+/api/*     https://ais-pre-swhq5qnfdpu23ixwb7upvj-72385080803.europe-west1.run.app/api/:splat  200!
+/stream/*  https://ais-pre-swhq5qnfdpu23ixwb7upvj-72385080803.europe-west1.run.app/stream/:splat  200!
+/*         /index.html  200
