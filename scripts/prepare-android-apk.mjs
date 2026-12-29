@@ -31,10 +31,7 @@ const appName = String(capConfig.appName || 'GO Live on radio')
 const packagePath = appId.replace(/\./g, '/');
 
 const manifestXml = `<?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="${appId}"
-    android:versionCode="200"
-    android:versionName="2.0.0">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!-- Core Network & Offline Sync Permissions -->
     <uses-permission android:name="android.permission.INTERNET" />
