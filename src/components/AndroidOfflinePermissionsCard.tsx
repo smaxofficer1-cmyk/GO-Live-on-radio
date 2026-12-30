@@ -498,7 +498,7 @@ export const AndroidOfflinePermissionsCard: React.FC<AndroidOfflinePermissionsCa
               data-testid="android-backend-url-input"
               value={customServerDraft}
               onChange={(e) => setCustomServerDraft(e.target.value)}
-              placeholder="https://your-published-app.run.app"
+              placeholder="https://go-live-on-radio.onrender.com"
               className="flex-1 min-w-[200px] rounded-lg bg-[#12161a] border border-white/10 px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-cyan-400/50"
             />
             <button

@@ -1,5 +1,5 @@
 export const DEFAULT_SHARED_BACKEND_ORIGIN =
-  'https://ais-pre-swhq5qnfdpu23ixwb7upvj-72385080803.europe-west1.run.app';
+  'https://go-live-on-radio.onrender.com';
 
 export const CUSTOM_BACKEND_ORIGIN_STORAGE_KEY = 'golive_custom_backend_origin_v1';
 
@@ -105,12 +105,25 @@ export function resolveApiBaseUrl(env?: ApiOriginEnv): string {
   return configured || DEFAULT_SHARED_BACKEND_ORIGIN;
 }
 
+function isAiStudioPreviewOrigin(originUrl: string): boolean {
+  try {
+    const host = new URL(originUrl).hostname.toLowerCase();
+    return host.startsWith('ais-dev-') || host.startsWith('ais-pre-');
+  } catch {
+    return false;
+  }
+}
+
 export function getEffectiveBackendDisplayOrigin(env?: ApiOriginEnv): string {
   const resolved = resolveApiBaseUrl(env);
   if (resolved) return resolved;
-  if (env?.origin && env.origin !== 'null') return env.origin.replace(/\/+$/, '');
+  if (env?.origin && env.origin !== 'null') {
+    const clean = env.origin.replace(/\/+$/, '');
+    return isAiStudioPreviewOrigin(clean) ? DEFAULT_SHARED_BACKEND_ORIGIN : clean;
+  }
   if (typeof window !== 'undefined' && window.location?.origin && window.location.origin !== 'null') {
-    return window.location.origin.replace(/\/+$/, '');
+    const clean = window.location.origin.replace(/\/+$/, '');
+    return isAiStudioPreviewOrigin(clean) ? DEFAULT_SHARED_BACKEND_ORIGIN : clean;
   }
   return DEFAULT_SHARED_BACKEND_ORIGIN;
 }
@@ -201,7 +214,13 @@ export function isAllowedCorsOrigin(origin: string | undefined, requestHost?: st
     if (host === 'localhost' || host === '127.0.0.1') {
       return parsed.protocol === 'http:' || parsed.protocol === 'https:';
     }
-    if (parsed.protocol === 'https:' && (host.endsWith('.run.app') || host.endsWith('.netlify.app'))) {
+    if (
+      parsed.protocol === 'https:' &&
+      (host.endsWith('.run.app') ||
+        host.endsWith('.netlify.app') ||
+        host.endsWith('.onrender.com') ||
+        host.endsWith('.vercel.app'))
+    ) {
       return true;
     }
     if (requestHost && parsed.host.toLowerCase() === requestHost.toLowerCase()) {

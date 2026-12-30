@@ -23,7 +23,7 @@
   },
   "offlineHybrid": {
     "offlineCapablePercent": 50,
-    "onlineBroadcastUrl": "https://ais-pre-swhq5qnfdpu23ixwb7upvj-72385080803.europe-west1.run.app",
+    "onlineBroadcastUrl": "https://go-live-on-radio.onrender.com",
     "localStores": [
       "IndexedDB Audio Vault",
       "Service Worker Cache",

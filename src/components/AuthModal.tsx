@@ -526,7 +526,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   type="url"
                   value={serverDraft}
                   onChange={(e) => setServerDraft(e.target.value)}
-                  placeholder="https://your-published-app.run.app"
+                  placeholder="https://go-live-on-radio.onrender.com"
                   className="flex-1 min-w-0 rounded-lg bg-[#12161d] border border-white/10 px-2.5 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-cyan-400/50"
                 />
                 <button

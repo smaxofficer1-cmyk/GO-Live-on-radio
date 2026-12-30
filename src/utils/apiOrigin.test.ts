@@ -4,6 +4,7 @@ import {
   buildApiUrl,
   DEFAULT_SHARED_BACKEND_ORIGIN,
   formatStudioNetworkError,
+  getEffectiveBackendDisplayOrigin,
   isAllowedCorsOrigin,
   isNativeCapacitorRuntime,
   parseJsonResponseSafe,
@@ -46,7 +47,7 @@ test('isNativeCapacitorRuntime detects Capacitor Android APK vs web dev & Cloud 
   );
 });
 
-test('resolveApiBaseUrl & buildApiUrl keep same-origin on web and use Cloud Run backend inside Android APK', () => {
+test('resolveApiBaseUrl & buildApiUrl keep same-origin on web and use Render backend inside Android APK', () => {
   const webUrl = buildApiUrl('/api/auth/login', {
     protocol: 'http:',
     hostname: 'localhost',
@@ -60,6 +61,7 @@ test('resolveApiBaseUrl & buildApiUrl keep same-origin on web and use Cloud Run 
     port: '',
   });
   assert.equal(apkUrl, `${DEFAULT_SHARED_BACKEND_ORIGIN}/api/auth/login`);
+  assert.equal(DEFAULT_SHARED_BACKEND_ORIGIN, 'https://go-live-on-radio.onrender.com');
 
   const customUrl = resolveApiBaseUrl({
     protocol: 'https:',
@@ -68,6 +70,15 @@ test('resolveApiBaseUrl & buildApiUrl keep same-origin on web and use Cloud Run 
     customBackendOrigin: 'https://radio.example.com/',
   });
   assert.equal(customUrl, 'https://radio.example.com');
+
+  assert.equal(
+    getEffectiveBackendDisplayOrigin({
+      protocol: 'https:',
+      hostname: 'ais-dev-demo.europe-west1.run.app',
+      origin: 'https://ais-dev-demo.europe-west1.run.app',
+    }),
+    DEFAULT_SHARED_BACKEND_ORIGIN
+  );
 });
 
 test('resolveMediaUrl prefixes relative /api/ media paths on APK while leaving blobs intact', () => {
@@ -94,11 +105,13 @@ test('parseJsonResponseSafe rejects HTML index.html fallbacks with a friendly er
   assert.deepEqual(parsed, { ok: true, token: 'abc' });
 });
 
-test('isAllowedCorsOrigin allows Capacitor APK origins and Cloud Run app origins', () => {
+test('isAllowedCorsOrigin allows Capacitor APK, Cloud Run, Render, Vercel, and Netlify origins', () => {
   assert.equal(isAllowedCorsOrigin('https://localhost'), true);
   assert.equal(isAllowedCorsOrigin('http://localhost'), true);
   assert.equal(isAllowedCorsOrigin('capacitor://localhost'), true);
   assert.equal(isAllowedCorsOrigin('https://my-site.netlify.app'), true);
+  assert.equal(isAllowedCorsOrigin('https://go-live-on-radio.onrender.com'), true);
+  assert.equal(isAllowedCorsOrigin('https://go-live-on-radio.vercel.app'), true);
   assert.equal(
     isAllowedCorsOrigin('https://ais-pre-swhq5qnfdpu23ixwb7upvj-72385080803.europe-west1.run.app'),
     true
