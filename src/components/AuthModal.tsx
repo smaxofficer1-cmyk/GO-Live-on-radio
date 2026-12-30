@@ -1,15 +1,35 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Eye, EyeOff, Lock, Mail, Phone, Radio, Smartphone, User, WifiOff, X } from 'lucide-react';
+import {
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  Globe,
+  Lock,
+  Mail,
+  Phone,
+  Radio,
+  Smartphone,
+  User,
+  WifiOff,
+  X,
+} from 'lucide-react';
 import type { UserAccount } from '../types/studio';
 import {
   activateOfflineStudioAccount,
   getSavedCreatorProfiles,
   loadSavedCreatorProfilesAsync,
+  loginWithGoogleAccount,
   loginWithPhoneOrEmail,
   removeSavedCreatorProfile,
   signUpWithPhoneAndEmail,
   type SavedCreatorProfile,
 } from '../utils/authClient';
+import {
+  getEffectiveBackendDisplayOrigin,
+  isNativeCapacitorRuntime,
+  setCustomBackendOrigin,
+  testBackendHealth,
+} from '../utils/apiOrigin';
 import { useOnlineStatus } from '../hooks/usePWAInstall';
 
 interface AuthModalProps {
@@ -49,7 +69,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const [showPassword, setShowPassword] = useState(false);
   const isOnline = useOnlineStatus();
   const [submitting, setSubmitting] = useState(false);
+  const [googleSubmitting, setGoogleSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const [showServerPanel, setShowServerPanel] = useState(() => isNativeCapacitorRuntime());
+  const [serverDraft, setServerDraft] = useState(() => getEffectiveBackendDisplayOrigin());
+  const [serverTestMsg, setServerTestMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [testingServer, setTestingServer] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -70,6 +96,38 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     setMode('login');
     setLoginIdentifier(prefer === 'phone' ? profile.phone : profile.email);
     setError(null);
+  };
+
+  const handleGoogleSignIn = async () => {
+    setError(null);
+    setGoogleSubmitting(true);
+    try {
+      const res = await loginWithGoogleAccount({
+        claimStationIds: guestCreatedStationIds,
+      });
+      onAuthenticated(res);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Google / Gmail Sign-In failed.');
+    } finally {
+      setGoogleSubmitting(false);
+    }
+  };
+
+  const handleSaveAndTestServer = async () => {
+    setTestingServer(true);
+    setServerTestMsg(null);
+    try {
+      const saved = setCustomBackendOrigin(serverDraft);
+      const target = saved || getEffectiveBackendDisplayOrigin();
+      setServerDraft(target);
+      const health = await testBackendHealth(target);
+      setServerTestMsg({ ok: health.ok, text: health.message });
+      if (health.ok) {
+        setError(null);
+      }
+    } finally {
+      setTestingServer(false);
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -95,7 +153,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         onAuthenticated(res);
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Authentication failed.');
+      const msg = err instanceof Error ? err.message : 'Authentication failed.';
+      setError(msg);
+      if (/could not reach|published server url|standalone android apk/i.test(msg)) {
+        setShowServerPanel(true);
+      }
     } finally {
       setSubmitting(false);
     }
@@ -105,15 +167,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     <div
       data-testid={blockingGate ? 'auth-gate-dialog' : 'auth-modal-dialog'}
       className={`fixed inset-0 z-50 flex items-center justify-center p-4 ${
-        blockingGate
-          ? 'bg-[#06090c]'
-          : 'bg-black/75 backdrop-blur-sm'
+        blockingGate ? 'bg-[#06090c]' : 'bg-black/75 backdrop-blur-sm'
       }`}
       role="dialog"
       aria-modal="true"
       aria-labelledby="auth-modal-title"
     >
-      <div className="w-full max-w-md rounded-3xl bg-[#12161d] border border-white/15 p-6 space-y-5 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div className="w-full max-w-md rounded-3xl bg-[#12161d] border border-white/15 p-6 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shrink-0">
@@ -133,7 +193,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   : 'Log In to Studio'}
               </h2>
               <p className="text-xs text-slate-400">
-                Save your radio stations and track how many you created
+                Sign in with Google / Gmail, Phone Number, or Email
               </p>
             </div>
           </div>
@@ -149,6 +209,42 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           )}
         </div>
 
+        {/* Google / Gmail One-Tap Sign-In */}
+        <button
+          type="button"
+          data-testid="auth-google-btn"
+          disabled={googleSubmitting || submitting}
+          onClick={() => void handleGoogleSignIn()}
+          className="w-full min-h-[44px] px-4 rounded-xl bg-white hover:bg-slate-100 disabled:opacity-60 text-slate-900 text-xs font-bold inline-flex items-center justify-center gap-2.5 transition-colors shadow-sm"
+        >
+          <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="#4285F4"
+              d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+            />
+            <path
+              fill="#34A853"
+              d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"
+            />
+            <path
+              fill="#FBBC05"
+              d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"
+            />
+            <path
+              fill="#EA4335"
+              d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
+            />
+          </svg>
+          <span>
+            {googleSubmitting ? 'Connecting Google Account...' : 'Continue with Google / Gmail'}
+          </span>
+        </button>
+
+        <div className="flex items-center gap-2 text-[10px] uppercase tracking-wider text-slate-500">
+          <span className="h-px flex-1 bg-white/10" />
+          <span>or use phone &amp; email</span>
+          <span className="h-px flex-1 bg-white/10" />
+        </div>
 
         {/* Mode Switch */}
         <div className="grid grid-cols-2 p-1 rounded-xl bg-[#0a0e13] border border-white/10">
@@ -199,7 +295,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               {savedAccounts.map((acc) => {
                 const isSelected =
                   loginIdentifier.trim().toLowerCase() === acc.email.toLowerCase() ||
-                  loginIdentifier.trim() === acc.phone;
+                  (acc.phone && loginIdentifier.trim() === acc.phone);
                 return (
                   <div
                     key={acc.id}
@@ -217,17 +313,20 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     >
                       <div className="text-xs font-bold text-white truncate">{acc.name}</div>
                       <div className="text-[11px] text-slate-400 truncate">
-                        {acc.email} · {acc.phone}
+                        {acc.email}
+                        {acc.phone ? ` · ${acc.phone}` : ''}
                       </div>
                     </button>
                     <div className="flex items-center gap-1 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => handleSelectSavedAccount(acc, 'phone')}
-                        className="px-2 py-1 rounded-md bg-[#18202a] text-[10px] font-semibold text-cyan-300 hover:text-white"
-                      >
-                        Phone
-                      </button>
+                      {acc.phone && (
+                        <button
+                          type="button"
+                          onClick={() => handleSelectSavedAccount(acc, 'phone')}
+                          className="px-2 py-1 rounded-md bg-[#18202a] text-[10px] font-semibold text-cyan-300 hover:text-white"
+                        >
+                          Phone
+                        </button>
+                      )}
                       <button
                         type="button"
                         aria-label={`Forget saved account ${acc.name}`}
@@ -273,7 +372,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
               <div>
                 <label htmlFor="auth-email" className="block text-xs font-semibold text-slate-300 mb-1">
-                  Email Address *
+                  Email / Gmail Address *
                 </label>
                 <div className="flex items-center gap-2.5 rounded-xl bg-[#0b0f14] border border-white/10 px-3.5 py-2.5">
                   <Mail className="h-4 w-4 text-cyan-400 shrink-0" aria-hidden="true" />
@@ -284,7 +383,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@example.com"
+                    placeholder="you@gmail.com"
                     className="w-full bg-transparent text-sm text-white focus:outline-none"
                   />
                 </div>
@@ -315,7 +414,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 Phone Number or Email Address *
               </label>
               <div className="flex items-center gap-2.5 rounded-xl bg-[#0b0f14] border border-white/10 px-3.5 py-2.5">
-                <Mail className="h-4 w-4 text-cyan-400 shrink-0" aria-hidden="true" />
+                <Phone className="h-4 w-4 text-cyan-400 shrink-0" aria-hidden="true" />
                 <input
                   id="auth-identifier"
                   type="text"
@@ -323,7 +422,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   required
                   value={loginIdentifier}
                   onChange={(e) => setLoginIdentifier(e.target.value)}
-                  placeholder="Phone number or email"
+                  placeholder="+1 555 010 1234 or you@gmail.com"
                   className="w-full bg-transparent text-sm text-white focus:outline-none"
                 />
               </div>
@@ -361,13 +460,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           {error && (
             <div
               role="alert"
-              className="rounded-xl bg-red-500/15 border border-red-400/40 px-3.5 py-2.5 text-xs text-red-200"
+              data-testid="auth-error-banner"
+              className="rounded-xl bg-red-500/15 border border-red-400/40 px-3.5 py-2.5 text-xs text-red-200 space-y-1.5"
             >
-              {error}
+              <p>{error}</p>
             </div>
           )}
 
-          <div className="flex justify-end gap-2 pt-2">
+          <div className="flex justify-end gap-2 pt-1">
             {!blockingGate && (
               <button
                 type="button"
@@ -380,7 +480,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             <button
               type="submit"
               data-testid="auth-submit-btn"
-              disabled={submitting}
+              disabled={submitting || googleSubmitting}
               className={`${blockingGate ? 'w-full' : ''} min-h-[42px] px-5 rounded-xl text-xs font-bold disabled:opacity-60 ${
                 mode === 'signup'
                   ? 'bg-[#FF6B1A] hover:bg-[#ff7d38] text-white'
@@ -399,6 +499,62 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             </button>
           </div>
         </form>
+
+        {/* APK / Custom Published Backend Server URL */}
+        <div className="pt-1">
+          <button
+            type="button"
+            data-testid="auth-server-toggle"
+            onClick={() => setShowServerPanel((v) => !v)}
+            className="text-[11px] font-semibold text-cyan-300 hover:text-cyan-200 inline-flex items-center gap-1.5"
+          >
+            <Globe className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>
+              {showServerPanel ? 'Hide Studio Server URL' : 'APK / Custom Studio Server URL'}
+            </span>
+          </button>
+
+          {showServerPanel && (
+            <div className="mt-2 rounded-xl bg-[#0b0f14] border border-white/10 p-3 space-y-2">
+              <label htmlFor="auth-backend-url" className="block text-[11px] font-semibold text-slate-300">
+                Studio Backend Server URL (for installed Android APK)
+              </label>
+              <div className="flex gap-1.5">
+                <input
+                  id="auth-backend-url"
+                  data-testid="auth-backend-url-input"
+                  type="url"
+                  value={serverDraft}
+                  onChange={(e) => setServerDraft(e.target.value)}
+                  placeholder="https://your-published-app.run.app"
+                  className="flex-1 min-w-0 rounded-lg bg-[#12161d] border border-white/10 px-2.5 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-cyan-400/50"
+                />
+                <button
+                  type="button"
+                  data-testid="auth-backend-test-btn"
+                  disabled={testingServer}
+                  onClick={() => void handleSaveAndTestServer()}
+                  className="px-3 py-1.5 rounded-lg bg-cyan-400 hover:bg-cyan-300 disabled:opacity-60 text-slate-950 text-[11px] font-bold whitespace-nowrap"
+                >
+                  {testingServer ? 'Testing...' : 'Save & Test'}
+                </button>
+              </div>
+              {serverTestMsg && (
+                <p
+                  data-testid="auth-backend-test-status"
+                  className={`text-[11px] flex items-start gap-1.5 ${
+                    serverTestMsg.ok ? 'text-emerald-300' : 'text-amber-300'
+                  }`}
+                >
+                  {serverTestMsg.ok && (
+                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 mt-0.5" aria-hidden="true" />
+                  )}
+                  <span>{serverTestMsg.text}</span>
+                </p>
+              )}
+            </div>
+          )}
+        </div>
 
         <div className="pt-3 border-t border-white/10 space-y-2">
           <button

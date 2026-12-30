@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   buildApiUrl,
   DEFAULT_SHARED_BACKEND_ORIGIN,
+  formatStudioNetworkError,
   isAllowedCorsOrigin,
   isNativeCapacitorRuntime,
   parseJsonResponseSafe,
@@ -103,4 +104,41 @@ test('isAllowedCorsOrigin allows Capacitor APK origins and Cloud Run app origins
     true
   );
   assert.equal(isAllowedCorsOrigin('https://evil-domain.example'), false);
+});
+
+test('formatStudioNetworkError replaces raw Failed to fetch with actionable Android/offline guidance', () => {
+  const authOnline = formatStudioNetworkError(
+    new TypeError('Failed to fetch'),
+    'https://ais-pre-example.run.app',
+    'auth',
+    true
+  );
+  assert.match(authOnline, /Continue with Google \/ Gmail/i);
+  assert.match(authOnline, /Published Server URL/i);
+  assert.equal(authOnline.includes('TypeError'), false);
+
+  const broadcastOnline = formatStudioNetworkError(
+    new TypeError('Failed to fetch'),
+    'https://ais-pre-example.run.app',
+    'broadcast',
+    true
+  );
+  assert.match(broadcastOnline, /Backend Server URL/i);
+  assert.match(broadcastOnline, /Android APK/i);
+
+  const offlineMsg = formatStudioNetworkError(
+    new TypeError('Failed to fetch'),
+    'https://ais-pre-example.run.app',
+    'auth',
+    false
+  );
+  assert.match(offlineMsg, /currently offline/i);
+
+  const explicitMsg = formatStudioNetworkError(
+    new Error('Custom backend error'),
+    'https://ais-pre-example.run.app',
+    'broadcast',
+    true
+  );
+  assert.equal(explicitMsg, 'Custom backend error');
 });

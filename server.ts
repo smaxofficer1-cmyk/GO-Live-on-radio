@@ -15,6 +15,12 @@ import path from 'path';
 import { PassThrough } from 'node:stream';
 import tls from 'tls';
 import {
+  getApp as getFirebaseAdminApp,
+  getApps as getFirebaseAdminApps,
+  initializeApp as initFirebaseAdminApp,
+} from 'firebase-admin/app';
+import { getAuth as getFirebaseAdminAuth } from 'firebase-admin/auth';
+import {
   formatLiveMetadataSong,
   getMountSlug,
   inferAudioMimeType,
@@ -97,6 +103,7 @@ import {
   getDbHostedAudioBuffer,
   getDbStationLogo,
   getDbStudioWorkspace,
+  linkDbUserFirebaseUid,
   listDbHostedAudioTrackIds,
   listDbHostedStations,
   saveDbHostedAudioBuffer,
@@ -153,12 +160,35 @@ const SESSION_SECRET =
 
 interface StoredUserRecord {
   id: string;
+  firebaseUid?: string | null;
   name: string;
   email: string;
   phone: string;
   passwordSalt: string;
   passwordHash: string;
   createdAt: string;
+}
+
+function getFirebaseTokenVerifier() {
+  if (getFirebaseAdminApps().length > 0) {
+    return getFirebaseAdminAuth(getFirebaseAdminApp());
+  }
+  let projectId = process.env.GOOGLE_CLOUD_PROJECT || '';
+  try {
+    const cfgPath = path.resolve(APP_ROOT, 'firebase-applet-config.json');
+    if (fs.existsSync(cfgPath)) {
+      const parsed = JSON.parse(fs.readFileSync(cfgPath, 'utf8')) as { projectId?: string };
+      if (parsed.projectId && parsed.projectId !== 'remixed-project-id') {
+        projectId = parsed.projectId;
+      }
+    }
+  } catch {
+    // Fallback cleanly to env project ID
+  }
+  const fbApp = projectId
+    ? initFirebaseAdminApp({ projectId })
+    : initFirebaseAdminApp();
+  return getFirebaseAdminAuth(fbApp);
 }
 
 function ensureStorageDirs() {
@@ -517,6 +547,7 @@ async function removePersistedHostedStation(stationId: string): Promise<void> {
 function toStoredRecord(dbUser: DbUserRecord): StoredUserRecord {
   return {
     id: dbUser.id,
+    firebaseUid: dbUser.firebaseUid ?? null,
     name: dbUser.name,
     email: dbUser.email,
     phone: dbUser.phone,
@@ -713,6 +744,9 @@ async function assertSafeExternalTarget(host: string): Promise<string | null> {
     }
     return null;
   } catch {
+    if (host.toLowerCase().includes('linh.zeno.fm')) {
+      return `DNS lookup failed for "${host}". Did you mean "link.zeno.fm" (Zeno.fm ingest host)?`;
+    }
     return `DNS lookup failed for "${host}". Verify the server host name.`;
   }
 }
@@ -1443,22 +1477,21 @@ async function startServer() {
       }
 
       if (!found) {
-        const totalUsers = isSqlDatabaseConfigured()
-          ? await countAllDbUsers()
-          : userRecords.length;
+        await countAllDbUsers().catch(() => 0);
         return res.status(401).json({
           error:
-            totalUsers === 0
-              ? 'No account found yet for that email or phone number. Please Sign Up with your email and phone number to create your account.'
-              : 'Incorrect email/phone number or password.',
+            'No studio account found for that email or phone number yet. Tap "Sign Up" to create an account, or use "Continue with Google / Gmail".',
         });
       }
 
-      if (
-        !found.passwordSalt ||
-        !found.passwordHash ||
-        !verifyPassword(validated.password, found.passwordSalt, found.passwordHash)
-      ) {
+      if (!found.passwordSalt || !found.passwordHash) {
+        return res.status(401).json({
+          error:
+            'This account uses Google Sign-In. Tap "Continue with Google / Gmail" above to log in.',
+        });
+      }
+
+      if (!verifyPassword(validated.password, found.passwordSalt, found.passwordHash)) {
         return res.status(401).json({
           error: 'Incorrect email/phone number or password.',
         });
@@ -1484,6 +1517,139 @@ async function startServer() {
       console.error('Login failed:', error);
       return res.status(500).json({
         error: error instanceof Error ? error.message : 'Unable to log in right now.',
+      });
+    }
+  });
+
+  app.post('/api/auth/firebase', async (req, res) => {
+    try {
+      await ensureHostedStationsLoadedFromDb();
+      const authHeader = String(req.headers.authorization || '');
+      const bearer = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+      const rawIdToken = String(req.body?.idToken || bearer || '').trim();
+      const claimStationIds = Array.isArray(req.body?.claimStationIds)
+        ? req.body.claimStationIds
+        : [];
+
+      if (!rawIdToken) {
+        return res.status(400).json({ error: 'Firebase ID token is required.' });
+      }
+
+      let decoded: Awaited<ReturnType<ReturnType<typeof getFirebaseTokenVerifier>['verifyIdToken']>>;
+      try {
+        decoded = await getFirebaseTokenVerifier().verifyIdToken(rawIdToken);
+      } catch (verifyErr) {
+        console.error('Firebase token verification failed:', verifyErr);
+        return res.status(401).json({ error: 'Invalid or expired Google Sign-In session.' });
+      }
+
+      const firebaseUid = String(decoded.uid || '').trim();
+      const email = String(decoded.email || '')
+        .trim()
+        .toLowerCase();
+      const phone = String(decoded.phone_number || '').trim();
+      const displayName =
+        String(decoded.name || email.split('@')[0] || 'Google Broadcaster')
+          .trim()
+          .slice(0, 60) || 'Google Broadcaster';
+
+      if (!firebaseUid) {
+        return res.status(401).json({ error: 'Google account UID missing from token.' });
+      }
+
+      if (email && decoded.email_verified === false) {
+        return res.status(403).json({
+          error: 'Verify your Google / Gmail email address before signing in.',
+        });
+      }
+
+      let rec: StoredUserRecord | null = null;
+      if (isSqlDatabaseConfigured()) {
+        const byFb = await findDbUserByUid(firebaseUid);
+        if (byFb) {
+          rec = toStoredRecord(byFb);
+        } else if (email) {
+          const byEmail = await findDbUserByEmail(email);
+          if (byEmail) {
+            const linked = await linkDbUserFirebaseUid(byEmail.id, firebaseUid, displayName);
+            rec = toStoredRecord(linked || { ...byEmail, firebaseUid });
+          }
+        }
+      }
+
+      if (!rec) {
+        const localByFb = userRecords.find(
+          (u) => u.firebaseUid === firebaseUid || u.id === firebaseUid
+        );
+        if (localByFb) {
+          rec = localByFb;
+        } else if (email) {
+          const localByEmail = userRecords.find((u) => u.email === email);
+          if (localByEmail) {
+            localByEmail.firebaseUid = firebaseUid;
+            saveUsers(userRecords);
+            rec = localByEmail;
+          }
+        }
+      }
+
+      if (!rec) {
+        const uid = `usr-${crypto.randomBytes(6).toString('hex')}`;
+        const safeEmail = email || `${firebaseUid}@users.firebase.local`;
+        if (isSqlDatabaseConfigured()) {
+          const dbRec = await createDbUser({
+            uid,
+            firebaseUid,
+            name: displayName,
+            email: safeEmail,
+            phone,
+            passwordSalt: '',
+            passwordHash: '',
+          });
+          rec = toStoredRecord(dbRec);
+        } else {
+          rec = {
+            id: uid,
+            firebaseUid,
+            name: displayName,
+            email: safeEmail,
+            phone,
+            passwordSalt: '',
+            passwordHash: '',
+            createdAt: new Date().toISOString(),
+          };
+        }
+      }
+
+      if (!userRecords.some((u) => u.id === rec!.id)) {
+        userRecords.push(rec);
+        saveUsers(userRecords);
+      }
+
+      if (claimStationIds.length > 0) {
+        for (const st of hostedStations) {
+          if (!st.ownerUserId && claimStationIds.includes(st.id)) {
+            st.ownerUserId = rec.id;
+            st.ownerLabel = rec.name;
+            await persistHostedStation(st);
+          }
+        }
+      }
+
+      const token = isSqlDatabaseConfigured()
+        ? await createDbSession(rec.id, 30)
+        : signSessionToken(rec.id);
+      setSessionCookie(req, res, token);
+      const pub = toPublicUser(rec);
+      return res.json({
+        user: pub,
+        token,
+        stationsCreatedCount: pub.stationsCreatedCount,
+      });
+    } catch (error) {
+      console.error('Firebase auth failed:', error);
+      return res.status(500).json({
+        error: error instanceof Error ? error.message : 'Could not complete Google Sign-In.',
       });
     }
   });

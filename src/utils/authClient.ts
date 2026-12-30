@@ -1,5 +1,17 @@
 import type { UserAccount } from '../types/studio';
-import { buildApiUrl, parseJsonResponseSafe } from './apiOrigin';
+import {
+  buildApiUrl,
+  formatStudioNetworkError,
+  getEffectiveBackendDisplayOrigin,
+  parseJsonResponseSafe,
+} from './apiOrigin';
+import {
+  buildFallbackUserFromFirebase,
+  ensureFirestoreCreatorDocs,
+  formatFirebaseAuthError,
+  signOutFirebaseSession,
+  triggerGoogleSignInPopup,
+} from './firebaseStudioSync';
 import { loadProfilesFromVault, saveProfilesToVault } from './persistentVault';
 
 const SAVED_ACCOUNTS_KEY = 'golive_remembered_accounts_v1';
@@ -284,9 +296,9 @@ export async function signUpWithPhoneAndEmail(input: {
       },
       body: JSON.stringify(input),
     });
-  } catch {
+  } catch (err) {
     throw new Error(
-      'Unable to connect to the studio server. Check your internet connection or tap "Continue in Offline Android Studio" below.'
+      formatStudioNetworkError(err, getEffectiveBackendDisplayOrigin(), 'auth')
     );
   }
   const data = await parseJsonResponseSafe<{
@@ -325,9 +337,9 @@ export async function loginWithPhoneOrEmail(input: {
       },
       body: JSON.stringify(input),
     });
-  } catch {
+  } catch (err) {
     throw new Error(
-      'Unable to connect to the studio server. Check your internet connection or tap "Continue in Offline Android Studio" below.'
+      formatStudioNetworkError(err, getEffectiveBackendDisplayOrigin(), 'auth')
     );
   }
   const data = await parseJsonResponseSafe<{
@@ -357,6 +369,80 @@ export async function loginWithPhoneOrEmail(input: {
   };
 }
 
+export async function loginWithGoogleAccount(input?: {
+  claimStationIds?: string[];
+}): Promise<{ user: UserAccount; stationsCreatedCount: number; cloudSynced: boolean }> {
+  let fbUser: Awaited<ReturnType<typeof triggerGoogleSignInPopup>>['firebaseUser'];
+  let idToken: string;
+
+  try {
+    const res = await triggerGoogleSignInPopup();
+    fbUser = res.firebaseUser;
+    idToken = res.idToken;
+  } catch (err) {
+    throw new Error(formatFirebaseAuthError(err));
+  }
+
+  let serverUser: UserAccount | null = null;
+  let serverCount = 0;
+
+  try {
+    const resp = await fetch(buildApiUrl('/api/auth/firebase'), {
+      method: 'POST',
+      credentials: 'include',
+      headers: {
+        'Content-Type': 'application/json',
+        ...getAuthHeaders(),
+      },
+      body: JSON.stringify({
+        idToken,
+        claimStationIds: input?.claimStationIds || [],
+      }),
+    });
+    if (resp.ok) {
+      const data = await parseJsonResponseSafe<{
+        user?: UserAccount;
+        token?: string;
+        stationsCreatedCount?: number;
+      }>(resp);
+      if (data.user) {
+        serverUser = data.user;
+        serverCount = Number(data.stationsCreatedCount) || data.user.stationsCreatedCount || 0;
+        if (data.token) {
+          setAuthToken(data.token);
+        }
+      }
+    }
+  } catch {
+    // Allow Firestore + Firebase Auth session to succeed directly even if backend preview is unreachable (e.g. APK)
+  }
+
+  let firestoreCount = serverCount;
+  try {
+    firestoreCount = await ensureFirestoreCreatorDocs({
+      firebaseUser: fbUser,
+      displayName: serverUser?.name || fbUser.displayName || undefined,
+      phone: serverUser?.phone || fbUser.phoneNumber || '',
+      stationsCreatedCount: serverCount,
+      legacyUserId: serverUser?.id,
+    });
+  } catch (err) {
+    console.warn('Firestore profile sync skipped or rejected:', err);
+  }
+
+  const finalCount = Math.max(serverCount, firestoreCount);
+  const resolvedUser: UserAccount = serverUser
+    ? { ...serverUser, stationsCreatedCount: finalCount }
+    : buildFallbackUserFromFirebase(fbUser, finalCount);
+
+  rememberCreatorProfile(resolvedUser);
+  return {
+    user: resolvedUser,
+    stationsCreatedCount: finalCount,
+    cloudSynced: true,
+  };
+}
+
 export async function logoutUser(): Promise<void> {
   const headers = getAuthHeaders();
   setAuthToken(null);
@@ -367,9 +453,12 @@ export async function logoutUser(): Promise<void> {
   } catch {
     // Ignore storage error
   }
-  await fetch(buildApiUrl('/api/auth/logout'), {
-    method: 'POST',
-    credentials: 'include',
-    headers,
-  }).catch(() => {});
+  await Promise.all([
+    signOutFirebaseSession(),
+    fetch(buildApiUrl('/api/auth/logout'), {
+      method: 'POST',
+      credentials: 'include',
+      headers,
+    }).catch(() => {}),
+  ]);
 }

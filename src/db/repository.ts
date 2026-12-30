@@ -127,6 +127,7 @@ export async function createDbUser(input: {
         set: {
           name: input.name,
           phone: input.phone,
+          ...(input.firebaseUid ? { firebaseUid: input.firebaseUid } : {}),
           updatedAt: new Date(),
         },
       })
@@ -134,6 +135,29 @@ export async function createDbUser(input: {
     return mapRowToDbUser(inserted[0]);
   } catch (error) {
     console.error('Database query failed (createDbUser):', error);
+    throw new Error('Database query failed. Please try again later.', { cause: error });
+  }
+}
+
+export async function linkDbUserFirebaseUid(
+  uid: string,
+  firebaseUid: string,
+  updatedName?: string
+): Promise<DbUserRecord | null> {
+  if (!isSqlDatabaseConfigured() || !uid || !firebaseUid) return null;
+  try {
+    const rows = await db
+      .update(users)
+      .set({
+        firebaseUid,
+        ...(updatedName ? { name: updatedName } : {}),
+        updatedAt: new Date(),
+      })
+      .where(eq(users.uid, uid))
+      .returning();
+    return rows[0] ? mapRowToDbUser(rows[0]) : null;
+  } catch (error) {
+    console.error('Database query failed (linkDbUserFirebaseUid):', error);
     throw new Error('Database query failed. Please try again later.', { cause: error });
   }
 }

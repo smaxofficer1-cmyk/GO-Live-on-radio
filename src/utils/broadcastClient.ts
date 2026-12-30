@@ -1,5 +1,10 @@
 import type { BroadcastSessionInfo, StationProfile } from '../types/studio';
-import { buildApiUrl, getEffectiveBackendDisplayOrigin, parseJsonResponseSafe } from './apiOrigin';
+import {
+  buildApiUrl,
+  formatStudioNetworkError,
+  getEffectiveBackendDisplayOrigin,
+  parseJsonResponseSafe,
+} from './apiOrigin';
 import { studioAudio } from './audioEngine';
 import { computeReconnectDelayMs } from './studioLogic';
 
@@ -224,10 +229,11 @@ class BroadcastStreamClient {
         status: 'error',
         protocol: station.encoder.protocol,
         targetDisplay: this.currentSession.targetDisplay,
-        message:
-          err instanceof Error
-            ? err.message
-            : 'Network error contacting broadcast bridge.',
+        message: formatStudioNetworkError(
+          err,
+          getEffectiveBackendDisplayOrigin(),
+          'broadcast'
+        ),
         bytesSent: 0,
       };
       this.emitProgress();

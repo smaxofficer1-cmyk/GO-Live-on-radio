@@ -5,6 +5,7 @@ import {
   Camera,
   CheckCircle2,
   Download,
+  Globe,
   HardDrive,
   Mic,
   RefreshCw,
@@ -14,6 +15,11 @@ import {
   Wifi,
   WifiOff,
 } from 'lucide-react';
+import {
+  getEffectiveBackendDisplayOrigin,
+  setCustomBackendOrigin,
+  testBackendHealth,
+} from '../utils/apiOrigin';
 import {
   ANDROID_EXTRA_PERMISSIONS,
   buildAndroidStudioProjectZipBytes,
@@ -129,6 +135,11 @@ export const AndroidOfflinePermissionsCard: React.FC<AndroidOfflinePermissionsCa
   const [snapshot, setSnapshot] = useState<AndroidRuntimeSnapshot>(DEFAULT_SNAPSHOT);
   const [busyKey, setBusyKey] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [customServerDraft, setCustomServerDraft] = useState(() => getEffectiveBackendDisplayOrigin());
+  const [serverCheckResult, setServerCheckResult] = useState<{ ok: boolean; text: string } | null>(
+    null
+  );
+  const [checkingServer, setCheckingServer] = useState(false);
 
   const refreshSnapshot = useCallback(async () => {
     const next = await collectAndroidRuntimeSnapshot();
@@ -460,6 +471,81 @@ export const AndroidOfflinePermissionsCard: React.FC<AndroidOfflinePermissionsCa
             <li>GitHub Actions automatically runs <code className="text-cyan-300">./gradlew assembleDebug</code> with all 12 extra Android permissions.</li>
             <li>Download <strong className="text-white">app-debug.apk</strong> directly from GitHub <strong className="text-white">Actions → Artifacts</strong> or <strong className="text-white">Releases</strong>.</li>
           </ol>
+        </div>
+
+        {/* APK Backend Server URL Card */}
+        <div
+          data-testid="android-backend-server-card"
+          className="rounded-xl bg-[#0b0e12] border border-white/10 p-4 space-y-2.5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Globe className="h-4 w-4 text-cyan-400 shrink-0" aria-hidden="true" />
+              <div>
+                <div className="text-xs font-bold text-white">
+                  Studio Backend Server URL (Live Icecast / Shoutcast &amp; Account Bridge)
+                </div>
+                <p className="text-[11px] text-slate-400">
+                  Standalone Android APKs need a publicly published backend URL (not a private preview login URL).
+                </p>
+              </div>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <input
+              type="url"
+              aria-label="Backend Server URL"
+              data-testid="android-backend-url-input"
+              value={customServerDraft}
+              onChange={(e) => setCustomServerDraft(e.target.value)}
+              placeholder="https://your-published-app.run.app"
+              className="flex-1 min-w-[200px] rounded-lg bg-[#12161a] border border-white/10 px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-cyan-400/50"
+            />
+            <button
+              type="button"
+              data-testid="android-backend-save-test-btn"
+              disabled={checkingServer}
+              onClick={async () => {
+                setCheckingServer(true);
+                setServerCheckResult(null);
+                try {
+                  const saved = setCustomBackendOrigin(customServerDraft);
+                  const target = saved || getEffectiveBackendDisplayOrigin();
+                  setCustomServerDraft(target);
+                  const check = await testBackendHealth(target);
+                  setServerCheckResult({ ok: check.ok, text: check.message });
+                } finally {
+                  setCheckingServer(false);
+                }
+              }}
+              className="min-h-[38px] px-3.5 rounded-lg bg-cyan-400 hover:bg-cyan-300 disabled:opacity-60 text-slate-950 text-xs font-bold whitespace-nowrap"
+            >
+              {checkingServer ? 'Testing...' : 'Save & Test'}
+            </button>
+            <button
+              type="button"
+              data-testid="android-backend-reset-btn"
+              onClick={() => {
+                setCustomBackendOrigin(null);
+                const def = getEffectiveBackendDisplayOrigin();
+                setCustomServerDraft(def);
+                setServerCheckResult({ ok: true, text: `Reset to default URL: ${def}` });
+              }}
+              className="min-h-[38px] px-3 rounded-lg bg-[#18202a] hover:border-white/25 border border-white/10 text-slate-300 text-xs font-semibold whitespace-nowrap"
+            >
+              Reset
+            </button>
+          </div>
+          {serverCheckResult && (
+            <p
+              data-testid="android-backend-test-result"
+              className={`text-[11px] ${
+                serverCheckResult.ok ? 'text-emerald-300' : 'text-amber-300'
+              }`}
+            >
+              {serverCheckResult.text}
+            </p>
+          )}
         </div>
       </section>
 

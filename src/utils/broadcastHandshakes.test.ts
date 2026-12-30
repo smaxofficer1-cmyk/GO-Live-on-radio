@@ -571,5 +571,44 @@ test('connectIcecastHandshake falls back to PUT-DIRECT when PUT with Expect: 100
   }
 });
 
+test('formatTlsErrorHint suggests link.zeno.fm when linh.zeno.fm fails ENOTFOUND', async () => {
+  const { formatTlsErrorHint } = await import('./broadcastHandshakes.ts');
+  const err = Object.assign(new Error('getaddrinfo ENOTFOUND linh.zeno.fm'), {
+    code: 'ENOTFOUND',
+  });
+  const hint = formatTlsErrorHint(err, 'linh.zeno.fm', 80, false);
+  assert.match(hint, /Did you mean "link\.zeno\.fm"/i);
+});
+
+test('connectShoutcastHandshake preserves primary port invalid-password error when port + 1 refuses connection', async () => {
+  const server = net.createServer((socket) => {
+    let buf = '';
+    socket.on('data', (chunk) => {
+      buf += chunk.toString('utf8');
+      if (buf.includes('\n')) {
+        socket.end('Invalid Password\r\n');
+      }
+    });
+  });
+
+  try {
+    const port = await listenEphemeral(server);
+    const res = await connectShoutcastHandshake({
+      host: '127.0.0.1',
+      port,
+      password: 'wrong-password',
+      stationName: 'SC Auth Preserve Test',
+      bitrateKbps: 128,
+      codec: 'MP3',
+      shoutcastVersion: 'v2',
+      useTls: false,
+    });
+    assert.equal(res.ok, false);
+    assert.match(res.message, /rejected the source credentials/i);
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
+});
+
 
 

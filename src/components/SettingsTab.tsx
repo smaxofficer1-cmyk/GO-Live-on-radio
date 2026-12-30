@@ -529,6 +529,24 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
                         className="w-full bg-transparent text-sm font-mono text-white focus:outline-none"
                       />
                     </div>
+                    {station.encoder.serverAddress.toLowerCase().includes('linh.zeno.fm') && (
+                      <div className="mt-1.5 flex items-center justify-between gap-2 rounded-lg bg-amber-500/10 border border-amber-400/30 px-2.5 py-1.5 text-[11px] text-amber-200">
+                        <span>Did you mean <strong>link.zeno.fm</strong> (Zeno.fm ingest host)?</span>
+                        <button
+                          type="button"
+                          data-testid="fix-zeno-host-btn"
+                          onClick={() =>
+                            applyHostInput(
+                              station.encoder.serverAddress.replace(/linh\.zeno\.fm/gi, 'link.zeno.fm'),
+                              true
+                            )
+                          }
+                          className="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-bold whitespace-nowrap"
+                        >
+                          Use link.zeno.fm
+                        </button>
+                      </div>
+                    )}
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -707,6 +725,19 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
                           className="min-h-[44px] px-3.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 text-xs font-bold"
                         >
                           Use Built-in Studio Server
+                        </button>
+                      )}
+                    {broadcastSession?.status === 'error' &&
+                      /backend server url|standalone android apk|could not reach/i.test(
+                        broadcastSession.message || ''
+                      ) && (
+                        <button
+                          type="button"
+                          data-testid="jump-to-android-server-btn"
+                          onClick={() => setSubTab('android')}
+                          className="min-h-[44px] px-3.5 rounded-xl bg-[#0b0e12] hover:border-cyan-400/50 border border-white/15 text-cyan-300 text-xs font-bold"
+                        >
+                          Configure Server URL
                         </button>
                       )}
                   </div>

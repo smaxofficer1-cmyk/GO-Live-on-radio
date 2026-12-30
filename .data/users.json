@@ -61,5 +61,15 @@
     "passwordSalt": "950df5413bcbf1fa634074aea4ea6ce9",
     "passwordHash": "a5e444649b5de793d46c9802441745a1d39dd3adeee7f36c06fc21429df49101ea572075d8d2cacd57a0b5b1925face12531a89c41e55eed89d60e6948babdea",
     "createdAt": "2026-12-29T23:11:40.485Z"
+  },
+  {
+    "id": "usr-1b219e3e4004",
+    "firebaseUid": null,
+    "name": "DJ Test",
+    "email": "test-1798588029@gmail.com",
+    "phone": "+2348035556852",
+    "passwordSalt": "209140a4f0c146dba467d60f8e38217d",
+    "passwordHash": "e972c3e01d324ba8f339f16d1aa6591ece5f100167a6a575d3709f7bde9c09ddb0586897fede47f77839c3dbc901d7152bf969f0f559b910a8057ff00d194f40",
+    "createdAt": "2026-12-29T23:47:09.573Z"
   }
 ]

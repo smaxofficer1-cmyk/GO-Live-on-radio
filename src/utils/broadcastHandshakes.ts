@@ -69,6 +69,9 @@ export function formatTlsErrorHint(
     return `Connection refused by ${host}:${port}. Verify the server host, port number, and mount point.`;
   }
   if (code === 'ENOTFOUND' || code === 'EAI_AGAIN') {
+    if (host.toLowerCase().includes('linh.zeno.fm')) {
+      return `Could not resolve hostname "${host}". Did you mean "link.zeno.fm" (Zeno.fm ingest host)?`;
+    }
     return `Could not resolve hostname "${host}". Check Server Host for typos.`;
   }
   const cleanDetail = String(err.message || code || 'network error')
@@ -420,8 +423,9 @@ export async function connectShoutcastHandshake(params: {
     };
   }
 
+  const skipAdjacentPort = params.port === 80 || params.port === 443 || params.port === 8443;
   const portsToTry =
-    params.port < 65535 ? [params.port, params.port + 1] : [params.port];
+    !skipAdjacentPort && params.port < 65535 ? [params.port, params.port + 1] : [params.port];
   const transports = getTransportOrder(params.port, params.useTls);
 
   const attemptShoutcast = (targetPort: number, sourceLine: string, useTls: boolean) =>
@@ -565,6 +569,7 @@ export async function connectShoutcastHandshake(params: {
     });
 
   let lastMessage = `Cannot reach Shoutcast server ${params.host}:${params.port}.`;
+  let primaryAuthMessage = '';
 
   for (const useTls of transports) {
     let portLevelTransportMismatch = false;
@@ -578,6 +583,9 @@ export async function connectShoutcastHandshake(params: {
           return res;
         }
         lastMessage = res.message;
+        if (pIdx === 0 && res.authRejected && !primaryAuthMessage) {
+          primaryAuthMessage = res.message;
+        }
         if (res.transportMismatch) {
           portLevelTransportMismatch = true;
         }
@@ -602,9 +610,14 @@ export async function connectShoutcastHandshake(params: {
     }
   }
 
+  const finalMessage =
+    primaryAuthMessage && /connection refused|timed out/i.test(lastMessage)
+      ? primaryAuthMessage
+      : lastMessage;
+
   return {
     ok: false,
-    message: lastMessage,
+    message: finalMessage,
   };
 }
 
