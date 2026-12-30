@@ -126,8 +126,7 @@ test('formatStudioNetworkError replaces raw Failed to fetch with actionable Andr
     'auth',
     true
   );
-  assert.match(authOnline, /Continue with Google \/ Gmail/i);
-  assert.match(authOnline, /Published Server URL/i);
+  assert.match(authOnline, /Studio Backend Server URL/i);
   assert.equal(authOnline.includes('TypeError'), false);
 
   const broadcastOnline = formatStudioNetworkError(
@@ -137,7 +136,7 @@ test('formatStudioNetworkError replaces raw Failed to fetch with actionable Andr
     true
   );
   assert.match(broadcastOnline, /Backend Server URL/i);
-  assert.match(broadcastOnline, /Android APK/i);
+  assert.match(broadcastOnline, /Settings/i);
 
   const offlineMsg = formatStudioNetworkError(
     new TypeError('Failed to fetch'),

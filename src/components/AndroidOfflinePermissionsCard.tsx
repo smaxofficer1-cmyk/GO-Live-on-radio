@@ -483,10 +483,10 @@ export const AndroidOfflinePermissionsCard: React.FC<AndroidOfflinePermissionsCa
               <Globe className="h-4 w-4 text-cyan-400 shrink-0" aria-hidden="true" />
               <div>
                 <div className="text-xs font-bold text-white">
-                  Studio Backend Server URL (Live Icecast / Shoutcast &amp; Account Bridge)
+                  Studio Backend Server URL (Live Icecast / Shoutcast &amp; Station Hosting)
                 </div>
                 <p className="text-[11px] text-slate-400">
-                  Standalone Android APKs need a publicly published backend URL (not a private preview login URL).
+                  Standalone Android APKs need a publicly published backend URL (not a private preview URL).
                 </p>
               </div>
             </div>

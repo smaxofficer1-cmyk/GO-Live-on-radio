@@ -4,6 +4,7 @@ import { INITIAL_STATIONS } from '../data/seedData.ts';
 import type { HostedStation, HostedTrack, StationProfile, TrackItem } from '../types/studio.ts';
 import {
   buildFirestoreStationPayloads,
+  isLocalWorkspaceOwner,
   mapCloudDocToHostedStation,
   sanitizeHostedTracksForCloud,
   sanitizeStudioStationsForVault,
@@ -78,4 +79,12 @@ test('buildFirestoreStationPayloads and mapCloudDocToHostedStation preserve logo
   assert.equal(mapped.logoUrl, '/api/hosting/stations/abc-radio/logo?v=123');
   assert.equal(mapped.shuffleAudio, true);
   assert.equal(mapped.autoJinglesAfterThreeSongs, true);
+});
+
+test('isLocalWorkspaceOwner keeps free open studio and offline local studios off authenticated cloud routes', () => {
+  assert.equal(isLocalWorkspaceOwner('local-free-studio'), true);
+  assert.equal(isLocalWorkspaceOwner('local-offline-studio'), true);
+  assert.equal(isLocalWorkspaceOwner(''), true);
+  assert.equal(isLocalWorkspaceOwner(null), true);
+  assert.equal(isLocalWorkspaceOwner('usr-cloud-123'), false);
 });

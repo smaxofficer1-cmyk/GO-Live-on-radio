@@ -10,6 +10,7 @@ import {
   saveStudioWorkspaceToFirestore,
 } from './firebaseStudioSync';
 import {
+  isLocalWorkspaceOwner,
   pickLatestStudioWorkspace,
   sanitizeStudioStationsForVault,
   type StudioWorkspaceSnapshot,
@@ -55,7 +56,7 @@ export async function saveUserStudioWorkspace(
     .catch(() => {});
 
   const isLocalOfflineMode =
-    userId === 'local-offline-studio' ||
+    isLocalWorkspaceOwner(userId) ||
     (typeof navigator !== 'undefined' && !navigator.onLine);
 
   if (!isLocalOfflineMode) {
@@ -105,7 +106,7 @@ export async function loadUserStudioWorkspace(
   const vaultWorkspace = await loadStudioWorkspaceFromVault(userId);
 
   const isLocalOfflineMode =
-    userId === 'local-offline-studio' ||
+    isLocalWorkspaceOwner(userId) ||
     (typeof navigator !== 'undefined' && !navigator.onLine);
 
   if (!isLocalOfflineMode) {

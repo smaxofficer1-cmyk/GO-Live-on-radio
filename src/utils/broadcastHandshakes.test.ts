@@ -434,7 +434,7 @@ test('formatTlsErrorHint gives friendly guidance and strips raw OpenSSL source p
     { code: 'ERR_SSL_WRONG_VERSION_NUMBER' }
   );
   const hint = formatTlsErrorHint(err, 'link.zeno.fm', 80, true);
-  assert.match(hint, /Port 80 on link\.zeno\.fm expects an unencrypted connection/i);
+  assert.match(hint, /Port 80 on link\.zeno\.fm expects an unencrypted TCP connection/i);
   assert.equal(hint.includes('openssl'), false);
 });
 
@@ -610,5 +610,44 @@ test('connectShoutcastHandshake preserves primary port invalid-password error wh
   }
 });
 
+test('connectIcecastHandshake extracts JSON error body on HTTP 400 and does not try TLS on a plain-HTTP port', async () => {
+  let tlsHandshakeAttempted = false;
+  const server = net.createServer((socket) => {
+    let sawFirstByte = false;
+    socket.on('data', (chunk) => {
+      if (!sawFirstByte) {
+        sawFirstByte = true;
+        if (chunk[0] === 0x16) {
+          tlsHandshakeAttempted = true;
+          socket.end('HTTP/1.1 400 Bad Request\r\n\r\n');
+          return;
+        }
+      }
+      socket.end(
+        'HTTP/1.1 400 Bad Request\r\n\r\n{"message":"Mount: live or contentType: audio/mpeg is invalid"}'
+      );
+    });
+  });
 
+  try {
+    const port = await listenEphemeral(server);
+    const res = await connectIcecastHandshake({
+      host: '127.0.0.1',
+      port,
+      mountPoint: '/live',
+      username: 'source',
+      password: 'secret',
+      stationName: 'HTTP 400 Extract Test',
+      bitrateKbps: 128,
+      codec: 'MP3',
+      useTls: undefined,
+    });
 
+    assert.equal(res.ok, false);
+    assert.equal(tlsHandshakeAttempted, false);
+    assert.match(res.message, /Mount: live or contentType: audio\/mpeg is invalid/i);
+    assert.equal(/expects an unencrypted/i.test(res.message), false);
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
+});

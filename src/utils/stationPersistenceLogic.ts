@@ -360,6 +360,16 @@ export function mapCloudDocToStudioWorkspace(
   };
 }
 
+export function isLocalWorkspaceOwner(userId: string | null | undefined): boolean {
+  const normalized = String(userId || '').trim();
+  return (
+    !normalized ||
+    normalized === 'local-free-studio' ||
+    normalized === 'local-offline-studio' ||
+    normalized.startsWith('local-')
+  );
+}
+
 export function pickLatestStudioWorkspace(
   primary: StudioWorkspaceSnapshot | null,
   secondary: StudioWorkspaceSnapshot | null

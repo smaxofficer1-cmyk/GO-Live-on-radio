@@ -16,8 +16,6 @@ import {
   KeyRound,
   ListMusic,
   ListOrdered,
-  LogIn,
-  LogOut,
   Mic,
   MoreVertical,
   Music,
@@ -37,7 +35,6 @@ import {
   Trash2,
   TrendingUp,
   Upload,
-  UserCheck,
   Users,
   X,
 } from 'lucide-react';
@@ -449,9 +446,7 @@ export const RadioHostingHub: React.FC<RadioHostingHubProps> = ({
       setNewStationLogoFile(null);
       setNewStationLogoPreview(null);
       setNotice(
-        currentUser
-          ? `Station "${finalStation.name}" saved to your account (${created.stationsCreatedCount ?? next.filter((s) => s.ownerUserId === currentUser.id).length} created)!`
-          : `Station "${finalStation.name}" created! Sign up or log in with your phone & email to keep it saved to your profile.`
+        `Station "${finalStation.name}" created and saved (${hostedStations.length + 1} available free)!`
       );
     } catch (err) {
       setNotice(err instanceof Error ? err.message : 'Could not create station.');
@@ -652,125 +647,67 @@ export const RadioHostingHub: React.FC<RadioHostingHubProps> = ({
         className="hidden"
       />
 
-      {/* Creator Account & Saved Stations Count Card */}
+      {/* Free Studio Status & Save Bar */}
       <section className="rounded-2xl bg-[#11151b] border border-white/[0.08] p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          {currentUser ? (
-            <div className="flex flex-wrap items-center gap-3 min-w-0">
-              <div className="h-9 w-9 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 flex items-center justify-center shrink-0">
-                <UserCheck className="h-4 w-4" aria-hidden="true" />
+          <div className="flex flex-wrap items-center gap-3 min-w-0">
+            <div className="h-9 w-9 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 flex items-center justify-center shrink-0">
+              <Radio className="h-4 w-4" aria-hidden="true" />
+            </div>
+            <div className="min-w-0">
+              <div className="text-xs font-bold text-white truncate">
+                Free Open Studio · All Features Unlocked
               </div>
-              <div className="min-w-0">
-                <div className="text-xs font-bold text-white truncate">
-                  {currentUser.name}
-                </div>
-                <div className="text-[11px] text-slate-400 truncate">
-                  {currentUser.email}
-                  {currentUser.phone ? ` · ${currentUser.phone}` : ''}
-                </div>
+              <div className="text-[11px] text-slate-400 truncate">
+                Create unlimited stations and stream live worldwide with no account or subscription needed.
               </div>
+            </div>
+            <span
+              data-testid="stations-created-count"
+              className="px-3 py-1 rounded-full bg-[#FF6B1A]/15 border border-[#FF6B1A]/40 text-orange-300 text-xs font-bold whitespace-nowrap"
+            >
+              {Math.max(displayedCreatedCount, hostedStations.length)}{' '}
+              {Math.max(displayedCreatedCount, hostedStations.length) === 1 ? 'Station' : 'Stations'}
+            </span>
+            {cloudSynced && (
               <span
-                data-testid="stations-created-count"
-                className="px-3 py-1 rounded-full bg-[#FF6B1A]/15 border border-[#FF6B1A]/40 text-orange-300 text-xs font-bold whitespace-nowrap"
+                data-testid="cloud-synced-badge"
+                className="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-[11px] font-bold whitespace-nowrap"
               >
-                {displayedCreatedCount}{' '}
-                {displayedCreatedCount === 1 ? 'Station Created' : 'Stations Created'}
+                Saved
               </span>
-              {cloudSynced && (
-                <span
-                  data-testid="cloud-synced-badge"
-                  className="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-[11px] font-bold whitespace-nowrap"
-                >
-                  Cloud Saved
-                </span>
-              )}
-            </div>
-          ) : (
-            <div className="flex flex-wrap items-center gap-3 min-w-0">
-              <div className="h-9 w-9 rounded-xl bg-orange-500/15 border border-orange-400/35 text-[#FF7A2F] flex items-center justify-center shrink-0">
-                <LogIn className="h-4 w-4" aria-hidden="true" />
-              </div>
-              <div className="min-w-0">
-                <div className="text-xs font-bold text-white">
-                  Sign Up or Log In with Phone &amp; Email
-                </div>
-                <div className="text-[11px] text-slate-400">
-                  Save the radio stations you create to your account and track how many you built.
-                </div>
-              </div>
-              {displayedCreatedCount > 0 && (
-                <span
-                  data-testid="stations-created-count"
-                  className="px-3 py-1 rounded-full bg-white/5 border border-white/15 text-slate-200 text-xs font-bold whitespace-nowrap"
-                >
-                  {displayedCreatedCount}{' '}
-                  {displayedCreatedCount === 1 ? 'Station Created' : 'Stations Created'}
-                </span>
-              )}
-            </div>
-          )}
+            )}
+          </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            {currentUser ? (
-              <>
-                {onSaveAllAppData && (
-                  <button
-                    type="button"
-                    data-testid="save-all-data-btn"
-                    disabled={savingAllData}
-                    title={lastDataSavedAt ? 'All account and studio data saved' : 'Save account and studio data'}
-                    onClick={async () => {
-                      setSavingAllData(true);
-                      try {
-                        const res = await onSaveAllAppData();
-                        setNotice(
-                          res.savedToServer || res.savedToVault || res.savedToCloud
-                            ? 'All account, station, and studio data saved.'
-                            : 'Saved to local device storage.'
-                        );
-                      } catch (err) {
-                        setNotice(
-                          err instanceof Error ? err.message : 'Unable to save app data.'
-                        );
-                      } finally {
-                        setSavingAllData(false);
-                      }
-                    }}
-                    className="min-h-[36px] px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-200 text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap disabled:opacity-60"
-                  >
-                    <Save className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{savingAllData ? 'Saving...' : 'Save Data'}</span>
-                  </button>
-                )}
-                <button
-                  type="button"
-                  data-testid="hosting-logout-btn"
-                  onClick={onLogout}
-                  className="min-h-[36px] px-3 rounded-xl bg-[#18202a] hover:bg-[#1e2835] border border-white/10 text-slate-300 text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap"
-                >
-                  <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Log Out</span>
-                </button>
-              </>
-            ) : (
-              <>
-                <button
-                  type="button"
-                  data-testid="hosting-login-btn"
-                  onClick={() => onOpenAuthModal('login')}
-                  className="min-h-[36px] px-3 rounded-xl bg-[#18202a] hover:bg-[#1e2835] border border-white/10 text-slate-200 text-xs font-bold whitespace-nowrap"
-                >
-                  Log In
-                </button>
-                <button
-                  type="button"
-                  data-testid="hosting-signup-btn"
-                  onClick={() => onOpenAuthModal('signup')}
-                  className="min-h-[36px] px-3.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-bold whitespace-nowrap"
-                >
-                  Sign Up
-                </button>
-              </>
+            {onSaveAllAppData && (
+              <button
+                type="button"
+                data-testid="save-all-data-btn"
+                disabled={savingAllData}
+                title={lastDataSavedAt ? 'All studio data saved' : 'Save station and studio data'}
+                onClick={async () => {
+                  setSavingAllData(true);
+                  try {
+                    const res = await onSaveAllAppData();
+                    setNotice(
+                      res.savedToServer || res.savedToVault || res.savedToCloud
+                        ? 'All station and studio data saved.'
+                        : 'Saved to local device storage.'
+                    );
+                  } catch (err) {
+                    setNotice(
+                      err instanceof Error ? err.message : 'Unable to save app data.'
+                    );
+                  } finally {
+                    setSavingAllData(false);
+                  }
+                }}
+                className="min-h-[36px] px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-200 text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap disabled:opacity-60"
+              >
+                <Save className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{savingAllData ? 'Saving...' : 'Save Data'}</span>
+              </button>
             )}
           </div>
         </div>
@@ -2618,22 +2555,6 @@ export const RadioHostingHub: React.FC<RadioHostingHubProps> = ({
                 />
               </label>
             </div>
-
-            {!currentUser && (
-              <div className="rounded-xl bg-amber-500/10 border border-amber-400/30 px-3.5 py-2.5 text-xs text-amber-200 flex items-center justify-between gap-2">
-                <span>Sign in with phone &amp; email to save stations under your account.</span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setCreateStationOpen(false);
-                    onOpenAuthModal('signup');
-                  }}
-                  className="text-cyan-300 hover:text-white font-bold shrink-0 underline"
-                >
-                  Sign Up
-                </button>
-              </div>
-            )}
 
             <button
               type="submit"

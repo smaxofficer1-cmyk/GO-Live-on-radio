@@ -245,9 +245,7 @@ export function formatStudioNetworkError(
     /failed to fetch|load failed|networkerror|fetch failed|network request failed/i.test(trimmed);
 
   if (!isOnline) {
-    return context === 'auth'
-      ? 'You are currently offline. Tap "Continue in Offline Android Studio" below to open your local studio.'
-      : 'You are currently offline. Switch to Offline Studio mode until your internet connection returns.';
+    return 'You are currently offline. Local studio tools continue working offline until your internet connection returns.';
   }
 
   if (!isNetworkFetchError) {
@@ -256,9 +254,9 @@ export function formatStudioNetworkError(
 
   const targetLabel = originDisplay || DEFAULT_SHARED_BACKEND_ORIGIN;
   if (context === 'auth') {
-    return `Could not reach the studio server (${targetLabel}). If you are inside the standalone Android APK, set a public Published Server URL in Settings → Android & Offline, use "Continue with Google / Gmail", or tap "Continue in Offline Android Studio".`;
+    return `Could not reach the studio server (${targetLabel}). Check your internet connection or set a public Studio Backend Server URL in Settings → Android & Offline.`;
   }
-  return `Could not reach the broadcast server (${targetLabel}). In the standalone Android APK, an unpublished AI Studio preview URL blocks background requests — publish the app and enter its public URL in Settings → Android & Offline → Backend Server URL.`;
+  return `Could not reach the broadcast server (${targetLabel}). Verify your internet connection or check Settings → Android & Offline → Backend Server URL.`;
 }
 
 export async function testBackendHealth(overrideOrigin?: string): Promise<{

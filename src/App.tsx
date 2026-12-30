@@ -19,7 +19,6 @@ import { videoStreamClient } from './utils/videoStreamClient';
 import { normalizeVideoStreamConfig } from './utils/videoStreamLogic';
 import {
   fetchCurrentUser,
-  logoutUser,
   rememberCreatorProfile,
 } from './utils/authClient';
 import {
@@ -56,7 +55,6 @@ import { RadioHostingHub } from './components/RadioHostingHub';
 import { ListenerPlayerView } from './components/ListenerPlayerView';
 import { OfflineIndicator, PWAInstallButton } from './components/PWAInstallButton';
 import { MicAccessGateModal } from './components/MicAccessGateModal';
-import { AuthModal } from './components/AuthModal';
 
 const STORAGE_KEY = 'golive_radio_studio_v3';
 
@@ -101,12 +99,10 @@ export default function App() {
   const [hostedStations, setHostedStations] = useState<HostedStation[]>([]);
   const [selectedHostedId, setSelectedHostedId] = useState<string>('');
   const [currentUser, setCurrentUser] = useState<UserAccount | null>(null);
-  const [authChecked, setAuthChecked] = useState<boolean>(false);
   const [cloudSynced, setCloudSynced] = useState<boolean>(false);
   const [lastDataSavedAt, setLastDataSavedAt] = useState<string | null>(null);
   const [stationsCreatedCount, setStationsCreatedCount] = useState<number>(0);
-  const [guestCreatedStationIds, setGuestCreatedStationIds] = useState<string[]>([]);
-  const [authModalMode, setAuthModalMode] = useState<'login' | 'signup' | null>(null);
+  const [, setGuestCreatedStationIds] = useState<string[]>([]);
   const isAutostart =
     typeof window !== 'undefined' &&
     new URLSearchParams(window.location.search).get('autostart') === '1';
@@ -244,13 +240,11 @@ export default function App() {
     }
   }, []);
 
-  const requiresPreAuthGate = !isAutostart && !listenSlug && authChecked && !currentUser;
-
-  // Always request microphone access before opening the studio (once authenticated)
+  // Request microphone access on opening the studio cleanly
   useEffect(() => {
-    if (micGateResolved || requiresPreAuthGate || (!isAutostart && !authChecked)) return;
+    if (micGateResolved) return;
     requestMicrophoneAccess(false);
-  }, [authChecked, isAutostart, micGateResolved, requestMicrophoneAccess, requiresPreAuthGate]);
+  }, [micGateResolved, requestMicrophoneAccess]);
 
   // Ensure Web Audio Context unlocks on the very first user tap in Firefox/Safari/Android
   useEffect(() => {
@@ -341,16 +335,14 @@ export default function App() {
         resolvedUserId = user.id;
       }
     } catch {
-      // Ignore initial auth check failures
-    } finally {
-      setAuthChecked(true);
+      // Open cleanly without login
     }
 
     try {
       const meta = await fetchHostedStationsWithMeta();
       const list = meta.stations.map((b) => b.station);
       setHostedStations(list);
-      setStationsCreatedCount(meta.stationsCreatedCount);
+      setStationsCreatedCount((prev) => Math.max(prev, meta.stationsCreatedCount || list.length));
       if (meta.user) {
         setCurrentUser((prev) => prev || meta.user);
         if (!resolvedUserId) {
@@ -368,9 +360,7 @@ export default function App() {
       // Ignore initial station fetch failure
     }
 
-    if (resolvedUserId) {
-      void hydrateUserStudioWorkspace(resolvedUserId);
-    }
+    void hydrateUserStudioWorkspace(resolvedUserId || 'local-free-studio');
   }, [hydrateUserStudioWorkspace]);
 
   // Load persisted hosted radio stations & user session on boot
@@ -420,10 +410,10 @@ export default function App() {
     }
   }, [stations]);
 
-  // Auto-save active user's studio data across IndexedDB vault, server database, and Firestore cloud
+  // Auto-save studio data across IndexedDB vault & configured sync targets
   useEffect(() => {
-    const uid = currentUser?.id;
-    if (!uid || hydratedStudioUserRef.current !== uid) return;
+    const uid = currentUser?.id || 'local-free-studio';
+    if (hydratedStudioUserRef.current !== uid) return;
     const timer = window.setTimeout(() => {
       void saveUserStudioWorkspace(uid, {
         activeStationId,
@@ -440,15 +430,14 @@ export default function App() {
   }, [activeStationId, currentUser?.id, stations, workspaceMode]);
 
   const handleSaveAllAppData = useCallback(async () => {
-    if (!currentUser?.id) {
-      setAuthModalMode('signup');
-      return { savedToServer: false, savedToVault: false, savedToCloud: false };
+    const uid = currentUser?.id || 'local-free-studio';
+    if (currentUser) {
+      rememberCreatorProfile(currentUser);
     }
-    rememberCreatorProfile(currentUser);
     if (hostedStations.length > 0) {
       await hydrateHostedStationsToServer(hostedStations).catch(() => {});
     }
-    const res = await saveUserStudioWorkspace(currentUser.id, {
+    const res = await saveUserStudioWorkspace(uid, {
       activeStationId,
       workspaceMode,
       stations,
@@ -458,7 +447,7 @@ export default function App() {
       setCloudSynced(true);
     }
     return res;
-  }, [activeStationId, cloudSynced, currentUser, hostedStations, stations, workspaceMode]);
+  }, [activeStationId, currentUser, hostedStations, stations, workspaceMode]);
 
   // Apply live mixer DSP settings & bidirectional auto-ducking whenever mixer or playback state changes
   useEffect(() => {
@@ -1258,44 +1247,8 @@ export default function App() {
     return (
       <ListenerPlayerView
         slug={listenSlug}
-        onBackToStudio={currentUser ? handleBackFromListener : undefined}
+        onBackToStudio={handleBackFromListener}
       />
-    );
-  }
-
-  if (!isAutostart && !listenSlug && !authChecked) {
-    return (
-      <div
-        className="min-h-screen bg-[#06090c] flex flex-col items-center justify-center gap-3 p-4 text-[#F0F6FC]"
-        role="status"
-        aria-live="polite"
-      >
-        <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center">
-          <Radio className="h-6 w-6 text-white" aria-hidden="true" />
-        </div>
-        <p className="text-xs font-semibold text-slate-300">Opening GO Live on radio...</p>
-      </div>
-    );
-  }
-
-  if (requiresPreAuthGate) {
-    return (
-      <div className="min-h-screen bg-studio-grid text-[#F0F6FC]">
-        <AuthModal
-          blockingGate={true}
-          guestCreatedStationIds={guestCreatedStationIds}
-          onClose={() => {}}
-          onAuthenticated={async ({ user, stationsCreatedCount: count, cloudSynced: isCloud }) => {
-            setCurrentUser(user);
-            setStationsCreatedCount(count);
-            setCloudSynced(Boolean(isCloud));
-            setGuestCreatedStationIds([]);
-            setAuthModalMode(null);
-            await hydrateUserStudioWorkspace(user.id);
-            refreshAccountAndStations();
-          }}
-        />
-      </div>
     );
   }
 
@@ -1367,35 +1320,6 @@ export default function App() {
 
         <div className="flex items-center gap-2 shrink-0">
           <PWAInstallButton variant="header" />
-
-          {currentUser ? (
-            <button
-              type="button"
-              data-testid="header-account-btn"
-              onClick={() => {
-                setWorkspaceMode('station');
-                setHostingPage('home');
-              }}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-emerald-400/35 bg-emerald-500/10 text-emerald-200 hover:bg-emerald-500/20 text-xs font-bold whitespace-nowrap"
-            >
-              <span className="truncate max-w-[90px]">{currentUser.name}</span>
-              <span
-                data-testid="header-stations-count-badge"
-                className="px-1.5 py-0.5 rounded-full bg-[#FF6B1A] text-white text-[10px] font-bold"
-              >
-                {stationsCreatedCount}
-              </span>
-            </button>
-          ) : (
-            <button
-              type="button"
-              data-testid="header-signin-btn"
-              onClick={() => setAuthModalMode('signup')}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-white/15 bg-[#141920] hover:border-cyan-400/50 text-slate-200 text-xs font-bold whitespace-nowrap"
-            >
-              <span>Log In / Sign Up</span>
-            </button>
-          )}
 
           <button
             type="button"
@@ -1471,16 +1395,8 @@ export default function App() {
             currentUser={currentUser}
             stationsCreatedCount={stationsCreatedCount}
             onStationsCreatedCountChange={setStationsCreatedCount}
-            onOpenAuthModal={(m) => setAuthModalMode(m || 'login')}
-            onLogout={async () => {
-              await logoutUser();
-              hydratedStudioUserRef.current = null;
-              setLastDataSavedAt(null);
-              setCurrentUser(null);
-              setCloudSynced(false);
-              setStationsCreatedCount(0);
-              refreshAccountAndStations();
-            }}
+            onOpenAuthModal={() => {}}
+            onLogout={async () => {}}
             onGuestStationCreated={(stationId) =>
               setGuestCreatedStationIds((prev) =>
                 prev.includes(stationId) ? prev : [...prev, stationId]
@@ -1584,24 +1500,6 @@ export default function App() {
       </main>
 
       <OfflineIndicator />
-
-      {authModalMode && (
-        <AuthModal
-          initialMode={authModalMode}
-          blockingGate={false}
-          guestCreatedStationIds={guestCreatedStationIds}
-          onClose={() => setAuthModalMode(null)}
-          onAuthenticated={async ({ user, stationsCreatedCount: count, cloudSynced: isCloud }) => {
-            setCurrentUser(user);
-            setStationsCreatedCount(count);
-            setCloudSynced(Boolean(isCloud));
-            setGuestCreatedStationIds([]);
-            setAuthModalMode(null);
-            await hydrateUserStudioWorkspace(user.id);
-            refreshAccountAndStations();
-          }}
-        />
-      )}
 
       {!micGateResolved && (
         <MicAccessGateModal

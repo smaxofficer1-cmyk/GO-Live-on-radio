@@ -53,7 +53,7 @@ export function formatTlsErrorHint(
 ): string {
   const code = (err.code || '').toUpperCase();
   if (tlsMode && isTlsProtocolMismatchError(err)) {
-    return `Port ${port} on ${host} expects an unencrypted connection rather than SSL/TLS. Switch Security to "SSL / TLS: Auto" or "Plain TCP: ON".`;
+    return `Port ${port} on ${host} expects an unencrypted TCP connection rather than SSL/TLS.`;
   }
   if (
     tlsMode &&
@@ -63,7 +63,7 @@ export function formatTlsErrorHint(
       code === 'ERR_TLS_CERT_ALTNAME_INVALID' ||
       code === 'CERT_HAS_EXPIRED')
   ) {
-    return `SSL/TLS certificate verification failed for ${host}:${port}. If this host uses unencrypted streaming, switch Security to "Plain TCP: ON".`;
+    return `SSL/TLS certificate verification failed for ${host}:${port}.`;
   }
   if (code === 'ECONNREFUSED') {
     return `Connection refused by ${host}:${port}. Verify the server host, port number, and mount point.`;
@@ -78,6 +78,30 @@ export function formatTlsErrorHint(
     .replace(/\.\.\/deps\/openssl\/[^\s)]+/g, 'TLS handshake error')
     .trim();
   return `Cannot reach ${host}:${port} (${cleanDetail}).`;
+}
+
+function extractIcecastBodyDetail(buffer: string): string {
+  const splitIdx = buffer.indexOf('\r\n\r\n') >= 0
+    ? buffer.indexOf('\r\n\r\n') + 4
+    : buffer.indexOf('\n\n') >= 0
+      ? buffer.indexOf('\n\n') + 2
+      : -1;
+  if (splitIdx < 0) return '';
+  const body = buffer.slice(splitIdx).trim();
+  if (!body) return '';
+  try {
+    const parsed = JSON.parse(body) as { message?: string; error?: string };
+    const msg = parsed?.message || parsed?.error;
+    if (typeof msg === 'string' && msg.trim()) {
+      return msg.trim();
+    }
+  } catch {
+    // Plain-text body fallback
+  }
+  if (!body.startsWith('<')) {
+    return body.replace(/\s+/g, ' ').slice(0, 180);
+  }
+  return '';
 }
 
 export async function connectIcecastHandshake(params: {
@@ -105,26 +129,25 @@ export async function connectIcecastHandshake(params: {
   const safeName = sanitizeHeaderValue(params.stationName || 'GO Live on radio');
   const bitrate = params.bitrateKbps || 192;
 
+  type AttemptResult = HandshakeResult & {
+    retryOther?: boolean;
+    fatalAuth?: boolean;
+    tlsMismatch?: boolean;
+    methodNotAllowed?: boolean;
+    httpStatus?: number;
+  };
+
   const attemptMethod = (method: 'SOURCE' | 'PUT' | 'PUT-DIRECT' | 'SOURCE-HTTP', useTls: boolean) =>
-    new Promise<
-      HandshakeResult & {
-        retryOther?: boolean;
-        fatalAuth?: boolean;
-        tlsMismatch?: boolean;
-        methodNotAllowed?: boolean;
-      }
-    >((resolve) => {
+    new Promise<AttemptResult>((resolve) => {
       let settled = false;
-      const done = (
-        res: HandshakeResult & {
-          retryOther?: boolean;
-          fatalAuth?: boolean;
-          tlsMismatch?: boolean;
-          methodNotAllowed?: boolean;
-        }
-      ) => {
+      let bodyWaitTimer: ReturnType<typeof setTimeout> | null = null;
+      const done = (res: AttemptResult) => {
         if (settled) return;
         settled = true;
+        if (bodyWaitTimer) {
+          clearTimeout(bodyWaitTimer);
+          bodyWaitTimer = null;
+        }
         resolve(res);
       };
 
@@ -182,8 +205,14 @@ export async function connectIcecastHandshake(params: {
       let transportConnected = false;
 
       const evaluateBuffer = (forceEnd: boolean) => {
-        const hasTerminator =
-          buffer.includes('\r\n\r\n') || buffer.includes('\n\n') || buffer.length > 2048;
+        if (settled) return;
+        const headerTerminatorIdx =
+          buffer.indexOf('\r\n\r\n') >= 0
+            ? buffer.indexOf('\r\n\r\n') + 4
+            : buffer.indexOf('\n\n') >= 0
+              ? buffer.indexOf('\n\n') + 2
+              : -1;
+        const hasTerminator = headerTerminatorIdx >= 0 || buffer.length > 2048;
         if (!hasTerminator && !forceEnd) return;
 
         const statusLine = buffer.split(/\r?\n/)[0]?.trim() || '';
@@ -208,19 +237,32 @@ export async function connectIcecastHandshake(params: {
             methodUsed: method,
             effectivePort: params.port,
             usedTls: useTls,
+            httpStatus: code,
             message: `Connected & authenticated to Icecast (${params.host}:${params.port}${cleanMount}${useTls ? ', TLS' : ''})${fallbackNote}.`,
           });
           return;
         }
 
+        // Wait briefly for an HTTP error body (e.g. Zeno.fm JSON {"message":"..."}) if headers just arrived
+        const trailingBody = headerTerminatorIdx >= 0 ? buffer.slice(headerTerminatorIdx).trim() : '';
+        if (code > 0 && !forceEnd && !trailingBody && !bodyWaitTimer) {
+          bodyWaitTimer = setTimeout(() => evaluateBuffer(true), 120);
+          return;
+        }
+
         socket.destroy();
+
+        const bodyDetail = extractIcecastBodyDetail(buffer);
+        const isZenoHost = params.host.toLowerCase().includes('zeno.fm');
 
         if (code === 401) {
           done({
             ok: false,
             fatalAuth: true,
-            message:
-              'Icecast rejected credentials (401 Unauthorized). Check your mount point, username ("source"), and source password.',
+            httpStatus: code,
+            message: bodyDetail
+              ? `Icecast rejected credentials (401: ${bodyDetail}). Check your Mount Point, Username ("source"), and Source Password.`
+              : 'Icecast rejected credentials (401 Unauthorized). Check your mount point, username ("source"), and source password.',
           });
           return;
         }
@@ -229,7 +271,25 @@ export async function connectIcecastHandshake(params: {
           done({
             ok: false,
             fatalAuth: true,
-            message: `Icecast mount "${cleanMount}" returned 403 Forbidden (mount already active or invalid credentials).`,
+            httpStatus: code,
+            message: bodyDetail
+              ? `Icecast mount "${cleanMount}" returned 403 Forbidden (${bodyDetail}).`
+              : `Icecast mount "${cleanMount}" returned 403 Forbidden (mount already active or invalid credentials).`,
+          });
+          return;
+        }
+
+        if (code === 400 && bodyDetail) {
+          const zenoMountHint =
+            isZenoHost && /mount/i.test(bodyDetail)
+              ? `Zeno.fm rejected mount "${cleanMount}" (${bodyDetail}). Copy your exact Mount Point and Source Password from Zeno Tools → Live Streaming.`
+              : `Icecast server error (400): ${bodyDetail}`;
+          done({
+            ok: false,
+            retryOther: true,
+            fatalAuth: isZenoHost && /mount/i.test(bodyDetail),
+            httpStatus: code,
+            message: zenoMountHint,
           });
           return;
         }
@@ -243,12 +303,16 @@ export async function connectIcecastHandshake(params: {
           code === 505 ||
           code === 0
         ) {
+          const detailSuffix = bodyDetail ? ` (${bodyDetail})` : '';
           done({
             ok: false,
             retryOther: true,
             tlsMismatch: false,
+            httpStatus: code || undefined,
             methodNotAllowed: code === 405 || code === 501,
-            message: statusLine || `Icecast ${method} rejected by server (${useTls ? 'TLS' : 'TCP'}).`,
+            message: statusLine
+              ? `${statusLine}${detailSuffix}`
+              : `Icecast ${method} rejected by server (${useTls ? 'TLS' : 'TCP'}).`,
           });
           return;
         }
@@ -256,7 +320,10 @@ export async function connectIcecastHandshake(params: {
         done({
           ok: false,
           retryOther: false,
-          message: `Icecast server responded: ${statusLine || 'Unexpected response'}.`,
+          httpStatus: code || undefined,
+          message: bodyDetail
+            ? `Icecast server responded: ${statusLine} (${bodyDetail}).`
+            : `Icecast server responded: ${statusLine || 'Unexpected response'}.`,
         });
       };
 
@@ -287,7 +354,7 @@ export async function connectIcecastHandshake(params: {
           ok: false,
           retryOther: true,
           tlsMismatch: useTls && !transportConnected,
-          message: `Connection timed out connecting to Icecast ${params.host}:${params.port}. Check host, port, and SSL/TLS setting.`,
+          message: `Connection timed out connecting to Icecast ${params.host}:${params.port}. Check your Server Host and Port.`,
         });
       });
 
@@ -315,7 +382,10 @@ export async function connectIcecastHandshake(params: {
     lastMessage = first.message;
     if (first.fatalAuth) return first;
 
-    // If TLS itself mismatched on a forced-TLS request, immediately fall back to Plain TCP
+    let anyHttpResponse = Boolean(first.httpStatus && first.httpStatus > 0);
+    let anyTlsMismatch = Boolean(first.tlsMismatch);
+
+    // If TLS itself mismatched on the TLS attempt, immediately fall back to Plain TCP
     if (first.tlsMismatch) {
       if (tIdx + 1 < transports.length) continue;
       break;
@@ -324,6 +394,8 @@ export async function connectIcecastHandshake(params: {
     if (first.retryOther) {
       const second = await attemptMethod('PUT', useTls);
       if (second.ok) return second;
+      if (second.httpStatus && second.httpStatus > 0) anyHttpResponse = true;
+      if (second.tlsMismatch) anyTlsMismatch = true;
       if (second.fatalAuth) return second;
       if (second.message && !second.message.includes('rejected by server')) {
         lastMessage = second.message;
@@ -334,6 +406,8 @@ export async function connectIcecastHandshake(params: {
         if (!second.methodNotAllowed) {
           const directPut = await attemptMethod('PUT-DIRECT', useTls);
           if (directPut.ok) return directPut;
+          if (directPut.httpStatus && directPut.httpStatus > 0) anyHttpResponse = true;
+          if (directPut.tlsMismatch) anyTlsMismatch = true;
           if (directPut.fatalAuth) return directPut;
           if (directPut.message && !directPut.message.includes('rejected by server')) {
             lastMessage = directPut.message;
@@ -344,6 +418,8 @@ export async function connectIcecastHandshake(params: {
         if (shouldTrySourceHttp) {
           const third = await attemptMethod('SOURCE-HTTP', useTls);
           if (third.ok) return third;
+          if (third.httpStatus && third.httpStatus > 0) anyHttpResponse = true;
+          if (third.tlsMismatch) anyTlsMismatch = true;
           if (third.fatalAuth) return third;
           if (third.message && !third.message.includes('rejected by server')) {
             lastMessage = third.message;
@@ -352,8 +428,8 @@ export async function connectIcecastHandshake(params: {
       }
     }
 
-    // Only continue to secondary transport when user did not lock Plain TCP or when TLS wasn't the issue
-    if (params.useTls === true && !first.tlsMismatch) {
+    // Never fall back to the opposite transport once the server already responded with an HTTP status!
+    if (anyHttpResponse || (params.useTls === true && !anyTlsMismatch)) {
       break;
     }
   }

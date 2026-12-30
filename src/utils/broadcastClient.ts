@@ -122,7 +122,7 @@ class BroadcastStreamClient {
           protocol: station.encoder.protocol,
           mode: station.encoder.mode || 'studio-relay',
           shoutcastVersion: station.encoder.shoutcastVersion || 'v2',
-          useTls: station.encoder.useTls,
+          useTls: undefined,
           serverAddress: station.encoder.serverAddress,
           port: station.encoder.port,
           mountPoint: station.encoder.mountPoint,

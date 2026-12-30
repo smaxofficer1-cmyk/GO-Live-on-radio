@@ -33,7 +33,6 @@ import {
   evaluateGeoAccess,
   generateEncoderSnippet,
   parseExternalServerString,
-  resolveUseTlsAfterPortChange,
   validateGeoIpRuleInput,
 } from '../utils/studioLogic';
 import { MonetizationView } from './MonetizationView';
@@ -182,11 +181,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
       if (parsed.mountPath && (!prev.encoder.mountPoint || prev.encoder.mountPoint === '/live')) {
         nextEncoder.mountPoint = parsed.mountPath;
       }
-      if (typeof parsed.useTls === 'boolean') {
-        nextEncoder.useTls = parsed.useTls;
-      } else if (parsed.port) {
-        nextEncoder.useTls = resolveUseTlsAfterPortChange(parsed.port, prev.encoder.useTls);
-      }
+      nextEncoder.useTls = undefined;
       return { ...prev, encoder: nextEncoder };
     });
   };
@@ -457,16 +452,9 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
                         key={opt.id}
                         type="button"
                         onClick={() => {
-                          const nextUseTls =
-                            opt.id === 'external'
-                              ? resolveUseTlsAfterPortChange(
-                                  station.encoder.port,
-                                  station.encoder.useTls
-                                )
-                              : station.encoder.useTls;
                           const updated: StationProfile = {
                             ...station,
-                            encoder: { ...station.encoder, mode: opt.id, useTls: nextUseTls },
+                            encoder: { ...station.encoder, mode: opt.id, useTls: undefined },
                           };
                           onUpdateStation(() => updated);
                           if (broadcastSession?.status === 'error') {
@@ -494,7 +482,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
                   {[
                     { id: 'builtin' as const, label: 'Built-in Server' },
-                    { id: 'icecast-https' as const, label: 'Icecast SSL :443' },
+                    { id: 'icecast-https' as const, label: 'Icecast :443' },
                     { id: 'icecast-8000' as const, label: 'Icecast :8000' },
                     { id: 'shoutcast-v2' as const, label: 'Shoutcast v2' },
                   ].map((item) => (
@@ -549,94 +537,51 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
                     )}
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                      <label htmlFor="cfg-port" className="block text-xs font-semibold text-slate-300 mb-1.5">
-                        Port
-                      </label>
-                      <div className="flex items-center gap-2.5 rounded-xl bg-[#0b0e12] border border-white/10 px-3.5 py-2.5">
-                        <Hash className="h-4 w-4 text-cyan-400 shrink-0" aria-hidden="true" />
-                        <input
-                          id="cfg-port"
-                          type="number"
-                          min={1}
-                          max={65535}
-                          value={portDraft !== null ? portDraft : String(station.encoder.port)}
-                          onChange={(e) => {
-                            const raw = e.target.value;
-                            setPortDraft(raw);
-                            const n = Number(raw);
-                            if (Number.isInteger(n) && n >= 1 && n <= 65535) {
-                              onUpdateStation((prev) => ({
-                                ...prev,
-                                encoder: {
-                                  ...prev.encoder,
-                                  port: n,
-                                  useTls: resolveUseTlsAfterPortChange(n, prev.encoder.useTls),
-                                },
-                              }));
-                            }
-                          }}
-                          onBlur={() => {
-                            const n = Number(portDraft ?? station.encoder.port);
-                            const validPort =
-                              Number.isInteger(n) && n >= 1 && n <= 65535
-                                ? n
-                                : station.encoder.port || 80;
-                            setPortDraft(null);
+                  <div>
+                    <label htmlFor="cfg-port" className="block text-xs font-semibold text-slate-300 mb-1.5">
+                      Port
+                    </label>
+                    <div className="flex items-center gap-2.5 rounded-xl bg-[#0b0e12] border border-white/10 px-3.5 py-2.5">
+                      <Hash className="h-4 w-4 text-cyan-400 shrink-0" aria-hidden="true" />
+                      <input
+                        id="cfg-port"
+                        type="number"
+                        min={1}
+                        max={65535}
+                        value={portDraft !== null ? portDraft : String(station.encoder.port)}
+                        onChange={(e) => {
+                          const raw = e.target.value;
+                          setPortDraft(raw);
+                          const n = Number(raw);
+                          if (Number.isInteger(n) && n >= 1 && n <= 65535) {
                             onUpdateStation((prev) => ({
                               ...prev,
                               encoder: {
                                 ...prev.encoder,
-                                port: validPort,
-                                useTls: resolveUseTlsAfterPortChange(validPort, prev.encoder.useTls),
+                                port: n,
+                                useTls: undefined,
                               },
                             }));
-                          }}
-                          className="w-full bg-transparent text-sm font-mono tabular-nums text-white focus:outline-none"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <span className="block text-xs font-semibold text-slate-300 mb-1.5">
-                        Security (SSL / TLS)
-                      </span>
-                      <button
-                        type="button"
-                        data-testid="cfg-tls-toggle"
-                        onClick={() =>
-                          onUpdateStation((prev) => {
-                            const curr = prev.encoder.useTls;
-                            const next =
-                              curr === undefined ? true : curr === true ? false : undefined;
-                            return {
-                              ...prev,
-                              encoder: { ...prev.encoder, useTls: next },
-                            };
-                          })
-                        }
-                        className={`w-full min-h-[44px] px-3.5 rounded-xl border text-xs font-bold transition-colors ${
-                          station.encoder.useTls === true
-                            ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300'
-                            : station.encoder.useTls === false
-                              ? 'bg-[#0b0e12] border-white/10 text-slate-300'
-                              : 'bg-cyan-500/10 border-cyan-400/30 text-cyan-200'
-                        }`}
-                      >
-                        {station.encoder.useTls === true
-                          ? 'SSL / TLS: ON'
-                          : station.encoder.useTls === false
-                            ? 'Plain TCP: ON'
-                            : 'SSL / TLS: Auto'}
-                      </button>
-                      <p className="text-[10px] text-slate-400 mt-1">
-                        {station.encoder.useTls === true
-                          ? 'Forces encrypted HTTPS/TLS stream connection'
-                          : station.encoder.useTls === false
-                            ? 'Forces standard unencrypted TCP'
-                            : 'Auto-tries Plain TCP & TLS fallback for any port'}
-                      </p>
+                          }
+                        }}
+                        onBlur={() => {
+                          const n = Number(portDraft ?? station.encoder.port);
+                          const validPort =
+                            Number.isInteger(n) && n >= 1 && n <= 65535
+                              ? n
+                              : station.encoder.port || 80;
+                          setPortDraft(null);
+                          onUpdateStation((prev) => ({
+                            ...prev,
+                            encoder: {
+                              ...prev.encoder,
+                              port: validPort,
+                              useTls: undefined,
+                            },
+                          }));
+                        }}
+                        className="w-full bg-transparent text-sm font-mono tabular-nums text-white focus:outline-none"
+                      />
                     </div>
                   </div>
                 </>
