@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  ArrowLeft,
   Check,
   Copy,
   Disc3,
@@ -20,12 +19,10 @@ import { formatDuration } from '../utils/studioLogic';
 
 interface ListenerPlayerViewProps {
   slug: string;
-  onBackToStudio?: () => void;
 }
 
 export const ListenerPlayerView: React.FC<ListenerPlayerViewProps> = ({
   slug,
-  onBackToStudio,
 }) => {
   const [nowPlaying, setNowPlaying] = useState<HostedNowPlaying | null>(null);
   const [loading, setLoading] = useState(true);
@@ -340,21 +337,10 @@ export const ListenerPlayerView: React.FC<ListenerPlayerViewProps> = ({
     <div className="min-h-screen bg-[#070a0f] text-[#F0F6FC] flex flex-col items-center justify-center p-4 sm:p-8">
       <div className="w-full max-w-xl rounded-3xl bg-[#11161d] border border-white/[0.08] p-6 sm:p-8 space-y-6 shadow-2xl">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          {onBackToStudio ? (
-            <button
-              type="button"
-              onClick={onBackToStudio}
-              className="min-h-[40px] px-3 rounded-xl bg-[#18202a] border border-white/10 text-xs font-semibold text-slate-200 hover:text-white inline-flex items-center gap-1.5"
-            >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              <span>Back to Station</span>
-            </button>
-          ) : (
-            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#FF6B1A]">
-              <Radio className="h-4 w-4" aria-hidden="true" />
-              <span>GO Live on radio · Public Stream</span>
-            </div>
-          )}
+          <div className="inline-flex items-center gap-2 text-xs font-bold text-[#FF6B1A]">
+            <Radio className="h-4 w-4" aria-hidden="true" />
+            <span>GO Live on radio · Public Stream</span>
+          </div>
 
           <div className="flex items-center gap-2">
             <a

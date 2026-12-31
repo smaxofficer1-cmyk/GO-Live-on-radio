@@ -1166,13 +1166,20 @@ export default function App() {
     }
   };
 
-  const handleBackFromListener = () => {
-    setListenSlug(null);
-    if (typeof window !== 'undefined') {
-      window.history.pushState({}, '', '/?mode=station');
-    }
-    setWorkspaceMode('station');
-  };
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onPopState = () => {
+      const qp = new URLSearchParams(window.location.search).get('listen');
+      if (qp) {
+        setListenSlug(qp);
+        return;
+      }
+      const match = window.location.pathname.match(/^\/listen\/([^/]+)/);
+      setListenSlug(match ? decodeURIComponent(match[1]) : null);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   const handleUseHostingCredentials = useCallback(
     async (
@@ -1244,12 +1251,7 @@ export default function App() {
   );
 
   if (listenSlug) {
-    return (
-      <ListenerPlayerView
-        slug={listenSlug}
-        onBackToStudio={handleBackFromListener}
-      />
-    );
+    return <ListenerPlayerView slug={listenSlug} />;
   }
 
   return (
